@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Qemere Arena Games</title>
+  <link rel="stylesheet" href="css/games.css" />
+</head>
+<body id="top" class="arena-page">
+  <header class="arena-topbar">
+    <div class="arena-topbar__inner">
+      <a href="index.html" class="arena-brand">
+        <!-- Paste your logo image path inside src="" -->
+        <img src="assets/images/logo/arena.png" alt="Qemere Arena logo" class="arena-brand__logo" />
+        <span class="arena-brand__name">Qemere Arena</span>
+      </a>
+
+      <nav class="arena-nav" aria-label="Arena Navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="games.html" aria-current="page">Games</a></li>
+          <li><a href="ctf.html">CTF</a></li>
+          <li><a href="research.html">Research</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+
+      <div class="arena-auth">
+        <button type="button" class="login-btn" aria-disabled="true" tabindex="-1">
+          <span class="login-btn__avatar" aria-hidden="true">?</span>
+          <span>Login</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="arena-main">
+    <section class="arena-hero-banner" aria-labelledby="arenaWelcomeHeading">
+      <h1 id="arenaWelcomeHeading" class="arena-welcome-title">
+        WELCOME TO QEMERE ARENA
+      </h1>
+      <p class="arena-welcome-subtitle">
+        Learn Gematria through interactive games
+      </p>
+    </section>
+
+    <section class="featured-section" aria-labelledby="featuredGamesHeading">
+      <div class="featured-header">
+        <h2 id="featuredGamesHeading">4 FEATURED GAMES</h2>
+      </div>
+
+      <div class="games-grid">
+        <!-- Card 1: Gematria Scale (Cyan / Blue theme) -->
+        <article class="game-card game-card--cyan">
+          <div class="game-card__media">
+            <!-- Paste your Gematria Scale image URL/path inside src="" -->
+            <img src="assets/images/games/scale.png" alt="Gematria Scale preview" class="game-card__img" />
+          </div>
+          <div class="game-card__body">
+            <div class="game-card__top">
+              <h3 class="game-card__title">GEMATRIA SCALE</h3>
+              <span class="game-card__rating" aria-label="Rating 4.9 out of 5">&#9733; 4.9</span>
+            </div>
+            <span class="game-card__tag">GEMATRIA &middot; LOGIC</span>
+            <p class="game-card__desc">
+              Balance Ge'ez values and test your numeral precision across escalating rounds.
+            </p>
+            <div class="game-card__meta">
+              <span>PC &middot; MOBILE</span>
+              <span>Interactive Mode</span>
+            </div>
+            <a href="games/Gematria Scale.html" class="play-now-btn play-now-btn--cyan">PLAY NOW</a>
+          </div>
+        </article>
+
+        <!-- Card 2: Speed (Amber / Gold theme) -->
+        <article class="game-card game-card--gold">
+          <div class="game-card__media">
+            <!-- Paste your Speed game image URL/path inside src="" -->
+            <img src="assets/images/games/speed.png" alt="Speed challenge preview" class="game-card__img" />
+          </div>
+          <div class="game-card__body">
+            <div class="game-card__top">
+              <h3 class="game-card__title">SPEED</h3>
+              <span class="game-card__rating" aria-label="Rating 4.6 out of 5">&#9733; 4.6</span>
+            </div>
+            <span class="game-card__tag">RAPID &middot; REFLEX</span>
+            <p class="game-card__desc">
+              Race against the clock to spot patterns and solve Gematria prompts fast.
+            </p>
+            <div class="game-card__meta">
+              <span>PC &middot; MOBILE</span>
+              <span>Timed Sprint</span>
+            </div>
+            <a href="games/Speed.html" class="play-now-btn play-now-btn--gold">PLAY NOW</a>
+          </div>
+        </article>
+
+        <!-- Card 3: Mind Calculators (Purple / Violet theme) -->
+        <article class="game-card game-card--purple">
+          <div class="game-card__media">
+            <!-- Paste your Mind Calculators image URL/path inside src="" -->
+            <img src="assets/images/games/mindcalc.png" alt="Mind Calculators preview" class="game-card__img" />
+          </div>
+          <div class="game-card__body">
+            <div class="game-card__top">
+              <h3 class="game-card__title">MIND CALCULATORS</h3>
+              <span class="game-card__rating" aria-label="Rating 4.5 out of 5">&#9733; 4.5</span>
+            </div>
+            <span class="game-card__tag">MENTAL MATH &middot; STRATEGY</span>
+            <p class="game-card__desc">
+              Sharpen mental calculation and Gematria reasoning without relying on a calculator.
+            </p>
+            <div class="game-card__meta">
+              <span>PC &middot; MOBILE</span>
+              <span>Brain Training</span>
+            </div>
+            <a href="games/Mind Calculator.html" class="play-now-btn play-now-btn--purple">PLAY NOW</a>
+          </div>
+        </article>
+
+        <!-- Card 4: Qemere Cipher (Inactive / Grey star & border / Coming soon) -->
+        <article class="game-card game-card--inactive" aria-disabled="true">
+          <div class="game-card__media game-card__media--inactive">
+            <!-- Paste your Qemere Cipher image URL/path inside src="" -->
+            <img src="assets/images/games/cipher.png" alt="Qemere Cipher preview" class="game-card__img" />
+          </div>
+          <div class="game-card__body">
+            <div class="game-card__top">
+              <h3 class="game-card__title">QEMERE CIPHER</h3>
+              <span class="game-card__rating game-card__rating--grey" aria-label="Coming soon rating">
+                <span aria-hidden="true">&#9733;</span> Coming soon
+              </span>
+            </div>
+            <span class="game-card__tag game-card__tag--grey">CIPHER &middot; DECODING</span>
+            <p class="game-card__desc">
+              Unlock encoded patterns and classical ciphers in the next Qemere Arena release.
+            </p>
+            <div class="game-card__meta game-card__meta--grey">
+              <span>PC &middot; MOBILE</span>
+              <span>Coming soon</span>
+            </div>
+            <button type="button" class="play-now-btn play-now-btn--inactive" disabled>
+              COMING SOON
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

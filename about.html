@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — ቀመር</title>
+  <!-- If using your existing assets/css/style.css, point the first link to assets/css/style.css -->
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/about.css" />
+</head>
+<body id="top">
+  <header>
+    <div class="nav-container">
+      <a href="index.html#top" class="brand">
+        <img src="assets/images/logo/qemere_logo.png" alt="ቀመር logo" />
+        <span class="qemere-word"><span class="qe">ቀ</span><span class="me">መ</span><span class="re">ር</span></span>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <ul>
+          <li><a href="ctf.html" target="_blank" rel="noopener noreferrer">CTF</a></li>
+          <li><a href="games.html">Games</a></li>
+          <li><a href="research.html">Research</a></li>
+          <li><a href="about.html" aria-current="page">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="about-page-main">
+    <section class="about-constellation-stage" aria-label="ቀመር Andromeda Constellation">
+      <div class="stage-heading">
+        <span class="stage-eyebrow">ANDROMEDA · ቀመር</span>
+        <h1 class="qemere-display">ቀመር</h1>
+        <p class="stage-subtitle">Creators behind the constellation &amp; craft</p>
+      </div>
+
+      <div class="constellation-split">
+        <!-- Left (~68%): 16 Fixed Andromeda Stars + Moving Sky -->
+        <div class="sky-pane">
+          <div class="sky-stage" id="skyStage">
+            <canvas id="starfieldCanvas" aria-hidden="true"></canvas>
+
+            <svg class="constellation-lines" viewBox="0 0 1000 420" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <radialGradient id="biranaStarGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#fde68a" stop-opacity="0.24" />
+                  <stop offset="55%" stop-color="#93c5fd" stop-opacity="0.09" />
+                  <stop offset="100%" stop-color="#040814" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+
+              <ellipse cx="645" cy="148" rx="95" ry="26" transform="rotate(-14 645 148)" fill="url(#biranaStarGlow)" />
+
+              <!-- Left upper arc -->
+              <polyline points="182,82 286,86 378,156 392,206 342,258" stroke="rgba(186, 230, 253, 0.42)" />
+              <!-- Left lower arm -->
+              <polyline points="126,174 216,206 342,258" stroke="rgba(186, 230, 253, 0.42)" />
+              <!-- Bridge to central hub -->
+              <line x1="342" y1="258" x2="572" y2="306" stroke="rgba(253, 230, 138, 0.45)" />
+
+              <!-- Upper-right spine and fork -->
+              <polyline points="572,306 594,224 638,152 696,108 774,42" stroke="rgba(186, 230, 253, 0.42)" />
+              <line x1="696" y1="108" x2="746" y2="72" stroke="rgba(186, 230, 253, 0.42)" />
+              <line x1="696" y1="108" x2="646" y2="76" stroke="rgba(186, 230, 253, 0.42)" />
+
+              <!-- Right arm & lower leg -->
+              <line x1="572" y1="306" x2="786" y2="344" stroke="rgba(253, 230, 138, 0.45)" />
+              <polyline points="572,306 604,382 554,412" stroke="rgba(186, 230, 253, 0.42)" />
+            </svg>
+
+            <div class="star-layer" id="starLayer"></div>
+            <div class="ambient-tooltip" id="ambientTooltip" role="tooltip" hidden></div>
+          </div>
+
+          <div class="creator-quick-bar" id="creatorQuickBar" aria-label="Creator selector"></div>
+        </div>
+
+        <!-- Right (~32%): Creator Spotlight Panel -->
+        <aside class="creator-panel" id="creatorPanel" aria-live="polite" tabindex="0">
+          <div class="panel-status-bar">
+            <span class="lock-pill" id="lockStatusBadge">Starts in 7s</span>
+            <button type="button" class="cycle-toggle-btn" id="cycleToggleBtn">Lock Now</button>
+          </div>
+          <div id="creatorPanelBody"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Lower Half: Who We Are -->
+    <!-- Lower Half: Who We Are -->
+    <section class="who-we-are-section" id="who-we-are" aria-labelledby="whoHeading">
+      <div class="who-card">
+        <div class="who-header">
+          <span class="who-tag">፩ · ቀመር</span>
+          <h2 id="whoHeading">WHO WE ARE</h2>
+          <p class="who-amharic">ስለ ቀመር</p>
+          <p class="who-lead">
+            ቀመር began with a commitment to teach young children using the true Fidel Gebeta —building a real foundation from the ground up. Today, we are actively building CTF challenges and interactive games for Qemere students and cybersecurity learners, with a growing dedication to games, research, and sharing real, grounded work.
+          </p>
+        </div>
+
+        <div class="mv-grid">
+          <article class="mv-box">
+            <div class="mv-icon" aria-hidden="true">፪</div>
+            <h3>OUR MISSION</h3>
+            <p>
+              Equip Qemere students, cybersecurity learners, and curious builders through CTF challenges, interactive games, and real research.
+            </p>
+          </article>
+
+          <article class="mv-box">
+            <div class="mv-icon" aria-hidden="true">፫</div>
+            <h3>OUR VISION</h3>
+            <p>
+              Keep delivering knowledge again and again—clear, accessible, and easy to grasp—through research and games that last.
+            </p>
+          </article>
+        </div>
+
+        <div class="who-actions">
+          <a class="btn-gold" href="index.html">Back to ቀመር &rarr;</a>
+          <a class="btn-diamond" href="games.html">Games &nearr;</a>
+          <a class="btn-diamond" href="research.html">Research &nearr;</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="siteFooter">
+    <div class="footer-container">
+      <div class="footer-brand-block">
+        <span class="qemere-word"><span class="qe">ቀ</span><span class="me">መ</span><span class="re">ር</span></span>
+        <p class="footer-copy">&copy; 2019 <span class="qemere-word"><span class="qe">ቀ</span><span class="me">መ</span><span class="re">ር</span></span>. All rights reserved.</p>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer Navigation">
+        <a href="ctf.html">CTF</a>
+        <a href="games.html">Games</a>
+        <a href="research.html">Research</a>
+        <a href="about.html">About</a>
+        <a href="https://github.com/your-org/qemere" target="_blank" rel="noopener noreferrer">Static Archive</a>
+      </nav>
+
+      <p class="footer-meta">ቀመር &bull; 5 Creators</p>
+    </div>
+  </footer>
+
+  <a
+    id="cornerMorphBtn"
+    class="corner-morph-btn"
+    href="https://github.com/your-org/qemere"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Open static repository archive"
+  >
+    <span class="btn-icon btn-icon--archive" aria-hidden="true">&#128230;</span>
+    <span class="btn-icon btn-icon--arrow" aria-hidden="true">&#8593;</span>
+    <span class="btn-text">Archive</span>
+  </a>
+
+  <!-- Update path if your script lives in js/about.js or assets/java/script.js -->
+  <script src="js/about.js"></script>
+</body>
+</html>

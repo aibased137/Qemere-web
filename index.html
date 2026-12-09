@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ቀመር</title>
+  <link rel="stylesheet" href="css/base.css" />
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="#top" class="brand">
+        <img src="assets/images/logo/qemere_logo.png" alt="ቀመር logo" />
+        <span class="qemere-word"><span class="qe">ቀ</span><span class="me">መ</span><span class="re">ር</span></span>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <ul>
+          <li><a href="ctf.html" target="_blank" rel="noopener noreferrer">CTF</a></li>
+          <li><a href="#games">Games</a></li>
+          <li><a href="#research">Research</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Dedicated space for arena image -->
+    <section class="arena-hero" id="arena-hero" aria-label="ቀመር ARENA Showcase">
+      <div class="arena-hero__bg-grid" aria-hidden="true"></div>
+
+      <div class="arena-hero__inner">
+        <!-- Left Column: Lion & Circuit Emblem -->
+        <div class="arena-hero__visual">
+          <div class="emblem-halo" aria-hidden="true"></div>
+          <img
+            src="assets/images/logo/arena.png"
+            alt="ቀመር ARENA lion"
+            class="emblem-image"
+          />
+        </div>
+
+        <!-- Right Column: Headline, Subheadline & CTAs -->
+        <div class="arena-hero__content">
+          <p class="hero-kicker">ETHIOPIA'S Gematria, TECH &amp; GAMING HUB</p>
+
+          <h1 class="hero-title">
+            <span class="qemere-word">
+              <span class="qe">ቀ</span><span class="me">መ</span><span class="re">ር</span>
+            </span>
+            <span class="hero-arena-word">ARENA</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            Where You understand Gematria through interactive games
+          </p>
+
+          <div class="hero-actions">
+            <a href="games.html" class="btn-primary-glow">
+              <span>ENTER THE ARENA</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Feature Strip & Scroll Cue -->
+      <div class="arena-hero__footer">
+        <ul class="hero-highlights">
+          <li>24/7 GAMING</li>
+          <li class="dot" aria-hidden="true">&bull;</li>
+          <li>TECH WORKSHOPS</li>
+          <li class="dot" aria-hidden="true">&bull;</li>
+          <li>ETHIOPIA</li>
+        </ul>
+
+        <a href="#games" class="scroll-cue">
+          <span>Scroll to Explore</span>
+          <span class="scroll-chevron" aria-hidden="true">&#8964;</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Directory Cards -->
+    <section aria-labelledby="directory-heading">
+      <div class="directory-header">
+        <h2 id="directory-heading">Explore <strong>ቀመር</strong></h2>
+      </div>
+
+      <div class="cards-grid">
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <span class="geez-numeral">፩</span>
+              <span class="badge">Play now</span>
+            </div>
+            <h3 class="card-title">ገበታ CTF🚩</h3>
+            <p>Decode messages and capture flags in the challenge arena.</p>
+          </div>
+          <a href="ctf.html" class="card-link">Enter the arena &rarr;</a>
+        </article>
+
+        <article id="games" class="card">
+          <div>
+            <div class="card-top">
+              <span class="geez-numeral">፪</span>
+              <span class="badge">Next wave</span>
+            </div>
+            <h3 class="card-title">Games🎮</h3>
+            <p>Jump into quick play today with more interactive games on the way.</p>
+          </div>
+          <a href="games.html" class="card-link">Browse games &rarr;</a>
+        </article>
+
+        <article id="research" class="card">
+          <div>
+            <div class="card-top">
+              <span class="geez-numeral">፫</span>
+              <span class="badge">Digital Birana</span>
+            </div>
+            <h3 class="card-title">Research📜</h3>
+            <p>Explore articles, studies, and manuscripts inside the research archive.</p>
+          </div>
+          <a href="research.html" class="card-link">Visit research &rarr;</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="siteFooter">
+    <div class="footer-container">
+      <div class="footer-brand-block">
+        <span class="qemere-word"><span class="qe">ቀ</span><span class="me">መ</span><span class="re">ር</span></span>
+        <p class="footer-copy">&copy; 2019 <span class="qemere-word"><span class="qe">ቀ</span><span class="me">መ</span><span class="re">ር</span></span>. All rights reserved.</p>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer Navigation">
+        <a href="ctf.html">CTF</a>
+        <a href="games.html">Games</a>
+        <a href="research.html">Research</a>
+        <a href="about.html">About</a>
+        <a href="https://github.com/your-org/qemere" target="_blank" rel="noopener noreferrer">Static Archive</a>
+      </nav>
+
+      <p class="footer-meta">ቀመር &bull; 5 Creators</p>
+    </div>
+  </footer>
+
+  <!-- Persistent Bottom-Right Button: Repository Archive -> Up Arrow at Footer -->
+  <a
+    id="cornerMorphBtn"
+    class="corner-morph-btn"
+    href="https://github.com/your-org/qemere"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Open static repository archive"
+  >
+    <span class="btn-icon btn-icon--archive" aria-hidden="true">&#128230;</span>
+    <span class="btn-icon btn-icon--arrow" aria-hidden="true">&#8593;</span>
+    <span class="btn-text">Archive</span>
+  </a>
+
+  <script src="assets/java/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,1536 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ቃልና ቁጥር — የቃልና ቁጥር ጨዋታ</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Serif Ethiopic & Cinzel for Manuscript Aesthetics -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Noto+Serif+Ethiopic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        ethiopic: ['"Noto Serif Ethiopic"', 'serif'],
+                        display: ['"Cinzel"', '"Noto Serif Ethiopic"', 'serif'],
+                    },
+                    colors: {
+                        parchment: {
+                            50: '#fbf7ef',
+                            100: '#f5ecda',
+                            200: '#ead9b7',
+                            300: '#dec28d',
+                            400: '#cfa663',
+                            800: '#4a3520',
+                            900: '#2d1e12',
+                        },
+                        ink: {
+                            900: '#1f140c',
+                            800: '#2c1e16',
+                            700: '#463020',
+                        },
+                        gold: {
+                            400: '#e5b94c',
+                            500: '#b8860b',
+                            600: '#a67214',
+                            700: '#80550c',
+                        },
+                        crimson: {
+                            700: '#8b261d',
+                            800: '#6e1c14',
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        /* Ancient Manuscript Parchment Texture & Styling */
+        body {
+            background-color: #23170e;
+            background-image:
+                radial-gradient(circle at 50% 18%, rgba(184, 134, 11, 0.16), transparent 65%),
+                repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.08) 0px, rgba(0, 0, 0, 0.08) 2px, transparent 2px, transparent 8px);
+            font-family: 'Noto Serif Ethiopic', serif;
+            color: #2c1e16;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .parchment-sheet {
+            background-color: #f4ebd9;
+            background-image:
+                radial-gradient(ellipse at top left, rgba(255, 252, 242, 0.9), transparent 60%),
+                radial-gradient(ellipse at bottom right, rgba(232, 220, 196, 0.65), transparent 65%),
+                url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.055'/%3E%3C/svg%3E");
+            box-shadow:
+                0 25px 60px -12px rgba(0, 0, 0, 0.78),
+                inset 0 0 40px rgba(184, 134, 11, 0.18);
+        }
+
+        /* Traditional Ethiopian Harag (ሐረግ) Geometric Woven Border */
+        .harag-border-top, .harag-border-bottom {
+            height: 18px;
+            width: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg width='64' height='18' viewBox='0 0 64 18' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='64' height='18' fill='%236e1c14'/%3E%3Cpath d='M0 2h64M0 16h64' stroke='%23e5b94c' stroke-width='1.5'/%3E%3Cpath d='M0 9 L8 4 L16 9 L24 14 L32 9 L40 4 L48 9 L56 14 L64 9' fill='none' stroke='%23e5b94c' stroke-width='1.8'/%3E%3Cpath d='M0 9 L8 14 L16 9 L24 4 L32 9 L40 14 L48 9 L56 4 L64 9' fill='none' stroke='%23f4ebd9' stroke-width='1.2' opacity='0.85'/%3E%3Ccircle cx='16' cy='9' r='1.8' fill='%23e5b94c'/%3E%3Ccircle cx='48' cy='9' r='1.8' fill='%23e5b94c'/%3E%3C/svg%3E");
+            background-repeat: repeat-x;
+        }
+
+        /* Tactile Abugida Key Styling */
+        .fidel-key {
+            background: linear-gradient(180deg, #fcf8ef 0%, #e8dcc4 100%);
+            border: 1.5px solid #bfa065;
+            box-shadow: 0 3px 0 #9c7a3c, 0 4px 6px rgba(44, 30, 22, 0.18);
+            transition: all 0.1s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        .fidel-key:hover:not(:disabled) {
+            background: linear-gradient(180deg, #fffdf8 0%, #f4ebd9 100%);
+            border-color: #b8860b;
+            transform: translateY(-1px);
+        }
+        .fidel-key:active:not(:disabled) {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #9c7a3c, 0 1px 2px rgba(44, 30, 22, 0.15);
+        }
+        .fidel-key.selected-key {
+            background: linear-gradient(180deg, #e5b94c 0%, #b8860b 100%);
+            border-color: #6e1c14;
+            color: #1f140c;
+            box-shadow: 0 2px 0 #6e1c14, inset 0 1px 2px rgba(255, 255, 255, 0.5);
+        }
+        .fidel-key.hint-glow {
+            animation: hintPulse 1.2s infinite ease-in-out;
+            border-color: #8b261d;
+            background: linear-gradient(180deg, #fde68a 0%, #f59e0b 100%);
+        }
+
+        @keyframes hintPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(139, 38, 29, 0.6), 0 3px 0 #8b261d; transform: scale(1); }
+            50% { box-shadow: 0 0 14px 4px rgba(184, 134, 11, 0.85), 0 3px 0 #8b261d; transform: scale(1.04); }
+        }
+
+        @keyframes gentleShake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-7px); }
+            40% { transform: translateX(7px); }
+            60% { transform: translateX(-5px); }
+            80% { transform: translateX(5px); }
+        }
+        .animate-shake {
+            animation: gentleShake 0.38s ease-in-out;
+        }
+
+        @keyframes celebratePulse {
+            0% { transform: scale(1); }
+            45% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+        .animate-celebrate {
+            animation: celebratePulse 0.4s ease-out;
+        }
+
+        @keyframes floatUpFade {
+            0% { opacity: 1; transform: translateY(0) scale(0.95); }
+            100% { opacity: 0; transform: translateY(-26px) scale(1.08); }
+        }
+        .float-score {
+            animation: floatUpFade 0.9s ease-out forwards;
+        }
+
+        @keyframes stringVibrate {
+            0%, 100% { height: 4px; }
+            50% { height: 14px; }
+        }
+        .begena-playing .eq-bar:nth-child(1) { animation: stringVibrate 0.7s infinite ease-in-out; }
+        .begena-playing .eq-bar:nth-child(2) { animation: stringVibrate 0.5s infinite ease-in-out 0.15s; }
+        .begena-playing .eq-bar:nth-child(3) { animation: stringVibrate 0.8s infinite ease-in-out 0.3s; }
+        .begena-playing .eq-bar:nth-child(4) { animation: stringVibrate 0.6s infinite ease-in-out 0.1s; }
+
+        ::-webkit-scrollbar {
+            width: 7px;
+            height: 7px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e8dcc4;
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #b8860b;
+            border-radius: 999px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-2 sm:p-4 md:p-6">
+
+    <!-- Main Manuscript Frame -->
+    <div class="parchment-sheet w-full max-w-4xl rounded-2xl overflow-hidden border-2 border-gold-600/80 flex flex-col relative">
+
+        <!-- Top Harag Border -->
+        <div class="harag-border-top shrink-0"></div>
+
+        <!-- Header -->
+        <header class="px-4 sm:px-6 pt-4 pb-3 border-b border-gold-600/30 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <!-- Manuscript Emblem -->
+                    <div class="w-11 h-11 rounded-xl bg-crimson-800 border-2 border-gold-400 flex items-center justify-center shadow-md shrink-0">
+                        <span class="font-display text-xl font-extrabold text-gold-400">ቀ</span>
+                    </div>
+                    <div>
+                        <h1 id="ui-title" class="font-display text-xl sm:text-2xl font-bold text-crimson-800 tracking-tight leading-none">
+                            ቃልና ቁጥር
+                        </h1>
+                        <p id="ui-subtitle" class="text-xs text-ink-700 mt-1">የቃልና የቁጥር ቀመር ፈተና (አ — ፐ)</p>
+                    </div>
+                </div>
+
+                <!-- Mobile Study Button -->
+                <button id="open-study-mobile" type="button" class="lg:hidden px-3 py-2 rounded-xl bg-parchment-200 hover:bg-parchment-300 border border-gold-600/60 text-ink-900 text-xs font-semibold flex items-center gap-1.5 shadow-xs cursor-pointer">
+                    <span>📜</span>
+                    <span id="ui-study-mobile-label">መማሪያ ሠንጠረዥ</span>
+                </button>
+            </div>
+
+            <!-- Controls Cluster: Language Toggle, Begena Audio, Study Chart -->
+            <div class="flex flex-wrap items-center justify-between lg:justify-end gap-2">
+                <!-- Language Switcher (Amharic Default, Optional English) -->
+                <div class="flex items-center bg-parchment-200/90 border border-gold-600/50 rounded-xl p-0.5 shadow-xs">
+                    <button id="lang-am-btn" type="button" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-crimson-800 text-parchment-50 cursor-pointer transition-colors">
+                        አማርኛ
+                    </button>
+                    <button id="lang-en-btn" type="button" class="px-2.5 py-1 rounded-lg text-xs font-bold text-ink-800 hover:bg-parchment-300/70 cursor-pointer transition-colors">
+                        English
+                    </button>
+                </div>
+
+                <!-- Ambient Begena Music Player -->
+                <div id="begena-controls" class="flex items-center gap-2 bg-parchment-200/90 border border-gold-600/50 rounded-xl px-2.5 py-1.5 shadow-xs">
+                    <button id="begena-toggle-btn" type="button" class="flex items-center gap-2 text-xs sm:text-sm font-semibold text-crimson-800 hover:text-crimson-700 cursor-pointer">
+                        <span id="begena-play-icon" class="w-6 h-6 rounded-lg bg-crimson-800 text-gold-400 flex items-center justify-center text-xs shadow-xs">▶</span>
+                        <span id="ui-begena-label">በገና</span>
+                    </button>
+                    <div id="begena-eq" class="flex items-end gap-0.5 h-3.5 w-4 px-0.5">
+                        <span class="eq-bar w-0.5 h-1 bg-gold-600 rounded-full"></span>
+                        <span class="eq-bar w-0.5 h-1 bg-gold-600 rounded-full"></span>
+                        <span class="eq-bar w-0.5 h-1 bg-gold-600 rounded-full"></span>
+                        <span class="eq-bar w-0.5 h-1 bg-gold-600 rounded-full"></span>
+                    </div>
+                    <input id="begena-volume" type="range" min="0" max="1" step="0.05" value="0.55" class="w-14 sm:w-16 accent-crimson-800 cursor-pointer h-1.5 bg-parchment-300 rounded-lg">
+                </div>
+
+                <!-- Desktop Study Button -->
+                <button id="open-study-btn" type="button" class="hidden lg:flex px-3.5 py-2 rounded-xl bg-gradient-to-b from-parchment-100 to-parchment-200 hover:from-white hover:to-parchment-200 border border-gold-600 text-ink-900 text-xs sm:text-sm font-semibold items-center gap-2 shadow-xs transition-all cursor-pointer">
+                    <span>📜</span>
+                    <span id="ui-study-desktop-label">መማሪያ ሠንጠረዥ</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Difficulty Selector & Live HUD -->
+        <section class="px-4 sm:px-6 py-3 bg-parchment-200/50 border-b border-gold-600/25 flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <!-- 3 Difficulty Mode Tabs -->
+            <div class="grid grid-cols-3 gap-1.5 bg-parchment-300/60 p-1 rounded-xl border border-gold-600/30">
+                <button data-mode="easy" type="button" class="mode-btn px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer bg-crimson-800 text-parchment-50 shadow-xs">
+                    ቀላል
+                </button>
+                <button data-mode="medium" type="button" class="mode-btn px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer text-ink-800 hover:bg-parchment-100/70">
+                    መካከለኛ
+                </button>
+                <button data-mode="hard" type="button" class="mode-btn px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer text-ink-800 hover:bg-parchment-100/70">
+                    ከባድ (v²)
+                </button>
+            </div>
+
+            <!-- Stats HUD -->
+            <div class="grid grid-cols-4 gap-2 text-center">
+                <div class="bg-parchment-50/90 border border-gold-600/40 rounded-xl px-2.5 py-1">
+                    <div id="hud-label-time" class="text-[10px] uppercase tracking-wider text-ink-700 font-semibold">ጊዜ</div>
+                    <div id="hud-timer" class="text-sm sm:text-base font-extrabold text-crimson-800 tabular-nums">60s</div>
+                </div>
+                <div class="bg-parchment-50/90 border border-gold-600/40 rounded-xl px-2.5 py-1">
+                    <div id="hud-label-streak" class="text-[10px] uppercase tracking-wider text-ink-700 font-semibold">ተከታታይ</div>
+                    <div id="hud-streak" class="text-sm sm:text-base font-extrabold text-gold-700 tabular-nums">0 🔥</div>
+                </div>
+                <div class="bg-parchment-50/90 border border-gold-600/40 rounded-xl px-2.5 py-1 relative">
+                    <div id="hud-label-score" class="text-[10px] uppercase tracking-wider text-ink-700 font-semibold">ነጥብ</div>
+                    <div id="hud-score" class="text-sm sm:text-base font-extrabold text-ink-900 tabular-nums">0</div>
+                    <div id="score-popup-anchor" class="absolute inset-x-0 top-0 flex justify-center pointer-events-none"></div>
+                </div>
+                <div class="bg-parchment-50/90 border border-gold-600/40 rounded-xl px-2.5 py-1">
+                    <div id="hud-label-best" class="text-[10px] uppercase tracking-wider text-ink-700 font-semibold">ከፍተኛ</div>
+                    <div id="hud-best" class="text-sm sm:text-base font-extrabold text-emerald-800 tabular-nums">0</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mode Rule Banner -->
+        <div id="mode-description-bar" class="px-4 sm:px-6 py-1.5 bg-gold-500/15 border-b border-gold-600/20 text-center text-xs text-ink-800 font-medium">
+            ቀላል፡ ቃል ወደ ቁጥር ኮድ (ለምሳሌ፡ አልፋ → 111) ከፊደል ፍንጭ ጋር።
+        </div>
+
+        <!-- Core Game Arena -->
+        <main class="p-4 sm:p-6 flex-1 flex flex-col gap-4">
+
+            <!-- Challenge Prompt & Answer/Word Builder -->
+            <div id="game-arena" class="bg-parchment-50/95 border-2 border-gold-600/60 rounded-2xl p-4 sm:p-5 shadow-inner relative overflow-hidden">
+
+                <!-- Top Prompt Banner: Word (Easy/Medium) OR Target Number (Hard) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-stretch">
+                    <!-- Prompt Card -->
+                    <div class="bg-gradient-to-br from-crimson-800 to-ink-900 text-parchment-50 rounded-xl p-4 border border-gold-400 shadow-md flex flex-col items-center justify-center text-center">
+                        <span id="prompt-badge" class="text-[11px] uppercase tracking-wider text-gold-400 font-bold">
+                            የሚሰላ ቃል
+                        </span>
+                        <div id="prompt-main-display" class="font-display text-3xl sm:text-4xl font-extrabold text-gold-400 mt-1 tracking-wide">
+                            አልፋ
+                        </div>
+                        <div id="prompt-clue-display" class="text-xs text-parchment-200 mt-1.5 px-2">
+                            ፍንጭ፡ የመጀመሪያ / መነሻ ፍቺ
+                        </div>
+                    </div>
+
+                    <!-- Deduction / Live Sum Card -->
+                    <div id="deduction-card" class="bg-parchment-100 rounded-xl p-4 border-2 border-gold-600/40 flex flex-col items-center justify-center text-center transition-all">
+                        <span id="deduction-badge" class="text-[11px] uppercase tracking-wider text-ink-700 font-bold">
+                            የቁጥር ኮድ ያስገቡ
+                        </span>
+                        <div id="deduction-value-display" class="font-display text-3xl sm:text-4xl font-extrabold text-ink-900 mt-1 tabular-nums">
+                            0
+                        </div>
+                        <div id="deduction-feedback" class="text-xs font-semibold text-ink-700 mt-1.5 px-2">
+                            ቁጥር ይጻፉ ወይም ፊደል ይምረጡ
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Easy/Medium Numeric Code Entry Bar -->
+                <div id="code-entry-panel" class="mt-4 pt-3 border-t border-gold-600/25">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <span id="code-entry-label" class="text-xs font-bold text-ink-800">
+                            የቃሉን የቁጥር ኮድ ያስገቡ (ለምሳሌ፡ 111)
+                        </span>
+                        <div id="word-breakdown-pills" class="flex flex-wrap items-center gap-1.5"></div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <input
+                            id="code-number-input"
+                            type="number"
+                            inputmode="numeric"
+                            min="0"
+                            placeholder="0"
+                            class="flex-1 bg-parchment-50 border-2 border-gold-600/60 focus:border-crimson-800 focus:outline-none rounded-xl px-4 py-2.5 text-lg sm:text-xl font-extrabold text-ink-900 tabular-nums"
+                        >
+                        <button id="submit-code-btn" type="button" class="px-5 py-2.5 rounded-xl bg-crimson-800 hover:bg-crimson-700 text-parchment-50 font-extrabold text-sm sm:text-base shadow-sm cursor-pointer transition-colors">
+                            <span id="ui-submit-code">አረጋግጥ</span>
+                        </button>
+                        <button id="clear-code-btn" type="button" class="px-3.5 py-2.5 rounded-xl bg-parchment-200 hover:bg-parchment-300 border border-gold-600/50 text-ink-900 font-bold text-sm cursor-pointer transition-colors">
+                            ✕
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Hard Mode Word Builder Panel (Target Number -> Meaningful Word) -->
+                <div id="word-builder-panel" class="hidden mt-4 pt-3 border-t border-gold-600/25">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <span id="word-builder-label" class="text-xs font-bold text-ink-800">
+                            የተሰጠውን ቁጥር የሚያሟላ ትርጉም ያለው ቃል ይገንቡ
+                        </span>
+                        <div class="flex items-center gap-1.5">
+                            <button id="hint-btn" type="button" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 border border-amber-500/60 text-amber-900 text-xs font-bold cursor-pointer transition-colors">
+                                💡 <span id="ui-hint-label">ፍንጭ</span>
+                            </button>
+                            <button id="backspace-btn" type="button" class="px-2.5 py-1 rounded-lg bg-parchment-200 hover:bg-parchment-300 border border-gold-600/50 text-ink-900 text-xs font-bold cursor-pointer transition-colors">
+                                ⌫ <span id="ui-undo-label">መልስ</span>
+                            </button>
+                            <button id="clear-word-btn" type="button" class="px-2.5 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 border border-rose-400 text-rose-900 text-xs font-bold cursor-pointer transition-colors">
+                                ✕ <span id="ui-clear-label">አጽዳ</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="built-word-tiles" class="min-h-[52px] bg-parchment-200/60 rounded-xl p-2 border border-dashed border-gold-600/45 flex flex-wrap items-center gap-2"></div>
+                </div>
+
+                <!-- Orthographic & Dictionary Note Strip -->
+                <div id="orthography-note" class="mt-3 px-3 py-2 rounded-xl bg-parchment-200/65 border border-gold-600/30 text-xs text-ink-800">
+                    ማስታወሻ፡ እንደ ሰ (60) እና ሠ (300) ወይም ሀ (5) እና ኀ (500) ያሉ ፊደላት የተለያየ የቀመር ዋጋ አላቸው።
+                </div>
+
+                <!-- Round Over Overlay -->
+                <div id="round-overlay" class="hidden absolute inset-0 bg-ink-900/92 backdrop-blur-xs text-parchment-50 flex flex-col items-center justify-center p-6 text-center z-20">
+                    <div class="text-gold-400 text-2xl mb-1">✦ ቃልና ቁጥር ✦</div>
+                    <h2 id="overlay-title" class="font-display text-2xl sm:text-3xl font-bold text-white">ጊዜው አልቋል!</h2>
+                    <p id="overlay-subtitle" class="text-sm text-parchment-200 mt-1.5 max-w-md"></p>
+                    <button id="restart-btn" type="button" class="mt-5 px-6 py-3 rounded-xl bg-gradient-to-b from-gold-400 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-ink-900 font-extrabold text-sm sm:text-base shadow-lg border border-parchment-50 transition-transform active:scale-95 cursor-pointer">
+                        እንደገና ጀምር
+                    </button>
+                </div>
+            </div>
+
+            <!-- Interactive 26-Key Abugida Board -->
+            <div class="space-y-2.5">
+                <div>
+                    <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-ink-700 mb-1 px-1">
+                        <span id="tier-title-units">አሃዶች (አ — ጠ)</span>
+                        <span id="tier-range-units" class="text-gold-700">1 – 9</span>
+                    </div>
+                    <div id="keyboard-units" class="grid grid-cols-9 gap-1.5 sm:gap-2"></div>
+                </div>
+
+                <div>
+                    <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-ink-700 mb-1 px-1">
+                        <span id="tier-title-tens">አስርዮሽ (የ — ጸ)</span>
+                        <span id="tier-range-tens" class="text-gold-700">10 – 90</span>
+                    </div>
+                    <div id="keyboard-tens" class="grid grid-cols-9 gap-1.5 sm:gap-2"></div>
+                </div>
+
+                <div>
+                    <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-ink-700 mb-1 px-1">
+                        <span id="tier-title-hundreds">መቶዎች (ቀ — ፐ)</span>
+                        <span id="tier-range-hundreds" class="text-gold-700">100 – 800</span>
+                    </div>
+                    <div id="keyboard-hundreds" class="grid grid-cols-8 gap-1.5 sm:gap-2"></div>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Bottom Harag Border -->
+        <div class="harag-border-bottom shrink-0"></div>
+    </div>
+
+    <!-- Study Chart Modal (መማሪያ ሠንጠረዥ) -->
+    <div id="study-modal" class="hidden fixed inset-0 bg-ink-900/75 backdrop-blur-xs z-50 flex items-center justify-center p-3 sm:p-6">
+        <div class="parchment-sheet w-full max-w-3xl max-h-[90vh] rounded-2xl border-2 border-gold-500 overflow-hidden flex flex-col shadow-2xl">
+            <div class="harag-border-top shrink-0"></div>
+
+            <div class="px-5 py-4 border-b border-gold-600/30 flex items-center justify-between bg-parchment-200/70">
+                <div>
+                    <h2 id="study-modal-title" class="font-display text-lg sm:text-xl font-bold text-crimson-800">📜 መማሪያ ሠንጠረዥ</h2>
+                    <p id="study-mode-subtitle" class="text-xs text-ink-700 mt-0.5"></p>
+                </div>
+                <button id="close-study-btn" type="button" class="w-9 h-9 rounded-xl bg-crimson-800 hover:bg-crimson-700 text-parchment-50 font-bold flex items-center justify-center shadow-xs cursor-pointer">
+                    ✕
+                </button>
+            </div>
+
+            <div class="p-4 sm:p-6 overflow-y-auto space-y-5">
+                <div id="study-formula-note" class="bg-parchment-200/80 border border-gold-600/40 rounded-xl p-3 text-xs text-ink-800 leading-relaxed"></div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="study-tables-container"></div>
+            </div>
+
+            <div class="harag-border-bottom shrink-0"></div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * ============================================================================
+         * 1. TOP-LEVEL EDITABLE DICTIONARIES (ቀላል ማስተካከያ መዝገቦች)
+         * ============================================================================
+         * Add new Latin keyboard aliases, Abugida characters/values, or words and
+         * target numbers directly in these dictionaries.
+         */
+
+        // Maps typed Latin keys/aliases to Abugida characters so users without an
+        // Amharic keyboard can type or add mappings effortlessly.
+        const LATIN_TO_FIDEL = {
+            "a": "አ",
+            "b": "በ",
+            "ba": "በ",
+            "g": "ገ",
+            "ga": "ገ",
+            "d": "ደ",
+            "h": "ሀ",
+            "w": "ወ",
+            "z": "ዘ",
+            "8": "ሐ",
+            "hh": "ሐ",
+            "t": "ጠ",
+            "tt": "ጠ",
+            "y": "የ",
+            "k": "ከ",
+            "l": "ለ",
+            "le": "ለ",
+            "m": "መ",
+            "ma": "መ",
+            "n": "ነ",
+            "na": "ነ",
+            "s": "ሰ",
+            "sa": "ሰ",
+            "70": "ዐ",
+            "f": "ፈ",
+            "fa": "ፈ",
+            "ts": "ጸ",
+            "q": "ቀ",
+            "r": "ረ",
+            "sh": "ሠ",
+            "300": "ሠ",
+            "400": "ተ",
+            "ta": "ተ",
+            "500": "ኀ",
+            "600": "ፀ",
+            "700": "ጰ",
+            "pe": "ፐ",
+            "p": "ፐ"
+        };
+
+        // Authentic 26-letter Abugida numerical sequence (አ = 1 through ፐ = 800)
+        const FIDEL_VALUES = {
+            // Units (1 - 9)
+            "አ": 1,
+            "በ": 2,
+            "ገ": 3,
+            "ደ": 4,
+            "ሀ": 5,
+            "ወ": 6,
+            "ዘ": 7,
+            "ሐ": 8,
+            "ጠ": 9,
+            // Tens (10 - 90)
+            "የ": 10,
+            "ከ": 20,
+            "ለ": 30,
+            "መ": 40,
+            "ነ": 50,
+            "ሰ": 60,
+            "ዐ": 70,
+            "ፈ": 80,
+            "ጸ": 90,
+            // Hundreds (100 - 800)
+            "ቀ": 100,
+            "ረ": 200,
+            "ሠ": 300,
+            "ተ": 400,
+            "ኀ": 500,
+            "ፀ": 600,
+            "ጰ": 700,
+            "ፐ": 800
+        };
+
+        // Metadata for the 26 Abugida characters
+        const FIDEL_META = {
+            "አ": { tier: "units", name: "አልፍ" },
+            "በ": { tier: "units", name: "ቤት" },
+            "ገ": { tier: "units", name: "ገምል" },
+            "ደ": { tier: "units", name: "ዴንት" },
+            "ሀ": { tier: "units", name: "ሆይ" },
+            "ወ": { tier: "units", name: "ዋው" },
+            "ዘ": { tier: "units", name: "ዛይ" },
+            "ሐ": { tier: "units", name: "ሐውት" },
+            "ጠ": { tier: "units", name: "ጠይት" },
+            "የ": { tier: "tens", name: "የማን" },
+            "ከ": { tier: "tens", name: "ካፍ" },
+            "ለ": { tier: "tens", name: "ላው" },
+            "መ": { tier: "tens", name: "ማይ" },
+            "ነ": { tier: "tens", name: "ናሕስ" },
+            "ሰ": { tier: "tens", name: "ሳት" },
+            "ዐ": { tier: "tens", name: "ዓይን" },
+            "ፈ": { tier: "tens", name: "አፍ" },
+            "ጸ": { tier: "tens", name: "ጸደይ" },
+            "ቀ": { tier: "hundreds", name: "ቃፍ" },
+            "ረ": { tier: "hundreds", name: "ርእስ" },
+            "ሠ": { tier: "hundreds", name: "ሠውት" },
+            "ተ": { tier: "hundreds", name: "ታው" },
+            "ኀ": { tier: "hundreds", name: "ኀርም" },
+            "ፀ": { tier: "hundreds", name: "ጸጳ" },
+            "ጰ": { tier: "hundreds", name: "ጰይት" },
+            "ፐ": { tier: "hundreds", name: "ፕሳ" }
+        };
+
+        // Dictionary of words with clues, breakdown letters, and target codes.
+        // In Easy/Medium modes, players deduce the word's numerical code (e.g., አልፋ -> 111 via አ=1 + ለ=30 + ፈ=80).
+        // In Hard mode (v^2), players build a meaningful word whose squared letter values sum to the target.
+        const WORD_BANK = [
+            {
+                word: "አልፋ",
+                letters: ["አ", "ለ", "ፈ"],
+                code: 111,
+                clueAm: "ፍንጭ፡ የመጀመሪያ / መነሻ ቃል (አ=1 + ለ=30 + ፈ=80 = 111)",
+                clueEn: "Clue: First / initial concept (አ=1 + ለ=30 + ፈ=80 = 111)",
+                noteAm: "አልፋ (111) በቀላል ሁኔታ በአ=1፣ ለ=30፣ ፈ=80 ይሰላል።",
+                noteEn: "አልፋ (111) sums አ (1) + ለ (30) + ፈ (80)."
+            },
+            {
+                word: "ቀመር",
+                letters: ["ቀ", "መ", "ረ"],
+                code: 340,
+                clueAm: "ፍንጭ፡ የቁጥርና የፊደል ስሌት ጥበብ",
+                clueEn: "Clue: Art of numerical & letter calculation",
+                noteAm: "ቀ (100) + መ (40) + ረ (200) = 340።",
+                noteEn: "ቀ (100) + መ (40) + ረ (200) = 340."
+            },
+            {
+                word: "ሰላም",
+                letters: ["ሰ", "ለ", "መ"],
+                code: 130,
+                clueAm: "ፍንጭ፡ እርጋታ፣ ጤና እና ብልጽግና",
+                clueEn: "Clue: Peace, harmony, and well-being",
+                noteAm: "ሰ (60) + ለ (30) + መ (40) = 130 (ሰ ከ ሠ=300 ይለያል)።",
+                noteEn: "ሰ (60) + ለ (30) + መ (40) = 130 (ሰ differs from ሠ=300)."
+            },
+            {
+                word: "ፍቅር",
+                letters: ["ፈ", "ቀ", "ረ"],
+                code: 380,
+                clueAm: "ፍንጭ፡ ጥልቅ ፍላጎትና መተሳሰብ",
+                clueEn: "Clue: Deep affection and bond",
+                noteAm: "ፈ (80) + ቀ (100) + ረ (200) = 380።",
+                noteEn: "ፈ (80) + ቀ (100) + ረ (200) = 380."
+            },
+            {
+                word: "በረከት",
+                letters: ["በ", "ረ", "ከ", "ተ"],
+                code: 622,
+                clueAm: "ፍንጭ፡ ጸጋ፣ በረከትና ስኬት",
+                clueEn: "Clue: Blessing, grace, and abundance",
+                noteAm: "በ (2) + ረ (200) + ከ (20) + ተ (400) = 622።",
+                noteEn: "በ (2) + ረ (200) + ከ (20) + ተ (400) = 622."
+            },
+            {
+                word: "ጥበብ",
+                letters: ["ጠ", "በ"],
+                code: 11,
+                clueAm: "ፍንጭ፡ ማስተዋልና እውቀት",
+                clueEn: "Clue: Wisdom and discernment",
+                noteAm: "ጠ (9) + በ (2) = 11።",
+                noteEn: "ጠ (9) + በ (2) = 11."
+            }
+        ];
+
+        // User-facing localized text (Amharic default; English shown only when toggled)
+        const UI_TEXT = {
+            am: {
+                title: "ቃልና ቁጥር",
+                subtitle: "የቃልና የቁጥር ቀመር ፈተና (አ — ፐ)",
+                studyMobile: "መማሪያ ሠንጠረዥ",
+                studyDesktop: "መማሪያ ሠንጠረዥ",
+                begena: "በገና",
+                timeLabel: "ጊዜ",
+                streakLabel: "ተከታታይ",
+                scoreLabel: "ነጥብ",
+                bestLabel: "ከፍተኛ",
+                modeEasy: "ቀላል",
+                modeMedium: "መካከለኛ",
+                modeHard: "ከባድ (v²)",
+                modeEasyDesc: "ቀላል፡ የቃሉን የቁጥር ኮድ ያስገቡ (ለምሳሌ፡ አልፋ → 111) ከፊደል ፍንጭ ጋር።",
+                modeMediumDesc: "መካከለኛ፡ የተገለበጠ ቅደም ተከተል (አ = 800 እስከ ፐ = 1)፣ ፊደል ፍንጭ የለውም።",
+                modeHardDesc: "ከባድ (v²)፡ የተሰጠውን ቁጥር የሚያሟላ ትርጉም ያለው ቃል በፊደላት ይገንቡ።",
+                promptWordBadge: "የሚሰላ ቃል",
+                promptTargetBadge: "የሚፈለግ ቁጥር (v²)",
+                deductionCodeBadge: "የቁጥር ኮድ ያስገቡ",
+                deductionSumBadge: "የተገነባ ቃል ድምር",
+                codeEntryLabel: "የቃሉን የቁጥር ኮድ ያስገቡ",
+                wordBuilderLabel: "ትርጉም ያለው ቃል ለመገንባት ፊደላትን ይምረጡ",
+                submitCode: "አረጋግጥ",
+                hintBtn: "ፍንጭ",
+                undoBtn: "መልስ",
+                clearBtn: "አጽዳ",
+                defaultCodeFeedback: "ቁጥር ያስገቡ እና አረጋግጥ የሚለውን ይጫኑ",
+                defaultWordFeedback: "የሚፈለገውን ቁጥር ለማሟላት ፊደል ይምረጡ",
+                exactMatchMsg: "✨ ትክክል! በጣም ጥሩ! ✨",
+                lowSumMsg: (diff) => `ዝቅተኛ ነው — +${diff.toLocaleString()} ይጎድላል`,
+                highSumMsg: (diff) => `ከፍተኛ ነው — በ +${diff.toLocaleString()} በልጧል`,
+                wrongCodeMsg: (expected) => `✕ ትክክል አይደለም (ትክክለኛው ኮድ ${expected.toLocaleString()} ነበር)`,
+                orthoNote: "ማስታወሻ፡ እንደ ሰ (60) እና ሠ (300) ወይም ሀ (5) እና ኀ (500) ያሉ ፊደላት የተለያየ የቀመር ዋጋ አላቸው።",
+                tierUnits: "አሃዶች (አ — ጠ)",
+                tierTens: "አስርዮሽ (የ — ጸ)",
+                tierHundreds: "መቶዎች (ቀ — ፐ)",
+                timeUpTitle: "ጊዜው አልቋል!",
+                timeUpBody: (solved, score) => `${solved} ጥያቄዎችን በ ${score.toLocaleString()} ነጥብ አጠናቀዋል።`,
+                playAgain: "እንደገና ጀምር",
+                studyTitle: "📜 መማሪያ ሠንጠረዥ"
+            },
+            en: {
+                title: "Kal & Kutir",
+                subtitle: "Word-to-Value Deduction (አ — ፐ)",
+                studyMobile: "Chart",
+                studyDesktop: "Study Chart",
+                begena: "Begena",
+                timeLabel: "Time",
+                streakLabel: "Streak",
+                scoreLabel: "Score",
+                bestLabel: "Best",
+                modeEasy: "Easy",
+                modeMedium: "Medium",
+                modeHard: "Hard (v²)",
+                modeEasyDesc: "Easy: Enter the numeric code for the shown word (e.g., አልፋ → 111) with key hints.",
+                modeMediumDesc: "Medium: Full reversed sequence (አ = 800 down to ፐ = 1), key hints hidden.",
+                modeHardDesc: "Hard (v²): Build a meaningful word whose squared letter values sum to the target.",
+                promptWordBadge: "Word to Decode",
+                promptTargetBadge: "Target Value (v²)",
+                deductionCodeBadge: "Enter Numeric Code",
+                deductionSumBadge: "Built Word Sum",
+                codeEntryLabel: "Enter the total numeric code of the word",
+                wordBuilderLabel: "Select letters to form a meaningful word matching the target",
+                submitCode: "Check",
+                hintBtn: "Hint",
+                undoBtn: "Undo",
+                clearBtn: "Clear",
+                defaultCodeFeedback: "Enter a number and press Check",
+                defaultWordFeedback: "Select letters to reach the target number",
+                exactMatchMsg: "✨ Exact match! Well done! ✨",
+                lowSumMsg: (diff) => `Too low — need +${diff.toLocaleString()} more`,
+                highSumMsg: (diff) => `Too high — over by +${diff.toLocaleString()}`,
+                wrongCodeMsg: (expected) => `✕ Not quite (expected code was ${expected.toLocaleString()})`,
+                orthoNote: "Note: Letters like ሰ (60) vs. ሠ (300) or ሀ (5) vs. ኀ (500) carry distinct values.",
+                tierUnits: "Units (አ — ጠ)",
+                tierTens: "Tens (የ — ጸ)",
+                tierHundreds: "Hundreds (ቀ — ፐ)",
+                timeUpTitle: "Time's Up!",
+                timeUpBody: (solved, score) => `You solved ${solved} rounds for ${score.toLocaleString()} points.`,
+                playAgain: "Play Again",
+                studyTitle: "📜 Study Chart"
+            }
+        };
+
+        /**
+         * ============================================================================
+         * 2. PROCEDURAL BEGENA SYNTHESIZER & SOUND EFFECTS (WEB AUDIO API)
+         * ============================================================================
+         */
+        class BegenaAudioEngine {
+            constructor() {
+                this.ctx = null;
+                this.masterGain = null;
+                this.isPlaying = false;
+                this.loopTimer = null;
+                this.volume = 0.55;
+                this.stepIndex = 0;
+                this.scale = [73.42, 82.41, 98.00, 110.00, 130.81, 146.83, 164.81, 196.00, 220.00];
+                this.pattern = [0, 3, 5, 3, 2, 0, 4, 3, 0, 5, 6, 5, 3, 2, 1, 0];
+            }
+
+            initContext() {
+                if (!this.ctx) {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    this.ctx = new AudioCtx();
+                    this.masterGain = this.ctx.createGain();
+                    this.masterGain.gain.setValueAtTime(this.volume, this.ctx.currentTime);
+                    this.masterGain.connect(this.ctx.destination);
+                }
+                if (this.ctx.state === "suspended") {
+                    this.ctx.resume();
+                }
+            }
+
+            setVolume(val) {
+                this.volume = parseFloat(val);
+                if (this.masterGain && this.ctx) {
+                    this.masterGain.gain.setTargetAtTime(this.volume, this.ctx.currentTime, 0.05);
+                }
+            }
+
+            pluckString(freq, duration = 2.6, velocity = 0.34) {
+                if (!this.ctx) return;
+                const now = this.ctx.currentTime;
+
+                const oscFund = this.ctx.createOscillator();
+                oscFund.type = "triangle";
+                oscFund.frequency.setValueAtTime(freq, now);
+                oscFund.frequency.exponentialRampToValueAtTime(freq * 0.996, now + 0.18);
+
+                const oscBuzz = this.ctx.createOscillator();
+                oscBuzz.type = "sawtooth";
+                oscBuzz.frequency.setValueAtTime(freq * 2, now);
+
+                const buzzFilter = this.ctx.createBiquadFilter();
+                buzzFilter.type = "bandpass";
+                buzzFilter.frequency.setValueAtTime(freq * 4.5, now);
+                buzzFilter.Q.setValueAtTime(3.2, now);
+
+                const buzzGain = this.ctx.createGain();
+                buzzGain.gain.setValueAtTime(0.0001, now);
+                buzzGain.gain.linearRampToValueAtTime(velocity * 0.22, now + 0.03);
+                buzzGain.gain.exponentialRampToValueAtTime(0.0001, now + duration * 0.65);
+
+                const bodyFilter = this.ctx.createBiquadFilter();
+                bodyFilter.type = "lowpass";
+                bodyFilter.frequency.setValueAtTime(freq * 5, now);
+                bodyFilter.frequency.exponentialRampToValueAtTime(freq * 1.4, now + duration);
+
+                const noteGain = this.ctx.createGain();
+                noteGain.gain.setValueAtTime(0.0001, now);
+                noteGain.gain.linearRampToValueAtTime(velocity, now + 0.025);
+                noteGain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+                oscFund.connect(bodyFilter);
+                bodyFilter.connect(noteGain);
+                oscBuzz.connect(buzzFilter);
+                buzzFilter.connect(buzzGain);
+
+                noteGain.connect(this.masterGain);
+                buzzGain.connect(this.masterGain);
+
+                oscFund.start(now);
+                oscBuzz.start(now);
+                oscFund.stop(now + duration + 0.05);
+                oscBuzz.stop(now + duration + 0.05);
+            }
+
+            toggleMusic() {
+                this.initContext();
+                if (this.isPlaying) {
+                    this.stopMusic();
+                } else {
+                    this.startMusic();
+                }
+                return this.isPlaying;
+            }
+
+            startMusic() {
+                this.initContext();
+                if (this.isPlaying) return;
+                this.isPlaying = true;
+
+                const tick = () => {
+                    if (!this.isPlaying) return;
+                    const freq = this.scale[this.pattern[this.stepIndex % this.pattern.length]];
+                    this.pluckString(freq, 2.8, 0.34);
+                    if (this.stepIndex % 4 === 0) {
+                        this.pluckString(this.scale[0], 3.4, 0.25);
+                    }
+                    this.stepIndex++;
+                    this.loopTimer = setTimeout(tick, 780 + Math.floor(Math.random() * 110));
+                };
+                tick();
+            }
+
+            stopMusic() {
+                this.isPlaying = false;
+                if (this.loopTimer) {
+                    clearTimeout(this.loopTimer);
+                    this.loopTimer = null;
+                }
+            }
+
+            playPluck(ratio = 0.5) {
+                try {
+                    this.initContext();
+                    this.pluckString(293.66 * (0.85 + ratio * 0.65), 0.65, 0.22);
+                } catch (e) {}
+            }
+
+            playSuccess() {
+                try {
+                    this.initContext();
+                    [293.66, 369.99, 440.00, 587.33].forEach((f, idx) => {
+                        setTimeout(() => this.pluckString(f, 1.1, 0.28), idx * 75);
+                    });
+                } catch (e) {}
+            }
+
+            playError() {
+                try {
+                    this.initContext();
+                    this.pluckString(65.41, 0.5, 0.34);
+                } catch (e) {}
+            }
+        }
+
+        const begenaAudio = new BegenaAudioEngine();
+
+        /**
+         * ============================================================================
+         * 3. GAME LOGIC & STATE
+         * ============================================================================
+         */
+        const STORAGE_KEY_BEST = "kal_na_kutir_best_v1";
+        const ORDERED_CHARS = Object.keys(FIDEL_VALUES);
+        const REVERSED_BASES = ORDERED_CHARS.map(ch => FIDEL_VALUES[ch]).reverse();
+
+        function getActiveMap(mode) {
+            const map = {};
+            ORDERED_CHARS.forEach((ch, idx) => {
+                const base = FIDEL_VALUES[ch];
+                let value = base;
+                if (mode === "medium") {
+                    value = REVERSED_BASES[idx];
+                } else if (mode === "hard") {
+                    value = base * base;
+                }
+                map[ch] = {
+                    char: ch,
+                    index: idx,
+                    base,
+                    value,
+                    tier: FIDEL_META[ch].tier,
+                    name: FIDEL_META[ch].name
+                };
+            });
+            return map;
+        }
+
+        function computeWordValue(letters, mode) {
+            const activeMap = getActiveMap(mode);
+            return letters.reduce((sum, ch) => sum + (activeMap[ch]?.value || 0), 0);
+        }
+
+        const state = {
+            lang: "am",
+            mode: "easy",
+            activeMap: getActiveMap("easy"),
+            currentEntry: WORD_BANK[0],
+            expectedTarget: 111,
+            builtLetters: [],
+            score: 0,
+            streak: 0,
+            solvedCount: 0,
+            timeLeft: 60,
+            timerInterval: null,
+            isRoundActive: false,
+            typedAliasBuffer: "",
+            bestScores: { easy: 0, medium: 0, hard: 0 }
+        };
+
+        const dom = {
+            langAmBtn: document.getElementById("lang-am-btn"),
+            langEnBtn: document.getElementById("lang-en-btn"),
+            uiTitle: document.getElementById("ui-title"),
+            uiSubtitle: document.getElementById("ui-subtitle"),
+            uiStudyMobileLabel: document.getElementById("ui-study-mobile-label"),
+            uiStudyDesktopLabel: document.getElementById("ui-study-desktop-label"),
+            uiBegenaLabel: document.getElementById("ui-begena-label"),
+            hudLabelTime: document.getElementById("hud-label-time"),
+            hudLabelStreak: document.getElementById("hud-label-streak"),
+            hudLabelScore: document.getElementById("hud-label-score"),
+            hudLabelBest: document.getElementById("hud-label-best"),
+            modeDescBar: document.getElementById("mode-description-bar"),
+            hudTimer: document.getElementById("hud-timer"),
+            hudStreak: document.getElementById("hud-streak"),
+            hudScore: document.getElementById("hud-score"),
+            hudBest: document.getElementById("hud-best"),
+            scorePopupAnchor: document.getElementById("score-popup-anchor"),
+            modeBtns: document.querySelectorAll(".mode-btn"),
+            gameArena: document.getElementById("game-arena"),
+            promptBadge: document.getElementById("prompt-badge"),
+            promptMainDisplay: document.getElementById("prompt-main-display"),
+            promptClueDisplay: document.getElementById("prompt-clue-display"),
+            deductionCard: document.getElementById("deduction-card"),
+            deductionBadge: document.getElementById("deduction-badge"),
+            deductionValueDisplay: document.getElementById("deduction-value-display"),
+            deductionFeedback: document.getElementById("deduction-feedback"),
+            codeEntryPanel: document.getElementById("code-entry-panel"),
+            codeEntryLabel: document.getElementById("code-entry-label"),
+            wordBreakdownPills: document.getElementById("word-breakdown-pills"),
+            codeNumberInput: document.getElementById("code-number-input"),
+            submitCodeBtn: document.getElementById("submit-code-btn"),
+            uiSubmitCode: document.getElementById("ui-submit-code"),
+            clearCodeBtn: document.getElementById("clear-code-btn"),
+            wordBuilderPanel: document.getElementById("word-builder-panel"),
+            wordBuilderLabel: document.getElementById("word-builder-label"),
+            hintBtn: document.getElementById("hint-btn"),
+            backspaceBtn: document.getElementById("backspace-btn"),
+            clearWordBtn: document.getElementById("clear-word-btn"),
+            uiHintLabel: document.getElementById("ui-hint-label"),
+            uiUndoLabel: document.getElementById("ui-undo-label"),
+            uiClearLabel: document.getElementById("ui-clear-label"),
+            builtWordTiles: document.getElementById("built-word-tiles"),
+            orthographyNote: document.getElementById("orthography-note"),
+            tierTitleUnits: document.getElementById("tier-title-units"),
+            tierTitleTens: document.getElementById("tier-title-tens"),
+            tierTitleHundreds: document.getElementById("tier-title-hundreds"),
+            tierRangeUnits: document.getElementById("tier-range-units"),
+            tierRangeTens: document.getElementById("tier-range-tens"),
+            tierRangeHundreds: document.getElementById("tier-range-hundreds"),
+            keyboardUnits: document.getElementById("keyboard-units"),
+            keyboardTens: document.getElementById("keyboard-tens"),
+            keyboardHundreds: document.getElementById("keyboard-hundreds"),
+            roundOverlay: document.getElementById("round-overlay"),
+            overlayTitle: document.getElementById("overlay-title"),
+            overlaySubtitle: document.getElementById("overlay-subtitle"),
+            restartBtn: document.getElementById("restart-btn"),
+            begenaControls: document.getElementById("begena-controls"),
+            begenaToggleBtn: document.getElementById("begena-toggle-btn"),
+            begenaPlayIcon: document.getElementById("begena-play-icon"),
+            begenaVolume: document.getElementById("begena-volume"),
+            studyModal: document.getElementById("study-modal"),
+            studyModalTitle: document.getElementById("study-modal-title"),
+            studyModeSubtitle: document.getElementById("study-mode-subtitle"),
+            studyFormulaNote: document.getElementById("study-formula-note"),
+            studyTablesContainer: document.getElementById("study-tables-container"),
+            openStudyBtn: document.getElementById("open-study-btn"),
+            openStudyMobile: document.getElementById("open-study-mobile"),
+            closeStudyBtn: document.getElementById("close-study-btn")
+        };
+
+        function t() {
+            return UI_TEXT[state.lang];
+        }
+
+        function setLanguage(lang) {
+            state.lang = lang;
+            document.documentElement.lang = lang;
+
+            if (lang === "am") {
+                dom.langAmBtn.className = "px-2.5 py-1 rounded-lg text-xs font-bold bg-crimson-800 text-parchment-50 cursor-pointer transition-colors";
+                dom.langEnBtn.className = "px-2.5 py-1 rounded-lg text-xs font-bold text-ink-800 hover:bg-parchment-300/70 cursor-pointer transition-colors";
+            } else {
+                dom.langEnBtn.className = "px-2.5 py-1 rounded-lg text-xs font-bold bg-crimson-800 text-parchment-50 cursor-pointer transition-colors";
+                dom.langAmBtn.className = "px-2.5 py-1 rounded-lg text-xs font-bold text-ink-800 hover:bg-parchment-300/70 cursor-pointer transition-colors";
+            }
+
+            const loc = t();
+            dom.uiTitle.textContent = loc.title;
+            dom.uiSubtitle.textContent = loc.subtitle;
+            dom.uiStudyMobileLabel.textContent = loc.studyMobile;
+            dom.uiStudyDesktopLabel.textContent = loc.studyDesktop;
+            dom.uiBegenaLabel.textContent = loc.begena;
+            dom.hudLabelTime.textContent = loc.timeLabel;
+            dom.hudLabelStreak.textContent = loc.streakLabel;
+            dom.hudLabelScore.textContent = loc.scoreLabel;
+            dom.hudLabelBest.textContent = loc.bestLabel;
+            dom.codeEntryLabel.textContent = loc.codeEntryLabel;
+            dom.wordBuilderLabel.textContent = loc.wordBuilderLabel;
+            dom.uiSubmitCode.textContent = loc.submitCode;
+            dom.uiHintLabel.textContent = loc.hintBtn;
+            dom.uiUndoLabel.textContent = loc.undoBtn;
+            dom.uiClearLabel.textContent = loc.clearBtn;
+            dom.orthographyNote.textContent = loc.orthoNote;
+            dom.tierTitleUnits.textContent = loc.tierUnits;
+            dom.tierTitleTens.textContent = loc.tierTens;
+            dom.tierTitleHundreds.textContent = loc.tierHundreds;
+            dom.overlayTitle.textContent = loc.timeUpTitle;
+            dom.restartBtn.textContent = loc.playAgain;
+            dom.studyModalTitle.textContent = loc.studyTitle;
+
+            applyModeLabels();
+            renderRoundPrompt();
+            if (!state.isRoundActive && !dom.roundOverlay.classList.contains("hidden")) {
+                dom.overlaySubtitle.textContent = loc.timeUpBody(state.solvedCount, state.score);
+            }
+        }
+
+        function applyModeLabels() {
+            const loc = t();
+            if (state.mode === "easy") {
+                dom.modeDescBar.textContent = loc.modeEasyDesc;
+                dom.tierRangeUnits.textContent = "1 – 9";
+                dom.tierRangeTens.textContent = "10 – 90";
+                dom.tierRangeHundreds.textContent = "100 – 800";
+            } else if (state.mode === "medium") {
+                dom.modeDescBar.textContent = loc.modeMediumDesc;
+                dom.tierRangeUnits.textContent = "800 → 90";
+                dom.tierRangeTens.textContent = "80 → 9";
+                dom.tierRangeHundreds.textContent = "8 → 1";
+            } else {
+                dom.modeDescBar.textContent = loc.modeHardDesc;
+                dom.tierRangeUnits.textContent = "1 – 81";
+                dom.tierRangeTens.textContent = "100 – 8,100";
+                dom.tierRangeHundreds.textContent = "10,000 – 640,000";
+            }
+        }
+
+        function switchDifficulty(newMode) {
+            state.mode = newMode;
+            state.activeMap = getActiveMap(newMode);
+
+            dom.modeBtns.forEach(btn => {
+                const active = btn.dataset.mode === newMode;
+                btn.className = active
+                    ? "mode-btn px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer bg-crimson-800 text-parchment-50 shadow-xs"
+                    : "mode-btn px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer text-ink-800 hover:bg-parchment-100/70";
+            });
+
+            applyModeLabels();
+            renderKeyboard();
+            startSession();
+        }
+
+        function loadBestScores() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY_BEST);
+                if (raw) {
+                    state.bestScores = { ...state.bestScores, ...JSON.parse(raw) };
+                }
+            } catch (e) {}
+        }
+
+        function saveBestScores() {
+            try {
+                localStorage.setItem(STORAGE_KEY_BEST, JSON.stringify(state.bestScores));
+            } catch (e) {}
+        }
+
+        function startSession() {
+            clearInterval(state.timerInterval);
+            state.score = 0;
+            state.streak = 0;
+            state.solvedCount = 0;
+            state.timeLeft = 60;
+            state.isRoundActive = true;
+            state.typedAliasBuffer = "";
+
+            dom.roundOverlay.classList.add("hidden");
+            updateHUD();
+            pickNextEntry();
+
+            state.timerInterval = setInterval(() => {
+                if (!state.isRoundActive) return;
+                state.timeLeft--;
+                updateHUD();
+                if (state.timeLeft <= 0) {
+                    endSession();
+                }
+            }, 1000);
+        }
+
+        function endSession() {
+            state.isRoundActive = false;
+            clearInterval(state.timerInterval);
+
+            if (state.score > state.bestScores[state.mode]) {
+                state.bestScores[state.mode] = state.score;
+                saveBestScores();
+                updateHUD();
+            }
+
+            dom.overlaySubtitle.textContent = t().timeUpBody(state.solvedCount, state.score);
+            dom.roundOverlay.classList.remove("hidden");
+        }
+
+        function updateHUD() {
+            dom.hudTimer.textContent = `${state.timeLeft}s`;
+            if (state.timeLeft <= 10) {
+                dom.hudTimer.classList.add("text-rose-600", "animate-pulse");
+            } else {
+                dom.hudTimer.classList.remove("text-rose-600", "animate-pulse");
+            }
+            dom.hudStreak.textContent = `${state.streak} 🔥`;
+            dom.hudScore.textContent = state.score.toLocaleString();
+            dom.hudBest.textContent = state.bestScores[state.mode].toLocaleString();
+        }
+
+        function pickNextEntry() {
+            clearHints();
+            state.builtLetters = [];
+            state.typedAliasBuffer = "";
+            dom.codeNumberInput.value = "";
+
+            // Pick a word entry from WORD_BANK (starting with አልፋ on first Easy round)
+            if (state.solvedCount === 0 && state.mode === "easy") {
+                state.currentEntry = WORD_BANK[0];
+            } else {
+                const idx = Math.floor(Math.random() * WORD_BANK.length);
+                state.currentEntry = WORD_BANK[idx];
+            }
+
+            const validLetters = state.currentEntry.letters.filter(ch => Boolean(state.activeMap[ch]));
+            if (state.mode === "easy") {
+                state.expectedTarget = state.currentEntry.code || computeWordValue(validLetters, "easy");
+            } else if (state.mode === "medium") {
+                state.expectedTarget = computeWordValue(validLetters, "medium");
+            } else {
+                state.expectedTarget = computeWordValue(validLetters, "hard");
+            }
+
+            renderRoundPrompt();
+            updateKeyboardSelection();
+        }
+
+        function renderRoundPrompt() {
+            const loc = t();
+            const entry = state.currentEntry;
+            const clueText = state.lang === "am" ? entry.clueAm : entry.clueEn;
+
+            if (state.mode === "hard") {
+                // Hard Mode: Given Target Number -> Construct a Meaningful Word
+                dom.promptBadge.textContent = loc.promptTargetBadge;
+                dom.promptMainDisplay.textContent = state.expectedTarget.toLocaleString();
+                dom.promptClueDisplay.textContent = clueText;
+
+                dom.deductionBadge.textContent = loc.deductionSumBadge;
+                dom.codeEntryPanel.classList.add("hidden");
+                dom.wordBuilderPanel.classList.remove("hidden");
+                renderBuiltWordTiles();
+            } else {
+                // Easy & Medium Modes: Given Word -> Enter Numeric Code
+                dom.promptBadge.textContent = loc.promptWordBadge;
+                dom.promptMainDisplay.textContent = entry.word;
+                dom.promptClueDisplay.textContent = clueText;
+
+                dom.deductionBadge.textContent = loc.deductionCodeBadge;
+                dom.codeEntryPanel.classList.remove("hidden");
+                dom.wordBuilderPanel.classList.add("hidden");
+
+                const currentInputVal = parseInt(dom.codeNumberInput.value, 10);
+                dom.deductionValueDisplay.textContent = Number.isNaN(currentInputVal) ? "0" : currentInputVal.toLocaleString();
+                dom.deductionFeedback.textContent = loc.defaultCodeFeedback;
+                dom.deductionFeedback.className = "text-xs font-semibold text-ink-700 mt-1.5 px-2";
+                dom.deductionCard.className = "bg-parchment-100 rounded-xl p-4 border-2 border-gold-600/40 flex flex-col items-center justify-center text-center transition-all";
+
+                // Show letter breakdown pills in Easy mode
+                if (state.mode === "easy") {
+                    dom.wordBreakdownPills.innerHTML = entry.letters.map(ch => {
+                        const val = state.activeMap[ch]?.value;
+                        return val !== undefined
+                            ? `<span class="px-2 py-0.5 rounded-md bg-parchment-200 border border-gold-600/40 text-[11px] font-bold text-ink-800">${ch}: ${val}</span>`
+                            : `<span class="px-2 py-0.5 rounded-md bg-parchment-200/70 border border-gold-600/30 text-[11px] font-bold text-ink-700">${ch}</span>`;
+                    }).join("");
+                } else {
+                    dom.wordBreakdownPills.innerHTML = entry.letters.map(ch =>
+                        `<span class="px-2 py-0.5 rounded-md bg-parchment-200/80 border border-gold-600/40 text-[11px] font-bold text-ink-800">${ch}</span>`
+                    ).join("");
+                }
+            }
+        }
+
+        function handleCodeSubmit() {
+            if (!state.isRoundActive || state.mode === "hard") return;
+            const loc = t();
+            const userNum = parseInt(dom.codeNumberInput.value, 10);
+            if (Number.isNaN(userNum)) return;
+
+            dom.deductionValueDisplay.textContent = userNum.toLocaleString();
+
+            if (userNum === state.expectedTarget) {
+                dom.deductionCard.className = "bg-emerald-100 rounded-xl p-4 border-2 border-emerald-600 flex flex-col items-center justify-center text-center transition-all";
+                dom.deductionFeedback.textContent = loc.exactMatchMsg;
+                dom.deductionFeedback.className = "text-xs font-extrabold text-emerald-800 mt-1.5 px-2";
+                handleWin();
+            } else {
+                begenaAudio.playError();
+                state.streak = 0;
+                updateHUD();
+                dom.deductionCard.className = "bg-rose-100/90 rounded-xl p-4 border-2 border-rose-600 flex flex-col items-center justify-center text-center transition-all animate-shake";
+                dom.deductionFeedback.textContent = loc.wrongCodeMsg(state.expectedTarget);
+                dom.deductionFeedback.className = "text-xs font-bold text-rose-700 mt-1.5 px-2";
+                setTimeout(() => dom.deductionCard.classList.remove("animate-shake"), 400);
+            }
+        }
+
+        function handleHardLetterPick(ch) {
+            if (!state.isRoundActive || state.mode !== "hard") return;
+            const item = state.activeMap[ch];
+            if (!item) return;
+
+            begenaAudio.playPluck(item.index / 25);
+
+            const idx = state.builtLetters.indexOf(ch);
+            if (idx !== -1) {
+                state.builtLetters.splice(idx, 1);
+            } else {
+                state.builtLetters.push(ch);
+            }
+
+            const btn = document.querySelector(`.fidel-key[data-char="${ch}"]`);
+            if (btn) btn.classList.remove("hint-glow");
+
+            updateKeyboardSelection();
+            renderBuiltWordTiles();
+            evaluateHardSum();
+        }
+
+        function renderBuiltWordTiles() {
+            const loc = t();
+            const currentSum = computeWordValue(state.builtLetters, "hard");
+            dom.deductionValueDisplay.textContent = currentSum.toLocaleString();
+
+            if (!state.builtLetters.length) {
+                dom.builtWordTiles.innerHTML = `<span class="text-xs text-ink-700/70 italic px-2">${loc.defaultWordFeedback}</span>`;
+                dom.deductionFeedback.textContent = loc.defaultWordFeedback;
+                dom.deductionFeedback.className = "text-xs font-semibold text-ink-700 mt-1.5 px-2";
+                dom.deductionCard.className = "bg-parchment-100 rounded-xl p-4 border-2 border-gold-600/40 flex flex-col items-center justify-center text-center transition-all";
+                return;
+            }
+
+            dom.builtWordTiles.innerHTML = state.builtLetters.map((ch, i) => {
+                const plus = i > 0 ? `<span class="text-gold-700 font-extrabold text-sm">+</span>` : "";
+                const val = state.activeMap[ch].value;
+                return `
+                    ${plus}
+                    <button type="button" data-remove-hard="${ch}" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-parchment-50 border border-gold-600 shadow-2xs hover:bg-rose-50 cursor-pointer">
+                        <span class="text-base font-bold text-crimson-800">${ch}</span>
+                        <span class="text-[11px] font-bold text-ink-800 tabular-nums">(${val.toLocaleString()})</span>
+                    </button>
+                `;
+            }).join("") + `
+                <span class="text-ink-800 font-extrabold text-sm mx-1">=</span>
+                <span class="px-2.5 py-1 rounded-lg bg-gold-500/20 border border-gold-600/40 text-sm font-extrabold text-ink-900 tabular-nums">${currentSum.toLocaleString()}</span>
+            `;
+
+            dom.builtWordTiles.querySelectorAll("button[data-remove-hard]").forEach(btn => {
+                btn.addEventListener("click", () => handleHardLetterPick(btn.dataset.removeHard));
+            });
+        }
+
+        function evaluateHardSum() {
+            const loc = t();
+            const currentSum = computeWordValue(state.builtLetters, "hard");
+            const diff = state.expectedTarget - currentSum;
+
+            if (currentSum === state.expectedTarget) {
+                dom.deductionCard.className = "bg-emerald-100 rounded-xl p-4 border-2 border-emerald-600 flex flex-col items-center justify-center text-center transition-all";
+                dom.deductionFeedback.textContent = loc.exactMatchMsg;
+                dom.deductionFeedback.className = "text-xs font-extrabold text-emerald-800 mt-1.5 px-2";
+                handleWin();
+            } else if (currentSum > state.expectedTarget) {
+                begenaAudio.playError();
+                dom.deductionCard.className = "bg-rose-100/90 rounded-xl p-4 border-2 border-rose-600 flex flex-col items-center justify-center text-center transition-all animate-shake";
+                dom.deductionFeedback.textContent = loc.highSumMsg(Math.abs(diff));
+                dom.deductionFeedback.className = "text-xs font-bold text-rose-700 mt-1.5 px-2";
+                setTimeout(() => dom.deductionCard.classList.remove("animate-shake"), 400);
+            } else {
+                dom.deductionCard.className = "bg-parchment-100 rounded-xl p-4 border-2 border-gold-500 flex flex-col items-center justify-center text-center transition-all";
+                dom.deductionFeedback.textContent = loc.lowSumMsg(diff);
+                dom.deductionFeedback.className = "text-xs font-semibold text-gold-700 mt-1.5 px-2";
+            }
+        }
+
+        function handleWin() {
+            begenaAudio.playSuccess();
+            state.streak++;
+            state.solvedCount++;
+
+            const mult = state.mode === "hard" ? 3 : (state.mode === "medium" ? 2 : 1);
+            const earned = (100 * mult) + (state.streak * 25);
+            state.score += earned;
+            state.timeLeft = Math.min(99, state.timeLeft + 4);
+
+            if (state.score > state.bestScores[state.mode]) {
+                state.bestScores[state.mode] = state.score;
+                saveBestScores();
+            }
+
+            updateHUD();
+            showScorePopup(`+${earned} (+4s)`);
+            dom.gameArena.classList.add("animate-celebrate");
+
+            setTimeout(() => {
+                dom.gameArena.classList.remove("animate-celebrate");
+                if (state.isRoundActive) {
+                    pickNextEntry();
+                }
+            }, 680);
+        }
+
+        function showScorePopup(text) {
+            const el = document.createElement("div");
+            el.className = "float-score text-xs font-extrabold text-emerald-800 bg-emerald-100 border border-emerald-500 px-2 py-0.5 rounded-full shadow-sm whitespace-nowrap z-10";
+            el.textContent = text;
+            dom.scorePopupAnchor.appendChild(el);
+            setTimeout(() => el.remove(), 950);
+        }
+
+        function triggerHint() {
+            if (!state.isRoundActive || state.mode !== "hard") return;
+            const candidate = state.currentEntry.letters.find(
+                ch => state.activeMap[ch] && !state.builtLetters.includes(ch)
+            );
+            if (candidate) {
+                clearHints();
+                const btn = document.querySelector(`.fidel-key[data-char="${candidate}"]`);
+                if (btn) btn.classList.add("hint-glow");
+                begenaAudio.playPluck(0.75);
+            }
+        }
+
+        function renderKeyboard() {
+            dom.keyboardUnits.innerHTML = "";
+            dom.keyboardTens.innerHTML = "";
+            dom.keyboardHundreds.innerHTML = "";
+
+            const showHintNumber = state.mode === "easy";
+
+            ORDERED_CHARS.forEach(ch => {
+                const item = state.activeMap[ch];
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.dataset.char = ch;
+                btn.className = "fidel-key rounded-xl py-2 sm:py-2.5 px-1 flex flex-col items-center justify-center cursor-pointer";
+
+                btn.innerHTML = `
+                    <span class="text-lg sm:text-xl md:text-2xl font-bold text-ink-900 leading-none">${ch}</span>
+                    ${showHintNumber
+                        ? `<span class="text-[10px] sm:text-xs font-bold text-crimson-800 mt-1 tabular-nums">${item.value.toLocaleString()}</span>`
+                        : `<span class="text-[9px] text-ink-700/65 mt-1 font-medium">${item.name}</span>`
+                    }
+                `;
+
+                btn.addEventListener("click", () => {
+                    if (state.mode === "hard") {
+                        handleHardLetterPick(ch);
+                    } else {
+                        begenaAudio.playPluck(item.index / 25);
+                        if (state.mode === "easy") {
+                            const cur = parseInt(dom.codeNumberInput.value, 10) || 0;
+                            dom.codeNumberInput.value = cur + item.value;
+                            dom.deductionValueDisplay.textContent = (cur + item.value).toLocaleString();
+                        }
+                    }
+                });
+
+                if (item.tier === "units") dom.keyboardUnits.appendChild(btn);
+                else if (item.tier === "tens") dom.keyboardTens.appendChild(btn);
+                else dom.keyboardHundreds.appendChild(btn);
+            });
+        }
+
+        function updateKeyboardSelection() {
+            const set = new Set(state.builtLetters);
+            document.querySelectorAll(".fidel-key").forEach(btn => {
+                if (state.mode === "hard" && set.has(btn.dataset.char)) {
+                    btn.classList.add("selected-key");
+                } else {
+                    btn.classList.remove("selected-key");
+                }
+            });
+        }
+
+        function clearHints() {
+            document.querySelectorAll(".fidel-key.hint-glow").forEach(btn => btn.classList.remove("hint-glow"));
+        }
+
+        function openStudyModal() {
+            const tiers = [
+                { key: "units", label: t().tierUnits },
+                { key: "tens", label: t().tierTens },
+                { key: "hundreds", label: t().tierHundreds }
+            ];
+
+            dom.studyModeSubtitle.textContent = dom.modeDescBar.textContent;
+            dom.studyFormulaNote.textContent = dom.modeDescBar.textContent;
+
+            dom.studyTablesContainer.innerHTML = tiers.map(tier => {
+                const chars = ORDERED_CHARS.filter(ch => state.activeMap[ch].tier === tier.key);
+                const rows = chars.map(ch => {
+                    const entry = state.activeMap[ch];
+                    return `
+                        <div class="flex items-center justify-between px-3 py-1.5 border-b border-gold-600/20 last:border-b-0">
+                            <div class="flex items-center gap-2">
+                                <span class="text-lg font-bold text-crimson-800 w-6 text-center">${ch}</span>
+                                <span class="text-xs text-ink-700">${entry.name}</span>
+                            </div>
+                            <span class="text-xs sm:text-sm font-extrabold text-ink-900 tabular-nums">${entry.value.toLocaleString()}</span>
+                        </div>
+                    `;
+                }).join("");
+
+                return `
+                    <div class="bg-parchment-50/90 border border-gold-600/40 rounded-xl overflow-hidden shadow-xs">
+                        <div class="bg-crimson-800 text-gold-400 px-3 py-2 text-xs font-bold text-center">${tier.label}</div>
+                        <div>${rows}</div>
+                    </div>
+                `;
+            }).join("");
+
+            dom.studyModal.classList.remove("hidden");
+        }
+
+        function processLatinAliasKey(key) {
+            if (state.mode !== "hard" || !state.isRoundActive) return;
+            const lower = key.toLowerCase();
+            if (lower === "backspace") {
+                if (state.typedAliasBuffer.length > 0) {
+                    state.typedAliasBuffer = state.typedAliasBuffer.slice(0, -1);
+                } else {
+                    dom.backspaceBtn.click();
+                }
+                return;
+            }
+            if (!/^[a-z0-9]$/.test(lower)) return;
+
+            state.typedAliasBuffer = (state.typedAliasBuffer + lower).slice(-3);
+            const aliases = Object.keys(LATIN_TO_FIDEL).sort((a, b) => b.length - a.length);
+            for (const alias of aliases) {
+                if (state.typedAliasBuffer.endsWith(alias)) {
+                    const fidelChar = LATIN_TO_FIDEL[alias];
+                    state.typedAliasBuffer = "";
+                    handleHardLetterPick(fidelChar);
+                    return;
+                }
+            }
+        }
+
+        function bindEvents() {
+            dom.langAmBtn.addEventListener("click", () => setLanguage("am"));
+            dom.langEnBtn.addEventListener("click", () => setLanguage("en"));
+
+            dom.modeBtns.forEach(btn => {
+                btn.addEventListener("click", () => switchDifficulty(btn.dataset.mode));
+            });
+
+            dom.codeNumberInput.addEventListener("input", () => {
+                const val = parseInt(dom.codeNumberInput.value, 10);
+                dom.deductionValueDisplay.textContent = Number.isNaN(val) ? "0" : val.toLocaleString();
+            });
+
+            dom.codeNumberInput.addEventListener("keydown", e => {
+                if (e.key === "Enter") {
+                    e.preventDefault();
+                    handleCodeSubmit();
+                }
+            });
+
+            dom.submitCodeBtn.addEventListener("click", handleCodeSubmit);
+            dom.clearCodeBtn.addEventListener("click", () => {
+                dom.codeNumberInput.value = "";
+                dom.deductionValueDisplay.textContent = "0";
+            });
+
+            dom.hintBtn.addEventListener("click", triggerHint);
+            dom.backspaceBtn.addEventListener("click", () => {
+                if (!state.isRoundActive || !state.builtLetters.length) return;
+                state.builtLetters.pop();
+                updateKeyboardSelection();
+                renderBuiltWordTiles();
+                evaluateHardSum();
+            });
+            dom.clearWordBtn.addEventListener("click", () => {
+                if (!state.isRoundActive) return;
+                state.builtLetters = [];
+                state.typedAliasBuffer = "";
+                updateKeyboardSelection();
+                renderBuiltWordTiles();
+            });
+
+            dom.restartBtn.addEventListener("click", startSession);
+
+            dom.begenaToggleBtn.addEventListener("click", () => {
+                const playing = begenaAudio.toggleMusic();
+                if (playing) {
+                    dom.begenaPlayIcon.textContent = "❚❚";
+                    dom.begenaControls.classList.add("begena-playing");
+                } else {
+                    dom.begenaPlayIcon.textContent = "▶";
+                    dom.begenaControls.classList.remove("begena-playing");
+                }
+            });
+
+            dom.begenaVolume.addEventListener("input", e => begenaAudio.setVolume(e.target.value));
+
+            dom.openStudyBtn.addEventListener("click", openStudyModal);
+            dom.openStudyMobile.addEventListener("click", openStudyModal);
+            dom.closeStudyBtn.addEventListener("click", () => dom.studyModal.classList.add("hidden"));
+            dom.studyModal.addEventListener("click", e => {
+                if (e.target === dom.studyModal) dom.studyModal.classList.add("hidden");
+            });
+
+            document.addEventListener("keydown", e => {
+                if (e.key === "Escape") {
+                    dom.studyModal.classList.add("hidden");
+                    return;
+                }
+                if (dom.studyModal.classList.contains("hidden") && document.activeElement !== dom.codeNumberInput) {
+                    processLatinAliasKey(e.key);
+                }
+            });
+        }
+
+        window.onload = () => {
+            loadBestScores();
+            bindEvents();
+            renderKeyboard();
+            setLanguage("am");
+            startSession();
+        };
+    </script>
+</body>
+</html>

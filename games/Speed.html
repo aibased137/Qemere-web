@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qemer Speed Challenge</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Serif Ethiopic & Cinzel for Manuscript Aesthetics -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Noto+Serif+Ethiopic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        ethiopic: ['"Noto Serif Ethiopic"', 'serif'],
+                        display: ['"Cinzel"', '"Noto Serif Ethiopic"', 'serif'],
+                    },
+                    colors: {
+                        parchment: {
+                            50: '#fbf7ef',
+                            100: '#f5ecda',
+                            200: '#ead9b7',
+                            300: '#dec28d',
+                            400: '#cfa663',
+                            800: '#4a3520',
+                            900: '#2d1e12',
+                        },
+                        ink: {
+                            900: '#1f140c',
+                            800: '#2e1f14',
+                            700: '#463020',
+                        },
+                        gold: {
+                            400: '#e5b94c',
+                            500: '#c99326',
+                            600: '#a67214',
+                            700: '#80550c',
+                        },
+                        crimson: {
+                            700: '#8b261d',
+                            800: '#6e1c14',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Ancient Manuscript Parchment Texture & Custom Styling */
+        body {
+            background-color: #23170e;
+            background-image: 
+                radial-gradient(circle at 50% 20%, rgba(201, 147, 38, 0.14), transparent 65%),
+                repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.08) 0px, rgba(0, 0, 0, 0.08) 2px, transparent 2px, transparent 8px);
+            font-family: 'Noto Serif Ethiopic', serif;
+            color: #2e1f14;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .parchment-sheet {
+            background-color: #f6eedc;
+            background-image: 
+                radial-gradient(ellipse at top left, rgba(255, 252, 242, 0.85), transparent 60%),
+                radial-gradient(ellipse at bottom right, rgba(212, 184, 134, 0.45), transparent 65%),
+                url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.055'/%3E%3C/svg%3E");
+            box-shadow: 
+                0 25px 60px -12px rgba(0, 0, 0, 0.75),
+                inset 0 0 40px rgba(166, 114, 20, 0.18);
+        }
+
+        /* Traditional Ethiopian Harag (ሐረግ) Geometric Woven Border */
+        .harag-border-top, .harag-border-bottom {
+            height: 18px;
+            width: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg width='64' height='18' viewBox='0 0 64 18' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='64' height='18' fill='%236e1c14'/%3E%3Cpath d='M0 2h64M0 16h64' stroke='%23e5b94c' stroke-width='1.5'/%3E%3Cpath d='M0 9 L8 4 L16 9 L24 14 L32 9 L40 4 L48 9 L56 14 L64 9' fill='none' stroke='%23e5b94c' stroke-width='1.8'/%3E%3Cpath d='M0 9 L8 14 L16 9 L24 4 L32 9 L40 14 L48 9 L56 4 L64 9' fill='none' stroke='%23f6eedc' stroke-width='1.2' opacity='0.85'/%3E%3Ccircle cx='16' cy='9' r='1.8' fill='%23e5b94c'/%3E%3Ccircle cx='48' cy='9' r='1.8' fill='%23e5b94c'/%3E%3C/svg%3E");
+            background-repeat: repeat-x;
+        }
+
+        /* Fidel Key Button Tactile Styling */
+        .fidel-key {
+            background: linear-gradient(180deg, #fcf8ef 0%, #eedfc0 100%);
+            border: 1.5px solid #bfa065;
+            box-shadow: 0 3px 0 #9c7a3c, 0 4px 6px rgba(46, 31, 20, 0.18);
+            transition: all 0.1s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        .fidel-key:hover:not(:disabled) {
+            background: linear-gradient(180deg, #fffdf8 0%, #f5e8cc 100%);
+            border-color: #c99326;
+            transform: translateY(-1px);
+        }
+        .fidel-key:active:not(:disabled) {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #9c7a3c, 0 1px 2px rgba(46, 31, 20, 0.15);
+        }
+        .fidel-key.selected-key {
+            background: linear-gradient(180deg, #e5b94c 0%, #c99326 100%);
+            border-color: #6e1c14;
+            color: #1f140c;
+            box-shadow: 0 2px 0 #6e1c14, inset 0 1px 2px rgba(255, 255, 255, 0.5);
+        }
+        .fidel-key.hint-glow {
+            animation: hintPulse 1.2s infinite ease-in-out;
+            border-color: #8b261d;
+            background: linear-gradient(180deg, #fde68a 0%, #f59e0b 100%);
+        }
+
+        @keyframes hintPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(139, 38, 29, 0.6), 0 3px 0 #8b261d; transform: scale(1); }
+            50% { box-shadow: 0 0 14px 4px rgba(201, 147, 38, 0.85), 0 3px 0 #8b261d; transform: scale(1.05); }
+        }
+
+        /* Overshoot Shake Animation */
+        @keyframes overshootShake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-8px); }
+            40% { transform: translateX(8px); }
+            60% { transform: translateX(-6px); }
+            80% { transform: translateX(6px); }
+        }
+        .animate-shake {
+            animation: overshootShake 0.4s ease-in-out;
+        }
+
+        /* Celebration Pop Animation */
+        @keyframes celebratePop {
+            0% { transform: scale(1); }
+            40% { transform: scale(1.06); }
+            100% { transform: scale(1); }
+        }
+        .animate-celebrate {
+            animation: celebratePop 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Floating Score Gain */
+        @keyframes floatUpFade {
+            0% { opacity: 1; transform: translateY(0) scale(0.95); }
+            100% { opacity: 0; transform: translateY(-28px) scale(1.1); }
+        }
+        .float-score {
+            animation: floatUpFade 0.9s ease-out forwards;
+        }
+
+        /* Begena Equalizer Bars */
+        @keyframes stringVibrate {
+            0%, 100% { height: 4px; }
+            50% { height: 14px; }
+        }
+        .begena-playing .eq-bar:nth-child(1) { animation: stringVibrate 0.7s infinite ease-in-out; }
+        .begena-playing .eq-bar:nth-child(2) { animation: stringVibrate 0.5s infinite ease-in-out 0.15s; }
+        .begena-playing .eq-bar:nth-child(3) { animation: stringVibrate 0.8s infinite ease-in-out 0.3s; }
+        .begena-playing .eq-bar:nth-child(4) { animation: stringVibrate 0.6s infinite ease-in-out 0.1s; }
+
+        /* Custom Scrollbar for Study Scroll */
+        ::-webkit-scrollbar {
+            width: 7px;
+            height: 7px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #ead9b7;
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #a67214;
+            border-radius: 999px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-2 sm:p-4 md:p-6">
+
+    <!-- Main Manuscript Frame -->
+    <div class="parchment-sheet w-full max-w-4xl rounded-2xl overflow-hidden border-2 border-gold-600/80 flex flex-col relative">
+        
+        <!-- Top Harag Decorative Border -->
+        <div class="harag-border-top shrink-0"></div>
+
+        <!-- Header Bar -->
+        <header class="px-4 sm:px-6 pt-4 pb-3 border-b border-gold-600/30 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+            <!-- Title & Emblem -->
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <!-- Ethiopian Cross / Star Emblem SVG -->
+                    
+                    <div>
+                        <h1 class="font-display text-xl sm:text-2xl font-bold text-crimson-800 tracking-tight leading-none">
+                            ቀመር ፈተና <span class="text-ink-800 font-semibold text-base sm:text-lg block sm:inline sm:ml-1">— Qemer Speed Challenge</span>
+                        </h1>
+                        <p class="text-xs text-ink-700 mt-1">Classical 26-Letter Abugida Gematria (አ — ፐ)</p>
+                    </div>
+                </div>
+
+                <!-- Mobile Study Scroll Button -->
+                <button id="open-study-mobile" class="lg:hidden px-3 py-2 rounded-xl bg-parchment-200 hover:bg-parchment-300 border border-gold-600/60 text-ink-900 text-xs font-semibold flex items-center gap-1.5 shadow-xs cursor-pointer">
+                    <span>📜</span>
+                    <span>ሠንጠረዥ</span>
+                </button>
+            </div>
+
+            <!-- Controls Cluster: Begena Audio & Study Scroll -->
+            <div class="flex flex-wrap items-center justify-between lg:justify-end gap-2">
+                <!-- Ambient Begena Music Player Pill -->
+                <div id="begena-controls" class="flex items-center gap-2 bg-parchment-200/90 border border-gold-600/50 rounded-xl px-2.5 py-1.5 shadow-xs">
+                    <button id="begena-toggle-btn" class="flex items-center gap-2 text-xs sm:text-sm font-semibold text-crimson-800 hover:text-crimson-700 cursor-pointer">
+                        <span id="begena-play-icon" class="w-6 h-6 rounded-lg bg-crimson-800 text-gold-400 flex items-center justify-center text-xs shadow-xs">▶</span>
+                        <span>በገና (Begena)</span>
+                    </button>
+                    <!-- Equalizer Visual -->
+                    <div id="begena-eq" class="flex items-end gap-0.5 h-3.5 w-4 px-0.5">
+                        <span class="eq-bar w-0.5 h-1 bg-gold-600 rounded-full"></span>
+                        <span class="eq-bar w-0.5 h-1 bg-gold-600 rounded-full"></span>
+                        <span class="eq-bar w-0.5 h-1 bg-gold-600 rounded-full"></span>
+                        <span class="eq-bar w-0.5 h-1 bg-gold-600 rounded-full"></span>
+                    </div>
+                    <!-- Volume Slider -->
+                    <input id="begena-volume" type="range" min="0" max="1" step="0.05" value="0.55" title="Begena Volume" class="w-14 sm:w-16 accent-crimson-800 cursor-pointer h-1.5 bg-parchment-300 rounded-lg">
+                </div>
+
+                <!-- Desktop Study Scroll Button -->
+                <button id="open-study-btn" class="hidden lg:flex px-3.5 py-2 rounded-xl bg-gradient-to-b from-parchment-100 to-parchment-200 hover:from-white hover:to-parchment-200 border border-gold-600 text-ink-900 text-xs sm:text-sm font-semibold items-center gap-2 shadow-xs transition-all cursor-pointer">
+                    <span>📜</span>
+                    <span>መማሪያ ሠንጠረዥ (Study Scroll)</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Difficulty Selector & Live HUD -->
+        <section class="px-4 sm:px-6 py-3 bg-parchment-200/50 border-b border-gold-600/25 flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <!-- 3 Difficulty Mode Tabs -->
+            <div class="grid grid-cols-3 gap-1.5 bg-parchment-300/60 p-1 rounded-xl border border-gold-600/30">
+                <button data-mode="easy" class="mode-btn px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer bg-crimson-800 text-parchment-50 shadow-xs">
+                    ቀላል · Easy
+                </button>
+                <button data-mode="medium" class="mode-btn px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer text-ink-800 hover:bg-parchment-100/70">
+                    መካከለኛ · Medium
+                </button>
+                <button data-mode="hard" class="mode-btn px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer text-ink-800 hover:bg-parchment-100/70">
+                    ከባድ · Hard (v²)
+                </button>
+            </div>
+
+            <!-- Stats HUD: Timer, Streak, Score, Best -->
+            <div class="grid grid-cols-4 gap-2 text-center">
+                <div class="bg-parchment-50/90 border border-gold-600/40 rounded-xl px-2.5 py-1">
+                    <div class="text-[10px] uppercase tracking-wider text-ink-700 font-semibold">ጊዜ · Time</div>
+                    <div id="hud-timer" class="text-sm sm:text-base font-extrabold text-crimson-800 tabular-nums">60s</div>
+                </div>
+                <div class="bg-parchment-50/90 border border-gold-600/40 rounded-xl px-2.5 py-1">
+                    <div class="text-[10px] uppercase tracking-wider text-ink-700 font-semibold">ተከታታይ · Streak</div>
+                    <div id="hud-streak" class="text-sm sm:text-base font-extrabold text-gold-700 tabular-nums">0 🔥</div>
+                </div>
+                <div class="bg-parchment-50/90 border border-gold-600/40 rounded-xl px-2.5 py-1 relative">
+                    <div class="text-[10px] uppercase tracking-wider text-ink-700 font-semibold">ነጥብ · Score</div>
+                    <div id="hud-score" class="text-sm sm:text-base font-extrabold text-ink-900 tabular-nums">0</div>
+                    <div id="score-popup-anchor" class="absolute inset-x-0 top-0 flex justify-center pointer-events-none"></div>
+                </div>
+                <div class="bg-parchment-50/90 border border-gold-600/40 rounded-xl px-2.5 py-1">
+                    <div class="text-[10px] uppercase tracking-wider text-ink-700 font-semibold">ከፍተኛ · Best</div>
+                    <div id="hud-best" class="text-sm sm:text-base font-extrabold text-emerald-800 tabular-nums">0</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mode Rule Banner -->
+        <div id="mode-description-bar" class="px-4 sm:px-6 py-1.5 bg-gold-500/15 border-b border-gold-600/20 text-center text-xs text-ink-800 font-medium">
+            <strong>ቀላል (Standard Qemer):</strong> Classic Abugida values (1–9, 10–90, 100–800) with helper numbers shown on keys.
+        </div>
+
+        <!-- Core Arena: Target & Live Equation Builder -->
+        <main class="p-4 sm:p-6 flex-1 flex flex-col gap-4">
+            
+            <!-- Target & Running Sum Arena -->
+            <div id="equation-arena" class="bg-parchment-50/95 border-2 border-gold-600/60 rounded-2xl p-4 sm:p-5 shadow-inner relative overflow-hidden transition-colors">
+                
+                <!-- Top Row: Target Number vs Current Sum -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
+                    <!-- Target Box -->
+                    <div class="bg-gradient-to-br from-crimson-800 to-ink-900 text-parchment-50 rounded-xl p-3.5 sm:p-4 border border-gold-400 shadow-md flex flex-col items-center justify-center relative">
+                        <span class="text-[11px] uppercase tracking-widest text-gold-400 font-semibold">የሚፈለግ ቁጥር · Target Number</span>
+                        <div id="target-number" class="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold text-gold-400 tracking-wide mt-1 drop-shadow">
+                            356
+                        </div>
+                        <span id="target-letter-count" class="text-[11px] text-parchment-200/80 mt-1">Combine 2–4 distinct letters</span>
+                    </div>
+
+                    <!-- Current Running Sum Box -->
+                    <div id="current-sum-box" class="bg-parchment-100 rounded-xl p-3.5 sm:p-4 border-2 border-gold-600/40 flex flex-col items-center justify-center transition-all">
+                        <span class="text-[11px] uppercase tracking-widest text-ink-700 font-semibold">የእርስዎ ድምር · Current Sum</span>
+                        <div id="current-sum" class="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold text-ink-900 tracking-wide mt-1 tabular-nums">
+                            0
+                        </div>
+                        <span id="sum-feedback" class="text-xs font-semibold text-ink-700 mt-1">Tap Abugida letters below to add</span>
+                    </div>
+                </div>
+
+                <!-- Live Equation Tiles Strip -->
+                <div class="mt-4 pt-3 border-t border-gold-600/25">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-semibold text-ink-700 uppercase tracking-wider">የቀመር ስሌት · Equation Builder</span>
+                        <div class="flex items-center gap-1.5">
+                            <button id="hint-btn" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 border border-amber-500/60 text-amber-900 text-xs font-bold flex items-center gap-1 transition-colors cursor-pointer" title="Highlight one required letter">
+                                <span>💡</span>
+                                <span>ፍንጭ (Hint)</span>
+                            </button>
+                            <button id="backspace-btn" class="px-2.5 py-1 rounded-lg bg-parchment-200 hover:bg-parchment-300 border border-gold-600/50 text-ink-900 text-xs font-bold transition-colors cursor-pointer" title="Remove last letter">
+                                ⌫ Undo
+                            </button>
+                            <button id="clear-btn" class="px-2.5 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 border border-rose-400 text-rose-900 text-xs font-bold transition-colors cursor-pointer" title="Clear selection">
+                                ✕ Clear
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Selected Tiles Container -->
+                    <div id="equation-tiles" class="min-h-[54px] bg-parchment-200/60 rounded-xl p-2 border border-dashed border-gold-600/40 flex flex-wrap items-center gap-2">
+                        <span class="text-xs text-ink-700/70 italic px-2">Selected letters will appear here (e.g., ሠ + ነ + ወ = 356)...</span>
+                    </div>
+                </div>
+
+                <!-- Round Over / Start Overlay -->
+                <div id="round-overlay" class="hidden absolute inset-0 bg-ink-900/92 backdrop-blur-xs text-parchment-50 flex flex-col items-center justify-center p-6 text-center z-20">
+                    <div class="text-gold-400 text-3xl mb-1">✦ ቀመር ፈተና ✦</div>
+                    <h2 id="overlay-title" class="font-display text-2xl sm:text-3xl font-bold text-white">ጊዜው አልቋል! — Time's Up!</h2>
+                    <p id="overlay-subtitle" class="text-sm text-parchment-200 mt-1 max-w-md">
+                        You solved <span id="final-solved" class="font-bold text-gold-400">0</span> puzzles with a final score of <span id="final-score" class="font-bold text-gold-400">0</span>.
+                    </p>
+                    <button id="restart-btn" class="mt-5 px-6 py-3 rounded-xl bg-gradient-to-b from-gold-400 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-ink-900 font-extrabold text-sm sm:text-base shadow-lg border border-parchment-50 transition-transform active:scale-95 cursor-pointer">
+                        እንደገና ጀምር · Play Again
+                    </button>
+                </div>
+            </div>
+
+            <!-- Interactive 26-Key Abugida Board -->
+            <div class="space-y-3">
+                <!-- Row 1: Units (አ — ጠ) -->
+                <div>
+                    <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-ink-700 mb-1.5 px-1">
+                        <span>አሃዶች · Units Tier (አ — ጠ)</span>
+                        <span id="tier-label-units" class="text-gold-700">1 – 9</span>
+                    </div>
+                    <div id="keyboard-units" class="grid grid-cols-9 gap-1.5 sm:gap-2"></div>
+                </div>
+
+                <!-- Row 2: Tens (የ — ጸ) -->
+                <div>
+                    <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-ink-700 mb-1.5 px-1">
+                        <span>አስርዮሽ · Tens Tier (የ — ጸ)</span>
+                        <span id="tier-label-tens" class="text-gold-700">10 – 90</span>
+                    </div>
+                    <div id="keyboard-tens" class="grid grid-cols-9 gap-1.5 sm:gap-2"></div>
+                </div>
+
+                <!-- Row 3: Hundreds (ቀ — ፐ) -->
+                <div>
+                    <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-ink-700 mb-1.5 px-1">
+                        <span>መቶዎች · Hundreds Tier (ቀ — ፐ)</span>
+                        <span id="tier-label-hundreds" class="text-gold-700">100 – 800</span>
+                    </div>
+                    <div id="keyboard-hundreds" class="grid grid-cols-8 gap-1.5 sm:gap-2"></div>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Bottom Harag Decorative Border -->
+        <div class="harag-border-bottom shrink-0"></div>
+    </div>
+
+    <!-- Interactive Study Scroll Modal (መማሪያ ሠንጠረዥ) -->
+    <div id="study-modal" class="hidden fixed inset-0 bg-ink-900/75 backdrop-blur-xs z-50 flex items-center justify-center p-3 sm:p-6">
+        <div class="parchment-sheet w-full max-w-3xl max-h-[90vh] rounded-2xl border-2 border-gold-500 overflow-hidden flex flex-col shadow-2xl">
+            <div class="harag-border-top shrink-0"></div>
+            
+            <!-- Modal Header -->
+            <div class="px-5 py-4 border-b border-gold-600/30 flex items-center justify-between bg-parchment-200/70">
+                <div>
+                    <h2 class="font-display text-lg sm:text-xl font-bold text-crimson-800">📜 መማሪያ ሠንጠረዥ — Abugida Gematria Scroll</h2>
+                    <p id="study-mode-subtitle" class="text-xs text-ink-700 mt-0.5">Showing values for Easy Mode (Standard 1–800)</p>
+                </div>
+                <button id="close-study-btn" class="w-9 h-9 rounded-xl bg-crimson-800 hover:bg-crimson-700 text-parchment-50 font-bold flex items-center justify-center shadow-xs cursor-pointer">
+                    ✕
+                </button>
+            </div>
+
+            <!-- Modal Body: 26-Letter Grid -->
+            <div class="p-4 sm:p-6 overflow-y-auto space-y-5">
+                <!-- Explanation Box for Hard Mode / Reciprocal Mode -->
+                <div id="study-formula-note" class="bg-parchment-200/80 border border-gold-600/40 rounded-xl p-3 text-xs text-ink-800 leading-relaxed">
+                    Each letter in the classical 26-letter <strong>አቡጊዳ (Abugida)</strong> sequence corresponds to a sacred numerical value from <strong>1</strong> to <strong>800</strong>.
+                </div>
+
+                <!-- 3 Columns of Tiers -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="study-tables-container">
+                    <!-- Populated dynamically by JS -->
+                </div>
+            </div>
+
+            <div class="harag-border-bottom shrink-0"></div>
+        </div>
+    </div>
+
+    <!-- Game Engine & Procedural Begena Synthesizer -->
+    <script>
+        /**
+         * ============================================================================
+         * 1. CLASSICAL 26-LETTER ABUGIDA DATA & DIFFICULTY MAPPINGS
+         * ============================================================================
+         */
+        const ABUGIDA_SEQUENCE = [
+            // Units Tier (1 - 9)
+            { char: 'አ', name: 'Alif',   base: 1,   tier: 'units' },
+            { char: 'በ', name: 'Bet',    base: 2,   tier: 'units' },
+            { char: 'ገ', name: 'Gemel',  base: 3,   tier: 'units' },
+            { char: 'ደ', name: 'Dent',   base: 4,   tier: 'units' },
+            { char: 'ሀ', name: 'Hoy',    base: 5,   tier: 'units' },
+            { char: 'ወ', name: 'Wawe',   base: 6,   tier: 'units' },
+            { char: 'ዘ', name: 'Zay',    base: 7,   tier: 'units' },
+            { char: 'ሐ', name: 'Haut',   base: 8,   tier: 'units' },
+            { char: 'ጠ', name: 'Täyt',   base: 9,   tier: 'units' },
+
+            // Tens Tier (10 - 90)
+            { char: 'የ', name: 'Yäman',  base: 10,  tier: 'tens' },
+            { char: 'ከ', name: 'Kaf',    base: 20,  tier: 'tens' },
+            { char: 'ለ', name: 'Läwe',   base: 30,  tier: 'tens' },
+            { char: 'መ', name: 'May',    base: 40,  tier: 'tens' },
+            { char: 'ነ', name: 'Nähas',  base: 50,  tier: 'tens' },
+            { char: 'ሰ', name: 'Sat',    base: 60,  tier: 'tens' },
+            { char: 'ዐ', name: 'Äyn',    base: 70,  tier: 'tens' },
+            { char: 'ፈ', name: 'Äf',     base: 80,  tier: 'tens' },
+            { char: 'ጸ', name: 'Ṣädäy',  base: 90,  tier: 'tens' },
+
+            // Hundreds Tier (100 - 800)
+            { char: 'ቀ', name: 'Qaf',    base: 100, tier: 'hundreds' },
+            { char: 'ረ', name: 'Rəʾs',   base: 200, tier: 'hundreds' },
+            { char: 'ሠ', name: 'Śäwt',   base: 300, tier: 'hundreds' },
+            { char: 'ተ', name: 'Täwe',   base: 400, tier: 'hundreds' },
+            { char: 'ኀ', name: 'Ḫarm',   base: 500, tier: 'hundreds' },
+            { char: 'ፀ', name: 'Ḍäppa',  base: 600, tier: 'hundreds' },
+            { char: 'ጰ', name: 'Päyt',   base: 700, tier: 'hundreds' },
+            { char: 'ፐ', name: 'Psa',    base: 800, tier: 'hundreds' }
+        ];
+
+        // Precompute reversed base values for Medium Mode (አ=800, በ=700 ... down to ፐ=1)
+        const REVERSED_BASES = [...ABUGIDA_SEQUENCE.map(item => item.base)].reverse();
+
+        /**
+         * Returns the active 26-letter array with computed `value` for the given mode.
+         */
+        function getModeMapping(mode) {
+            return ABUGIDA_SEQUENCE.map((item, idx) => {
+                let value = item.base;
+                if (mode === 'medium') {
+                    value = REVERSED_BASES[idx];
+                } else if (mode === 'hard') {
+                    // Power progression: v^2 (1^2=1, 2^2=4, 3^2=9 ... 800^2=640,000)
+                    value = item.base * item.base;
+                }
+                return {
+                    ...item,
+                    index: idx,
+                    value
+                };
+            });
+        }
+
+        /**
+         * ============================================================================
+         * 2. PROCEDURAL ETHIOPIAN BEGENA (10-STRING HARP) WEB AUDIO SYNTHESIZER
+         * ============================================================================
+         * Synthesizes warm, meditative, low-register plucked strings with the
+         * characteristic buzzing resonance ("enzira") of the Ethiopian Begena,
+         * plus gentle harp chimes for gameplay feedback.
+         */
+        class BegenaAudioEngine {
+            constructor() {
+                this.ctx = null;
+                this.masterGain = null;
+                this.isPlaying = false;
+                this.loopTimer = null;
+                this.volume = 0.55;
+                this.stepIndex = 0;
+
+                // Traditional Tizita / Anchihoye inspired low-register Begena frequencies (Hz)
+                // Warm bass register (D2 to A3) characteristic of the 10-string Begena
+                this.begenaScale = [
+                    73.42,  // D2 (Drone Bass)
+                    82.41,  // E2
+                    98.00,  // G2
+                    110.00, // A2
+                    130.81, // C3
+                    146.83, // D3
+                    164.81, // E3
+                    196.00, // G3
+                    220.00  // A3
+                ];
+
+                // Contemplative ostinato pattern (indices into begenaScale)
+                this.melodyPattern = [0, 3, 5, 3, 2, 0, 4, 3, 0, 5, 6, 5, 3, 2, 1, 0];
+            }
+
+            initContext() {
+                if (!this.ctx) {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    this.ctx = new AudioCtx();
+                    this.masterGain = this.ctx.createGain();
+                    this.masterGain.gain.setValueAtTime(this.volume, this.ctx.currentTime);
+                    this.masterGain.connect(this.ctx.destination);
+                }
+                if (this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+            }
+
+            setVolume(val) {
+                this.volume = parseFloat(val);
+                if (this.masterGain && this.ctx) {
+                    this.masterGain.gain.setTargetAtTime(this.volume, this.ctx.currentTime, 0.05);
+                }
+            }
+
+            /**
+             * Plucks a single Begena string with warm fundamental + soft buzzing overtone
+             */
+            pluckBegenaString(freq, duration = 2.6, velocity = 0.35) {
+                if (!this.ctx) return;
+                const now = this.ctx.currentTime;
+
+                // 1. Deep warm string fundamental (Triangle + Sine blend)
+                const oscFund = this.ctx.createOscillator();
+                oscFund.type = 'triangle';
+                oscFund.frequency.setValueAtTime(freq, now);
+                // Subtle pitch bend on pluck attack
+                oscFund.frequency.exponentialRampToValueAtTime(freq * 0.996, now + 0.18);
+
+                // 2. Characteristic Begena leather-bridge buzz ("Enzira") via filtered sawtooth
+                const oscBuzz = this.ctx.createOscillator();
+                oscBuzz.type = 'sawtooth';
+                oscBuzz.frequency.setValueAtTime(freq * 2, now);
+
+                const buzzFilter = this.ctx.createBiquadFilter();
+                buzzFilter.type = 'bandpass';
+                buzzFilter.frequency.setValueAtTime(freq * 4.5, now);
+                buzzFilter.Q.setValueAtTime(3.2, now);
+
+                const buzzGain = this.ctx.createGain();
+                buzzGain.gain.setValueAtTime(0.0001, now);
+                buzzGain.gain.linearRampToValueAtTime(velocity * 0.22, now + 0.03);
+                buzzGain.gain.exponentialRampToValueAtTime(0.0001, now + duration * 0.65);
+
+                // Low-pass warmth filter for main body
+                const bodyFilter = this.ctx.createBiquadFilter();
+                bodyFilter.type = 'lowpass';
+                bodyFilter.frequency.setValueAtTime(freq * 5, now);
+                bodyFilter.frequency.exponentialRampToValueAtTime(freq * 1.4, now + duration);
+
+                const noteGain = this.ctx.createGain();
+                noteGain.gain.setValueAtTime(0.0001, now);
+                noteGain.gain.linearRampToValueAtTime(velocity, now + 0.025);
+                noteGain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+                // Routing
+                oscFund.connect(bodyFilter);
+                bodyFilter.connect(noteGain);
+
+                oscBuzz.connect(buzzFilter);
+                buzzFilter.connect(buzzGain);
+
+                noteGain.connect(this.masterGain);
+                buzzGain.connect(this.masterGain);
+
+                oscFund.start(now);
+                oscBuzz.start(now);
+                oscFund.stop(now + duration + 0.05);
+                oscBuzz.stop(now + duration + 0.05);
+            }
+
+            toggleMusic() {
+                this.initContext();
+                if (this.isPlaying) {
+                    this.stopMusic();
+                } else {
+                    this.startMusic();
+                }
+                return this.isPlaying;
+            }
+
+            startMusic() {
+                this.initContext();
+                if (this.isPlaying) return;
+                this.isPlaying = true;
+
+                const playStep = () => {
+                    if (!this.isPlaying) return;
+                    const scaleIdx = this.melodyPattern[this.stepIndex % this.melodyPattern.length];
+                    const freq = this.begenaScale[scaleIdx];
+                    
+                    // Pluck main melody string
+                    this.pluckBegenaString(freq, 2.8, 0.34);
+
+                    // Every 4th beat, pluck the deep D2 drone string alongside
+                    if (this.stepIndex % 4 === 0 && scaleIdx !== 0) {
+                        this.pluckBegenaString(this.begenaScale[0], 3.4, 0.26);
+                    }
+
+                    this.stepIndex++;
+                    // Meditative tempo (~72 BPM eighth-note pulse with slight human rubato)
+                    const nextDelay = 780 + Math.floor(Math.random() * 110);
+                    this.loopTimer = setTimeout(playStep, nextDelay);
+                };
+
+                playStep();
+            }
+
+            stopMusic() {
+                this.isPlaying = false;
+                if (this.loopTimer) {
+                    clearTimeout(this.loopTimer);
+                    this.loopTimer = null;
+                }
+            }
+
+            // --- Sound Effects (Using Web Audio API) ---
+            playKeyPluck(pitchRatio = 1) {
+                try {
+                    this.initContext();
+                    const baseFreq = 293.66 * (0.85 + (pitchRatio * 0.65)); // D4 - A4 range
+                    this.pluckBegenaString(baseFreq, 0.65, 0.22);
+                } catch (e) {}
+            }
+
+            playSuccessChime() {
+                try {
+                    this.initContext();
+                    const notes = [293.66, 369.99, 440.00, 587.33]; // D major arpeggio
+                    notes.forEach((f, i) => {
+                        setTimeout(() => this.pluckBegenaString(f, 1.1, 0.28), i * 75);
+                    });
+                } catch (e) {}
+            }
+
+            playOvershootThud() {
+                try {
+                    this.initContext();
+                    this.pluckBegenaString(65.41, 0.5, 0.35);
+                } catch (e) {}
+            }
+        }
+
+        const begenaAudio = new BegenaAudioEngine();
+
+        /**
+         * ============================================================================
+         * 3. GAME STATE & CORE LOGIC
+         * ============================================================================
+         */
+        const STORAGE_KEY_BEST = 'qemer_speed_best_v1';
+
+        const state = {
+            mode: 'easy',              // 'easy' | 'medium' | 'hard'
+            mapping: getModeMapping('easy'),
+            targetNumber: 0,
+            solutionLetters: [],       // The 2–4 distinct letter objects that sum to targetNumber
+            selectedLetters: [],       // Array of letter objects currently chosen by user
+            score: 0,
+            streak: 0,
+            solvedCount: 0,
+            timeLeft: 60,
+            timerInterval: null,
+            isRoundActive: false,
+            bestScores: {
+                easy: 0,
+                medium: 0,
+                hard: 0
+            }
+        };
+
+        // --- DOM References ---
+        const dom = {
+            modeBtns: document.querySelectorAll('.mode-btn'),
+            modeDescBar: document.getElementById('mode-description-bar'),
+            hudTimer: document.getElementById('hud-timer'),
+            hudStreak: document.getElementById('hud-streak'),
+            hudScore: document.getElementById('hud-score'),
+            hudBest: document.getElementById('hud-best'),
+            scorePopupAnchor: document.getElementById('score-popup-anchor'),
+
+            equationArena: document.getElementById('equation-arena'),
+            targetNumber: document.getElementById('target-number'),
+            targetLetterCount: document.getElementById('target-letter-count'),
+            currentSumBox: document.getElementById('current-sum-box'),
+            currentSum: document.getElementById('current-sum'),
+            sumFeedback: document.getElementById('sum-feedback'),
+            equationTiles: document.getElementById('equation-tiles'),
+
+            keyboardUnits: document.getElementById('keyboard-units'),
+            keyboardTens: document.getElementById('keyboard-tens'),
+            keyboardHundreds: document.getElementById('keyboard-hundreds'),
+            tierLabelUnits: document.getElementById('tier-label-units'),
+            tierLabelTens: document.getElementById('tier-label-tens'),
+            tierLabelHundreds: document.getElementById('tier-label-hundreds'),
+
+            hintBtn: document.getElementById('hint-btn'),
+            backspaceBtn: document.getElementById('backspace-btn'),
+            clearBtn: document.getElementById('clear-btn'),
+
+            roundOverlay: document.getElementById('round-overlay'),
+            overlayTitle: document.getElementById('overlay-title'),
+            finalSolved: document.getElementById('final-solved'),
+            finalScore: document.getElementById('final-score'),
+            restartBtn: document.getElementById('restart-btn'),
+
+            // Begena Controls
+            begenaControls: document.getElementById('begena-controls'),
+            begenaToggleBtn: document.getElementById('begena-toggle-btn'),
+            begenaPlayIcon: document.getElementById('begena-play-icon'),
+            begenaVolume: document.getElementById('begena-volume'),
+
+            // Study Modal
+            studyModal: document.getElementById('study-modal'),
+            openStudyBtn: document.getElementById('open-study-btn'),
+            openStudyMobile: document.getElementById('open-study-mobile'),
+            closeStudyBtn: document.getElementById('close-study-btn'),
+            studyModeSubtitle: document.getElementById('study-mode-subtitle'),
+            studyFormulaNote: document.getElementById('study-formula-note'),
+            studyTablesContainer: document.getElementById('study-tables-container')
+        };
+
+        // --- Initialization ---
+        function initGame() {
+            loadBestScores();
+            setupEventListeners();
+            switchDifficulty('easy');
+        }
+
+        function loadBestScores() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY_BEST);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    state.bestScores = { ...state.bestScores, ...parsed };
+                }
+            } catch (e) {
+                console.error('Error loading best scores:', e);
+            }
+        }
+
+        function saveBestScores() {
+            try {
+                localStorage.setItem(STORAGE_KEY_BEST, JSON.stringify(state.bestScores));
+            } catch (e) {
+                console.error('Error saving best scores:', e);
+            }
+        }
+
+        // --- Difficulty Mode Switching ---
+        function switchDifficulty(newMode) {
+            state.mode = newMode;
+            state.mapping = getModeMapping(newMode);
+
+            // Update active mode button styles
+            dom.modeBtns.forEach(btn => {
+                const isActive = btn.dataset.mode === newMode;
+                if (isActive) {
+                    btn.className = 'mode-btn px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer bg-crimson-800 text-parchment-50 shadow-xs';
+                } else {
+                    btn.className = 'mode-btn px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer text-ink-800 hover:bg-parchment-100/70';
+                }
+            });
+
+            // Update description banner & tier range labels
+            if (newMode === 'easy') {
+                dom.modeDescBar.innerHTML = '<strong>ቀላል (Standard Qemer):</strong> Classic Abugida values (1–9, 10–90, 100–800) with helper numbers shown on keys.';
+                dom.tierLabelUnits.textContent = '1 – 9';
+                dom.tierLabelTens.textContent = '10 – 90';
+                dom.tierLabelHundreds.textContent = '100 – 800';
+            } else if (newMode === 'medium') {
+                dom.modeDescBar.innerHTML = '<strong>መካከለኛ (Reciprocal / Reversed):</strong> Entire sequence reversed (አ = 800, በ = 700 ... down to ፐ = 1). Key numbers hidden!';
+                dom.tierLabelUnits.textContent = '800 → 90';
+                dom.tierLabelTens.textContent = '80 → 9';
+                dom.tierLabelHundreds.textContent = '8 → 1';
+            } else {
+                dom.modeDescBar.innerHTML = '<strong>ከባድ (Power Progression v²):</strong> Squared values (1²=1, 2²=4, 3²=9 ... up to ፐ: 800² = 640,000). Key numbers hidden!';
+                dom.tierLabelUnits.textContent = '1 – 81 (v²)';
+                dom.tierLabelTens.textContent = '100 – 8,100 (v²)';
+                dom.tierLabelHundreds.textContent = '10,000 – 640,000 (v²)';
+            }
+
+            renderKeyboard();
+            startNewSession();
+        }
+
+        // --- Session & Timer Management ---
+        function startNewSession() {
+            clearInterval(state.timerInterval);
+            state.score = 0;
+            state.streak = 0;
+            state.solvedCount = 0;
+            state.timeLeft = 60;
+            state.isRoundActive = true;
+
+            dom.roundOverlay.classList.add('hidden');
+            updateHUD();
+            generateNextPuzzle();
+
+            state.timerInterval = setInterval(() => {
+                if (!state.isRoundActive) return;
+                state.timeLeft--;
+                updateHUD();
+
+                if (state.timeLeft <= 0) {
+                    endSession();
+                }
+            }, 1000);
+        }
+
+        function endSession() {
+            state.isRoundActive = false;
+            clearInterval(state.timerInterval);
+
+            if (state.score > state.bestScores[state.mode]) {
+                state.bestScores[state.mode] = state.score;
+                saveBestScores();
+                updateHUD();
+            }
+
+            dom.finalSolved.textContent = state.solvedCount;
+            dom.finalScore.textContent = state.score.toLocaleString();
+            dom.roundOverlay.classList.remove('hidden');
+        }
+
+        function updateHUD() {
+            dom.hudTimer.textContent = `${state.timeLeft}s`;
+            if (state.timeLeft <= 10) {
+                dom.hudTimer.classList.add('text-rose-600', 'animate-pulse');
+            } else {
+                dom.hudTimer.classList.remove('text-rose-600', 'animate-pulse');
+            }
+
+            dom.hudStreak.textContent = `${state.streak} 🔥`;
+            dom.hudScore.textContent = state.score.toLocaleString();
+            dom.hudBest.textContent = state.bestScores[state.mode].toLocaleString();
+        }
+
+        // --- Smart Target Generator ---
+        function generateNextPuzzle() {
+            state.selectedLetters = [];
+            clearHintGlows();
+
+            // Choose 2 to 4 distinct letters based on streak progression
+            const maxLetters = state.streak >= 4 ? 4 : (state.streak >= 2 ? 3 : 2);
+            const count = Math.floor(Math.random() * (maxLetters - 1)) + 2; // 2 to maxLetters
+
+            // Shuffle copy of active mapping and pick `count` distinct letters
+            const pool = [...state.mapping];
+            for (let i = pool.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [pool[i], pool[j]] = [pool[j], pool[i]];
+            }
+
+            state.solutionLetters = pool.slice(0, count);
+            state.targetNumber = state.solutionLetters.reduce((acc, item) => acc + item.value, 0);
+
+            // Update Target UI
+            dom.targetNumber.textContent = state.targetNumber.toLocaleString();
+            dom.targetLetterCount.textContent = `Solvable with ${count} distinct letters`;
+
+            updateKeyboardSelectionStates();
+            renderEquationBuilder();
+        }
+
+        // --- Render 26-Key Abugida Board ---
+        function renderKeyboard() {
+            dom.keyboardUnits.innerHTML = '';
+            dom.keyboardTens.innerHTML = '';
+            dom.keyboardHundreds.innerHTML = '';
+
+            const showBadges = state.mode === 'easy';
+
+            state.mapping.forEach(item => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.dataset.char = item.char;
+                btn.className = 'fidel-key rounded-xl py-2 sm:py-2.5 px-1 flex flex-col items-center justify-center cursor-pointer relative';
+
+                btn.innerHTML = `
+                    <span class="text-lg sm:text-xl md:text-2xl font-bold text-ink-900 leading-none">${item.char}</span>
+                    ${showBadges 
+                        ? `<span class="text-[10px] sm:text-xs font-bold text-crimson-800 mt-1 tabular-nums">${item.value.toLocaleString()}</span>` 
+                        : `<span class="text-[9px] text-ink-700/60 mt-1 font-medium">${item.name}</span>`
+                    }
+                `;
+
+                btn.addEventListener('click', () => handleLetterTap(item));
+
+                if (item.tier === 'units') dom.keyboardUnits.appendChild(btn);
+                else if (item.tier === 'tens') dom.keyboardTens.appendChild(btn);
+                else dom.keyboardHundreds.appendChild(btn);
+            });
+        }
+
+        function updateKeyboardSelectionStates() {
+            const selectedChars = new Set(state.selectedLetters.map(l => l.char));
+            document.querySelectorAll('.fidel-key').forEach(btn => {
+                if (selectedChars.has(btn.dataset.char)) {
+                    btn.classList.add('selected-key');
+                } else {
+                    btn.classList.remove('selected-key');
+                }
+            });
+        }
+
+        function clearHintGlows() {
+            document.querySelectorAll('.fidel-key.hint-glow').forEach(btn => {
+                btn.classList.remove('hint-glow');
+            });
+        }
+
+        // --- Player Interaction Handlers ---
+        function handleLetterTap(letterObj) {
+            if (!state.isRoundActive) return;
+
+            // Play harp pluck scaled to letter index
+            begenaAudio.playKeyPluck(letterObj.index / 25);
+
+            // Toggle off if already selected, otherwise add
+            const existingIdx = state.selectedLetters.findIndex(l => l.char === letterObj.char);
+            if (existingIdx !== -1) {
+                state.selectedLetters.splice(existingIdx, 1);
+            } else {
+                state.selectedLetters.push(letterObj);
+            }
+
+            // Remove hint glow if user tapped the hinted key
+            const keyBtn = document.querySelector(`.fidel-key[data-char="${letterObj.char}"]`);
+            if (keyBtn) keyBtn.classList.remove('hint-glow');
+
+            updateKeyboardSelectionStates();
+            renderEquationBuilder();
+            evaluateCurrentSum();
+        }
+
+        function renderEquationBuilder() {
+            const currentTotal = state.selectedLetters.reduce((sum, l) => sum + l.value, 0);
+            dom.currentSum.textContent = currentTotal.toLocaleString();
+
+            if (state.selectedLetters.length === 0) {
+                dom.equationTiles.innerHTML = `<span class="text-xs text-ink-700/70 italic px-2">Tap Abugida keys below to build the target sum...</span>`;
+                dom.currentSumBox.className = 'bg-parchment-100 rounded-xl p-3.5 sm:p-4 border-2 border-gold-600/40 flex flex-col items-center justify-center transition-all';
+                dom.currentSum.className = 'font-display text-3xl sm:text-4xl md:text-5xl font-extrabold text-ink-900 tracking-wide mt-1 tabular-nums';
+                dom.sumFeedback.textContent = 'Tap Abugida letters below to add';
+                dom.sumFeedback.className = 'text-xs font-semibold text-ink-700 mt-1';
+                return;
+            }
+
+            // Render visual equation tiles: ሠ (300) + ነ (50) + ወ (6) = 356
+            const tilesHtml = state.selectedLetters.map((item, idx) => {
+                const plusSign = idx > 0 ? `<span class="text-gold-700 font-extrabold text-sm">+</span>` : '';
+                return `
+                    ${plusSign}
+                    <button type="button" data-remove-char="${item.char}" title="Click to remove ${item.char}" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-parchment-50 border border-gold-600 shadow-2xs hover:bg-rose-50 hover:border-rose-400 transition-colors cursor-pointer">
+                        <span class="text-base sm:text-lg font-bold text-crimson-800">${item.char}</span>
+                        <span class="text-xs font-bold text-ink-800 tabular-nums">(${item.value.toLocaleString()})</span>
+                    </button>
+                `;
+            }).join('');
+
+            dom.equationTiles.innerHTML = `
+                ${tilesHtml}
+                <span class="text-ink-800 font-extrabold text-sm mx-1">=</span>
+                <span class="px-2.5 py-1 rounded-lg bg-gold-500/20 border border-gold-600/40 text-sm font-extrabold text-ink-900 tabular-nums">${currentTotal.toLocaleString()}</span>
+            `;
+
+            // Allow clicking any tile in the equation strip to remove it
+            dom.equationTiles.querySelectorAll('button[data-remove-char]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const charToRemove = btn.dataset.removeChar;
+                    const found = state.mapping.find(m => m.char === charToRemove);
+                    if (found) handleLetterTap(found);
+                });
+            });
+        }
+
+        function evaluateCurrentSum() {
+            const currentTotal = state.selectedLetters.reduce((sum, l) => sum + l.value, 0);
+            const diff = state.targetNumber - currentTotal;
+
+            if (currentTotal === state.targetNumber) {
+                // EXACT MATCH!
+                handleExactMatch();
+            } else if (currentTotal > state.targetNumber) {
+                // OVERSHOT TARGET!
+                begenaAudio.playOvershootThud();
+                dom.currentSumBox.className = 'bg-rose-100/90 rounded-xl p-3.5 sm:p-4 border-2 border-rose-600 flex flex-col items-center justify-center transition-all animate-shake';
+                dom.currentSum.className = 'font-display text-3xl sm:text-4xl md:text-5xl font-extrabold text-rose-800 tracking-wide mt-1 tabular-nums';
+                dom.sumFeedback.textContent = `Exceeded by +${Math.abs(diff).toLocaleString()} — Undo or Clear!`;
+                dom.sumFeedback.className = 'text-xs font-bold text-rose-700 mt-1';
+                setTimeout(() => dom.currentSumBox.classList.remove('animate-shake'), 420);
+            } else if (currentTotal > 0) {
+                // UNDER TARGET (Keep going)
+                dom.currentSumBox.className = 'bg-parchment-100 rounded-xl p-3.5 sm:p-4 border-2 border-gold-500 flex flex-col items-center justify-center transition-all';
+                dom.currentSum.className = 'font-display text-3xl sm:text-4xl md:text-5xl font-extrabold text-ink-900 tracking-wide mt-1 tabular-nums';
+                dom.sumFeedback.textContent = `${diff.toLocaleString()} remaining to reach target`;
+                dom.sumFeedback.className = 'text-xs font-semibold text-gold-700 mt-1';
+            }
+        }
+
+        function handleExactMatch() {
+            begenaAudio.playSuccessChime();
+
+            state.streak++;
+            state.solvedCount++;
+
+            // Score calculation: Base points * difficulty multiplier + streak bonus
+            const modeMultiplier = state.mode === 'hard' ? 3 : (state.mode === 'medium' ? 2 : 1);
+            const pointsEarned = (100 * modeMultiplier) + (state.streak * 25);
+            state.score += pointsEarned;
+
+            // Bonus time reward (+4 seconds per solved puzzle, capped at 99s)
+            state.timeLeft = Math.min(99, state.timeLeft + 4);
+
+            if (state.score > state.bestScores[state.mode]) {
+                state.bestScores[state.mode] = state.score;
+                saveBestScores();
+            }
+
+            updateHUD();
+            showFloatingPoints(`+${pointsEarned} (+4s)`);
+
+            // Visual celebration feedback
+            dom.currentSumBox.className = 'bg-emerald-100 rounded-xl p-3.5 sm:p-4 border-2 border-emerald-600 flex flex-col items-center justify-center transition-all';
+            dom.currentSum.className = 'font-display text-3xl sm:text-4xl md:text-5xl font-extrabold text-emerald-800 tracking-wide mt-1 tabular-nums';
+            dom.sumFeedback.textContent = '✨ ትክክል! Exact Match! ✨';
+            dom.sumFeedback.className = 'text-xs font-extrabold text-emerald-800 mt-1';
+
+            dom.equationArena.classList.add('animate-celebrate');
+            setTimeout(() => {
+                dom.equationArena.classList.remove('animate-celebrate');
+                if (state.isRoundActive) {
+                    generateNextPuzzle();
+                }
+            }, 650);
+        }
+
+        function showFloatingPoints(text) {
+            const el = document.createElement('div');
+            el.className = 'float-score text-xs font-extrabold text-emerald-800 bg-emerald-100 border border-emerald-500 px-2 py-0.5 rounded-full shadow-sm whitespace-nowrap z-10';
+            el.textContent = text;
+            dom.scorePopupAnchor.appendChild(el);
+            setTimeout(() => el.remove(), 950);
+        }
+
+        // --- Hint, Undo, Clear Controls ---
+        function triggerHint() {
+            if (!state.isRoundActive) return;
+
+            const selectedChars = new Set(state.selectedLetters.map(l => l.char));
+            // Find a solution letter that hasn't been selected yet
+            const missingSolutionLetter = state.solutionLetters.find(sol => !selectedChars.has(sol.char));
+
+            if (missingSolutionLetter) {
+                clearHintGlows();
+                const btn = document.querySelector(`.fidel-key[data-char="${missingSolutionLetter.char}"]`);
+                if (btn) {
+                    btn.classList.add('hint-glow');
+                    begenaAudio.playKeyPluck(0.75);
+                }
+            } else if (state.selectedLetters.length > 0) {
+                // If user has selected extra wrong letters, clear them to help
+                state.selectedLetters = [];
+                updateKeyboardSelectionStates();
+                renderEquationBuilder();
+            }
+        }
+
+        // --- Study Scroll Modal (መማሪያ ሠንጠረዥ) ---
+        function openStudyModal() {
+            const modeTitles = {
+                easy: 'ቀላል · Easy Mode (Standard Abugida 1–800)',
+                medium: 'መካከለኛ · Medium Mode (Reciprocal / Reversed 800 → 1)',
+                hard: 'ከባድ · Hard Mode (Power Progression v²: 1 → 640,000)'
+            };
+
+            const modeNotes = {
+                easy: 'In <strong>Standard Qemer (ቀላል)</strong>, the 26 Abugida letters follow the classical sequence: Units (1–9), Tens (10–90), and Hundreds (100–800).',
+                medium: 'In <strong>Reciprocal Mode (መካከለኛ)</strong>, the entire 26-letter numerical array is reversed: <strong>አ = 800</strong>, <strong>በ = 700</strong>, <strong>ገ = 600</strong> ... down to <strong>ፐ = 1</strong>.',
+                hard: 'In <strong>Power Progression Mode (ከባድ)</strong>, every base value <em>v</em> is squared (<em>v²</em>): <strong>አ = 1² (1)</strong>, <strong>በ = 2² (4)</strong>, <strong>ገ = 3² (9)</strong> ... up to <strong>ፐ = 800² (640,000)</strong>.'
+            };
+
+            dom.studyModeSubtitle.textContent = modeTitles[state.mode];
+            dom.studyFormulaNote.innerHTML = modeNotes[state.mode];
+
+            const tiers = [
+                { key: 'units', title: 'አሃዶች · Units (አ — ጠ)' },
+                { key: 'tens', title: 'አስርዮሽ · Tens (የ — ጸ)' },
+                { key: 'hundreds', title: 'መቶዎች · Hundreds (ቀ — ፐ)' }
+            ];
+
+            dom.studyTablesContainer.innerHTML = tiers.map(tier => {
+                const items = state.mapping.filter(m => m.tier === tier.key);
+                const rows = items.map(item => `
+                    <div class="flex items-center justify-between px-3 py-1.5 border-b border-gold-600/20 last:border-b-0">
+                        <div class="flex items-center gap-2.5">
+                            <span class="text-xl font-bold text-crimson-800 w-6 text-center">${item.char}</span>
+                            <span class="text-xs text-ink-700">${item.name}</span>
+                        </div>
+                        <span class="text-xs sm:text-sm font-extrabold text-ink-900 tabular-nums">${item.value.toLocaleString()}</span>
+                    </div>
+                `).join('');
+
+                return `
+                    <div class="bg-parchment-50/90 border border-gold-600/40 rounded-xl overflow-hidden shadow-xs">
+                        <div class="bg-crimson-800 text-gold-400 px-3 py-2 text-xs font-bold uppercase tracking-wider text-center">
+                            ${tier.title}
+                        </div>
+                        <div>${rows}</div>
+                    </div>
+                `;
+            }).join('');
+
+            dom.studyModal.classList.remove('hidden');
+        }
+
+        // --- Event Listeners Setup ---
+        function setupEventListeners() {
+            // Difficulty Buttons
+            dom.modeBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    switchDifficulty(btn.dataset.mode);
+                });
+            });
+
+            // Equation Controls
+            dom.hintBtn.addEventListener('click', triggerHint);
+
+            dom.backspaceBtn.addEventListener('click', () => {
+                if (!state.isRoundActive || state.selectedLetters.length === 0) return;
+                state.selectedLetters.pop();
+                updateKeyboardSelectionStates();
+                renderEquationBuilder();
+                evaluateCurrentSum();
+            });
+
+            dom.clearBtn.addEventListener('click', () => {
+                if (!state.isRoundActive) return;
+                state.selectedLetters = [];
+                updateKeyboardSelectionStates();
+                renderEquationBuilder();
+            });
+
+            // Restart Button
+            dom.restartBtn.addEventListener('click', () => {
+                startNewSession();
+            });
+
+            // Begena Ambient Music Controls
+            dom.begenaToggleBtn.addEventListener('click', () => {
+                const playing = begenaAudio.toggleMusic();
+                if (playing) {
+                    dom.begenaPlayIcon.textContent = '❚❚';
+                    dom.begenaControls.classList.add('begena-playing');
+                } else {
+                    dom.begenaPlayIcon.textContent = '▶';
+                    dom.begenaControls.classList.remove('begena-playing');
+                }
+            });
+
+            dom.begenaVolume.addEventListener('input', (e) => {
+                begenaAudio.setVolume(e.target.value);
+            });
+
+            // Study Scroll Modal Controls
+            dom.openStudyBtn.addEventListener('click', openStudyModal);
+            dom.openStudyMobile.addEventListener('click', openStudyModal);
+            dom.closeStudyBtn.addEventListener('click', () => dom.studyModal.classList.add('hidden'));
+            dom.studyModal.addEventListener('click', (e) => {
+                if (e.target === dom.studyModal) {
+                    dom.studyModal.classList.add('hidden');
+                }
+            });
+
+            // Keyboard Shortcuts (Backspace / Escape)
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    dom.studyModal.classList.add('hidden');
+                } else if (e.key === 'Backspace' && dom.studyModal.classList.contains('hidden')) {
+                    e.preventDefault();
+                    dom.backspaceBtn.click();
+                }
+            });
+        }
+
+        // Launch on Window Load
+        window.onload = initGame;
+    </script>
+</body>
+</html>
