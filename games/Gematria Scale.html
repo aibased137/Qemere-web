@@ -1,1546 +1,1334 @@
 <!DOCTYPE html>
-<html lang="am">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ሚዛን — The Gematria Scale</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Noto Serif Ethiopic & Cinzel for Manuscript Aesthetics -->
+    <title>Mizan — The Gematria Scale</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Noto+Serif+Ethiopic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        ethiopic: ['"Noto Serif Ethiopic"', 'serif'],
-                        display: ['"Cinzel"', '"Noto Serif Ethiopic"', 'serif'],
-                    },
-                    colors: {
-                        parchment: {
-                            50: '#fbf7ef',
-                            100: '#f5ecda',
-                            200: '#ead9b7',
-                            300: '#dec28d',
-                            400: '#cfa663',
-                            800: '#4a3520',
-                            900: '#2d1e12',
-                        },
-                        ink: {
-                            900: '#1f140c',
-                            800: '#2e1f14',
-                            700: '#463020',
-                        },
-                        gold: {
-                            400: '#e5b94c',
-                            500: '#c99326',
-                            600: '#a67214',
-                            700: '#80550c',
-                        },
-                        crimson: {
-                            700: '#8b261d',
-                            800: '#6e1c14',
-                        }
-                    }
-                }
-            }
-        };
-    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@500;600;700;800&family=Noto+Serif+Ethiopic:wght@600;700;800&display=swap" rel="stylesheet">
 
     <style>
-        /* Ancient Manuscript Parchment Texture & Styling */
-        body {
-            background-color: #23170e;
-            background-image:
-                radial-gradient(circle at 50% 18%, rgba(201, 147, 38, 0.16), transparent 65%),
-                repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.08) 0px, rgba(0, 0, 0, 0.08) 2px, transparent 2px, transparent 8px);
-            font-family: 'Noto Serif Ethiopic', serif;
-            color: #2e1f14;
+        :root {
+            --bg-outer: #090b12;
+            --bg-board: #121722;
+            --bg-arena: #171e2b;
+            --amber: #f59e0b;
+            --amber-light: #fde68a;
+            --cyan: #38bdf8;
+            --cyan-bright: #22d3ee;
+            --violet: #a855f7;
+            --emerald: #34d399;
+            --coral: #f87171;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
             user-select: none;
-            -webkit-tap-highlight-color: transparent;
         }
 
-        .parchment-sheet {
-            background-color: #f6eedc;
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            background-color: var(--bg-outer);
             background-image:
-                radial-gradient(ellipse at top left, rgba(255, 252, 242, 0.88), transparent 60%),
-                radial-gradient(ellipse at bottom right, rgba(212, 184, 134, 0.45), transparent 65%),
-                url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.055'/%3E%3C/svg%3E");
-            box-shadow:
-                0 25px 60px -12px rgba(0, 0, 0, 0.78),
-                inset 0 0 40px rgba(166, 114, 20, 0.18);
+                radial-gradient(circle at 20% 20%, rgba(34, 211, 238, 0.14), transparent 45%),
+                radial-gradient(circle at 80% 25%, rgba(168, 85, 247, 0.14), transparent 45%),
+                radial-gradient(circle at 50% 85%, rgba(245, 158, 11, 0.1), transparent 50%);
+            font-family: 'Inter', 'Noto Serif Ethiopic', sans-serif;
+            color: var(--text-main);
         }
 
-        /* Traditional Ethiopian Harag (ሐረግ) Geometric Woven Border */
-        .harag-border-top, .harag-border-bottom {
-            height: 18px;
+        .board-shell {
+            position: relative;
             width: 100%;
-            background-image: url("data:image/svg+xml,%3Csvg width='64' height='18' viewBox='0 0 64 18' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='64' height='18' fill='%236e1c14'/%3E%3Cpath d='M0 2h64M0 16h64' stroke='%23e5b94c' stroke-width='1.5'/%3E%3Cpath d='M0 9 L8 4 L16 9 L24 14 L32 9 L40 4 L48 9 L56 14 L64 9' fill='none' stroke='%23e5b94c' stroke-width='1.8'/%3E%3Cpath d='M0 9 L8 14 L16 9 L24 4 L32 9 L40 14 L48 9 L56 4 L64 9' fill='none' stroke='%23f6eedc' stroke-width='1.2' opacity='0.85'/%3E%3Ccircle cx='16' cy='9' r='1.8' fill='%23e5b94c'/%3E%3Ccircle cx='48' cy='9' r='1.8' fill='%23e5b94c'/%3E%3C/svg%3E");
-            background-repeat: repeat-x;
+            max-width: 1040px;
+            border-radius: 24px;
+            padding: 2px;
+            background: linear-gradient(125deg, #22d3ee 0%, #3b82f6 35%, #a855f7 75%, #ec4899 100%);
+            box-shadow:
+                0 0 36px rgba(34, 211, 238, 0.18),
+                0 0 48px rgba(168, 85, 247, 0.16),
+                0 26px 60px rgba(0, 0, 0, 0.8);
         }
 
-        /* Smooth Balance Beam & Pan Motion */
-        .scale-beam-group {
-            transform-origin: 200px 76px;
-            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        .board-inner {
+            background: radial-gradient(circle at 50% 0%, #1c2436 0%, #101520 75%);
+            border-radius: 22px;
+            padding: 20px 24px 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            position: relative;
+            overflow: hidden;
         }
 
-        .scale-pan-group {
-            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        .top-header {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 12px;
         }
 
-        /* Fidel Key Button Tactile Styling */
-        .fidel-key {
-            background: linear-gradient(180deg, #fcf8ef 0%, #eedfc0 100%);
-            border: 1.5px solid #bfa065;
-            box-shadow: 0 3px 0 #9c7a3c, 0 4px 6px rgba(46, 31, 20, 0.18);
-            transition: all 0.1s cubic-bezier(0.2, 0.8, 0.2, 1);
+        .nav-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 16px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
         }
-        .fidel-key:hover:not(:disabled) {
-            background: linear-gradient(180deg, #fffdf8 0%, #f5e8cc 100%);
-            border-color: #c99326;
+
+        .nav-pill:hover {
             transform: translateY(-1px);
         }
-        .fidel-key:active:not(:disabled) {
-            transform: translateY(2px);
-            box-shadow: 0 1px 0 #9c7a3c, 0 1px 2px rgba(46, 31, 20, 0.15);
-        }
-        .fidel-key.selected-key {
-            background: linear-gradient(180deg, #e5b94c 0%, #c99326 100%);
-            border-color: #6e1c14;
-            color: #1f140c;
-            box-shadow: 0 2px 0 #6e1c14, inset 0 1px 2px rgba(255, 255, 255, 0.5);
-        }
-        .fidel-key.hint-glow {
-            animation: hintPulse 1.2s infinite ease-in-out;
-            border-color: #8b261d;
-            background: linear-gradient(180deg, #fde68a 0%, #f59e0b 100%);
+
+        .nav-pill-amber {
+            justify-self: start;
+            background: rgba(245, 158, 11, 0.12);
+            border: 1.5px solid rgba(245, 158, 11, 0.65);
+            color: #fcd34d;
+            box-shadow: 0 0 16px rgba(245, 158, 11, 0.22);
         }
 
-        @keyframes hintPulse {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(139, 38, 29, 0.6), 0 3px 0 #8b261d; transform: scale(1); }
-            50% { box-shadow: 0 0 14px 4px rgba(201, 147, 38, 0.85), 0 3px 0 #8b261d; transform: scale(1.04); }
+        .nav-pill-cyan {
+            justify-self: end;
+            background: rgba(34, 211, 238, 0.12);
+            border: 1.5px solid rgba(34, 211, 238, 0.65);
+            color: #bae6fd;
+            box-shadow: 0 0 16px rgba(34, 211, 238, 0.22);
         }
 
-        @keyframes gentleShake {
-            0%, 100% { transform: translateX(0); }
-            20% { transform: translateX(-7px); }
-            40% { transform: translateX(7px); }
-            60% { transform: translateX(-5px); }
-            80% { transform: translateX(5px); }
-        }
-        .animate-shake {
-            animation: gentleShake 0.38s ease-in-out;
-        }
-
-        @keyframes celebratePulse {
-            0% { transform: scale(1); }
-            45% { transform: scale(1.03); }
-            100% { transform: scale(1); }
-        }
-        .animate-celebrate {
-            animation: celebratePulse 0.4s ease-out;
+        .game-title {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(18px, 2.5vw, 28px);
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            text-align: center;
+            background: linear-gradient(180deg, #fffbeb 0%, #fde68a 55%, #f59e0b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 14px rgba(245, 158, 11, 0.35));
         }
 
-        @keyframes floatUpFade {
-            0% { opacity: 1; transform: translateY(0) scale(0.95); }
-            100% { opacity: 0; transform: translateY(-26px) scale(1.08); }
-        }
-        .float-score {
-            animation: floatUpFade 0.9s ease-out forwards;
+        .level-divider {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 2px 0;
         }
 
-        @keyframes stringVibrate {
-            0%, 100% { height: 4px; }
-            50% { height: 14px; }
+        .level-divider::before {
+            content: "";
+            position: absolute;
+            inset-x: 0;
+            height: 2px;
+            background: linear-gradient(90deg, rgba(34, 211, 238, 0.15), #22d3ee 32%, #f59e0b 50%, #a855f7 68%, rgba(168, 85, 247, 0.15));
         }
-        .begena-playing .eq-bar:nth-child(1) { animation: stringVibrate 0.7s infinite ease-in-out; }
-        .begena-playing .eq-bar:nth-child(2) { animation: stringVibrate 0.5s infinite ease-in-out 0.15s; }
-        .begena-playing .eq-bar:nth-child(3) { animation: stringVibrate 0.8s infinite ease-in-out 0.3s; }
-        .begena-playing .eq-bar:nth-child(4) { animation: stringVibrate 0.6s infinite ease-in-out 0.1s; }
 
-        ::-webkit-scrollbar {
-            width: 7px;
-            height: 7px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #ead9b7;
+        .level-badge {
+            position: relative;
+            z-index: 1;
+            padding: 4px 18px;
             border-radius: 999px;
+            background: #141a27;
+            border: 1.5px solid #f59e0b;
+            color: #fef3c7;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            box-shadow: 0 0 14px rgba(245, 158, 11, 0.35);
         }
-        ::-webkit-scrollbar-thumb {
-            background: #a67214;
+
+        .hud-bar {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            background: rgba(15, 20, 32, 0.85);
+            border: 1px solid rgba(148, 163, 184, 0.28);
+            border-radius: 14px;
+            padding: 11px 16px;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        }
+
+        .hud-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: clamp(14px, 1.6vw, 18px);
+            font-weight: 800;
+            letter-spacing: 0.03em;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .hud-item + .hud-item {
+            border-left: 1px solid rgba(148, 163, 184, 0.22);
+        }
+
+        .hud-time { color: #bae6fd; text-shadow: 0 0 12px rgba(56, 189, 248, 0.35); }
+        .hud-score { color: #fde68a; text-shadow: 0 0 12px rgba(245, 158, 11, 0.35); }
+        .hud-best { color: #a7f3d0; text-shadow: 0 0 12px rgba(52, 211, 153, 0.35); }
+
+        .arena-box {
+            position: relative;
+            background: linear-gradient(180deg, rgba(24, 32, 48, 0.9) 0%, rgba(15, 20, 31, 0.95) 100%);
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            border-radius: 18px;
+            padding: 16px 20px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.45);
+        }
+
+        .arena-top-row {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 4px;
+        }
+
+        .mode-chip {
+            padding: 6px 14px;
             border-radius: 999px;
+            border: 1.5px solid rgba(34, 211, 238, 0.65);
+            background: rgba(34, 211, 238, 0.1);
+            color: #bae6fd;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            box-shadow: 0 0 14px rgba(34, 211, 238, 0.22);
+        }
+
+        .clue-text {
+            font-size: 13px;
+            font-weight: 600;
+            color: #cbd5e1;
+        }
+
+        .scale-stage {
+            width: 100%;
+            max-width: 760px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .scale-svg {
+            width: 100%;
+            height: auto;
+            max-height: 290px;
+            overflow: visible;
+        }
+
+        #scale-beam-group {
+            transform-origin: 380px 88px;
+            transform: rotate(-4.5deg);
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        #left-pan-assembly {
+            transform-origin: 170px 104px;
+            transform: rotate(4.5deg);
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        #right-pan-assembly {
+            transform-origin: 590px 72px;
+            transform: rotate(4.5deg);
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+            cursor: pointer;
+        }
+
+        .gem-token-gold {
+            fill: url(#gemGoldFill);
+            stroke: #fde68a;
+            stroke-width: 2;
+            filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.55));
+        }
+
+        .gem-token-violet {
+            fill: url(#gemVioletFill);
+            stroke: #e9d5ff;
+            stroke-width: 2;
+            filter: drop-shadow(0 0 8px rgba(168, 85, 247, 0.55));
+        }
+
+        .gem-token-cyan {
+            fill: url(#gemCyanFill);
+            stroke: #bae6fd;
+            stroke-width: 2;
+            filter: drop-shadow(0 0 8px rgba(34, 211, 238, 0.55));
+        }
+
+        .footer-controls {
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 12px;
+            padding-top: 8px;
+        }
+
+        .center-actions {
+            grid-column: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .hint-wrapper {
+            position: relative;
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .hint-tooltip {
+            position: absolute;
+            top: -22px;
+            padding: 2px 9px;
+            border-radius: 6px;
+            background: rgba(30, 27, 24, 0.95);
+            border: 1px solid rgba(245, 158, 11, 0.65);
+            color: #fde68a;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .action-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 10px 20px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            transition: transform 0.14s ease, filter 0.15s ease;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.12);
+        }
+
+        .action-btn:active {
+            transform: translateY(1px);
+        }
+
+        .btn-hint {
+            background: radial-gradient(circle at 50% 30%, rgba(245, 158, 11, 0.35), rgba(180, 83, 9, 0.25));
+            border: 1.5px solid #fbbf24;
+            color: #fef3c7;
+            box-shadow: 0 0 18px rgba(245, 158, 11, 0.32);
+        }
+
+        .btn-undo {
+            background: radial-gradient(circle at 50% 30%, rgba(168, 85, 247, 0.32), rgba(107, 33, 168, 0.24));
+            border: 1.5px solid #c084fc;
+            color: #f3e8ff;
+            box-shadow: 0 0 18px rgba(168, 85, 247, 0.3);
+        }
+
+        .btn-clear {
+            background: radial-gradient(circle at 50% 30%, rgba(244, 63, 94, 0.32), rgba(159, 18, 57, 0.24));
+            border: 1.5px solid #fb7185;
+            color: #ffe4e6;
+            box-shadow: 0 0 18px rgba(244, 63, 94, 0.3);
+        }
+
+        .btn-keyboard {
+            grid-column: 3;
+            justify-self: end;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: 999px;
+            background: radial-gradient(circle at 50% 30%, rgba(34, 211, 238, 0.28), rgba(14, 116, 144, 0.24));
+            border: 1.5px solid #38bdf8;
+            color: #e0f2fe;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+            box-shadow: 0 0 20px rgba(34, 211, 238, 0.32);
+            cursor: pointer;
+            transition: transform 0.14s ease, filter 0.15s ease;
+        }
+
+        .btn-keyboard:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.14);
+        }
+
+        .mizan-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            background: rgba(6, 9, 16, 0.78);
+            backdrop-filter: blur(6px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .mizan-overlay.open { display: flex; }
+        .mizan-modal {
+            width: 100%;
+            max-width: 680px;
+            max-height: 85vh;
+            overflow-y: auto;
+            background: #121826;
+            border: 1.5px solid rgba(56, 189, 248, 0.45);
+            border-radius: 20px;
+            padding: 20px;
+            color: #f1f5f9;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+        }
+        .mizan-modal-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 12px;
+            margin-bottom: 16px;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+        }
+        .mizan-close-btn {
+            padding: 6px 12px;
+            border-radius: 10px;
+            background: rgba(244, 63, 94, 0.16);
+            border: 1px solid rgba(251, 113, 133, 0.5);
+            color: #fecdd3;
+            font-weight: 800;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        .mizan-kbd-drawer {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 50;
+            background: rgba(10, 14, 24, 0.96);
+            backdrop-filter: blur(12px);
+            border-top: 1.5px solid rgba(56, 189, 248, 0.5);
+            padding: 14px 18px 18px;
+            transform: translateY(100%);
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+            box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.75);
+        }
+        .mizan-kbd-drawer.open { transform: translateY(0); }
+        .mizan-kbd-inner { max-width: 1040px; margin: 0 auto; }
+        .mizan-kbd-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+        .mizan-filter-row { display: flex; gap: 6px; flex-wrap: wrap; }
+        .mizan-filter-btn {
+            padding: 5px 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(148, 163, 184, 0.3);
+            background: rgba(255, 255, 255, 0.05);
+            color: #cbd5e1;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .mizan-filter-btn.active {
+            background: #22d3ee;
+            color: #090b12;
+            border-color: #22d3ee;
+        }
+        .mizan-kbd-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(66px, 1fr));
+            gap: 8px;
+        }
+        .mizan-key {
+            padding: 8px 6px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1.5px solid rgba(148, 163, 184, 0.3);
+            color: #f8fafc;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            cursor: pointer;
+            transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+        .mizan-key:hover { transform: translateY(-2px); }
+        .mizan-key.tier-units { border-color: rgba(251, 191, 36, 0.55); color: #fde68a; }
+        .mizan-key.tier-tens { border-color: rgba(56, 189, 248, 0.55); color: #bae6fd; }
+        .mizan-key.tier-hundreds { border-color: rgba(192, 132, 252, 0.55); color: #e9d5ff; }
+        .mizan-key.hinted {
+            border-color: #34d399;
+            box-shadow: 0 0 16px rgba(52, 211, 153, 0.65);
+            background: rgba(16, 185, 129, 0.18);
+        }
+        .mizan-key-char { font-family: "Noto Serif Ethiopic", serif; font-size: 19px; font-weight: 800; line-height: 1.1; }
+        .mizan-key-val { font-size: 10px; font-weight: 700; opacity: 0.9; font-variant-numeric: tabular-nums; }
+        .mizan-study-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 8px;
+        }
+        .mizan-study-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 12px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(148, 163, 184, 0.22);
+            font-size: 13px;
+            font-weight: 700;
+        }
+        .mizan-mode-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+        .mizan-mode-btn {
+            padding: 10px 8px;
+            border-radius: 12px;
+            border: 1.5px solid rgba(148, 163, 184, 0.3);
+            background: rgba(255, 255, 255, 0.05);
+            color: #e2e8f0;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .mizan-mode-btn.active {
+            background: rgba(245, 158, 11, 0.22);
+            border-color: #fbbf24;
+            color: #fef3c7;
+        }
+
+        @media (max-width: 680px) {
+            .top-header {
+                grid-template-columns: 1fr 1fr;
+            }
+            .game-title {
+                grid-column: 1 / -1;
+                order: -1;
+            }
+            .footer-controls {
+                grid-template-columns: 1fr;
+                justify-items: center;
+            }
+            .center-actions, .btn-keyboard {
+                grid-column: 1;
+                justify-self: center;
+            }
         }
     </style>
 </head>
-<body class="min-h-screen flex items-center justify-center p-2 sm:p-4 md:p-6">
+<body>
 
-    <!-- Main Manuscript Frame -->
-    <div class="parchment-sheet w-full max-w-4xl rounded-2xl overflow-hidden border-2 border-gold-600/80 flex flex-col relative">
+    <div class="board-shell">
+        <div class="board-inner">
 
-        <!-- Top Harag Border -->
-        <div class="harag-border-top shrink-0"></div>
-
-        <!-- Header -->
-        <header class="px-4 sm:px-6 pt-4 pb-3 border-b border-gold-600/30 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-            <div class="flex items-center justify-between">
-                <div class="flex items-center gap-3">
-                    <!-- Balance Scale Emblem -->
-                    <div class="w-11 h-11 rounded-xl bg-crimson-800 border-2 border-gold-400 flex items-center justify-center shadow-md shrink-0">
-                        <svg class="w-7 h-7 text-gold-400" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M16 5v22M10 27h12M7 11h18M7 11l-3 8h6l-3-8zM25 11l-3 8h6l-3-8z" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                    </div>
-                    <div>
-                        <h1 id="ui-title" class="font-display text-xl sm:text-2xl font-bold text-crimson-800 tracking-tight leading-none">
-                            ሚዛን — የቀመር ሚዛን
-                        </h1>
-                        <p id="ui-subtitle" class="text-xs text-ink-700 mt-1">የ26ቱ አቡጊዳ ፊደላት ሚዛን (አ — ፐ)</p>
-                    </div>
-                </div>
-
-                <!-- Mobile Study Button -->
-                <button id="open-study-mobile" class="lg:hidden px-3 py-2 rounded-xl bg-parchment-200 hover:bg-parchment-300 border border-gold-600/60 text-ink-900 text-xs font-semibold flex items-center gap-1.5 shadow-xs cursor-pointer">
+            <header class="top-header">
+                <button id="study-btn" type="button" class="nav-pill nav-pill-amber">
                     <span>📜</span>
-                    <span id="ui-study-mobile-label">ሠንጠረዥ</span>
+                    <span>STUDY CHART</span>
                 </button>
+
+                <h1 class="game-title">MIZAN — THE GEMATRIA SCALE</h1>
+
+                <button id="settings-btn" type="button" class="nav-pill nav-pill-cyan">
+                    <span>⚙️</span>
+                    <span>SETTINGS</span>
+                </button>
+            </header>
+
+            <div class="level-divider">
+                <span id="level-badge" class="level-badge">LEVEL 1</span>
             </div>
 
-            <!-- Controls Cluster: Language Toggle, Begena Audio, Study Scroll -->
-            <div class="flex flex-wrap items-center justify-between lg:justify-end gap-2">
-                <!-- Language Switcher (አማርኛ default, optional English) -->
-                <div class="flex items-center bg-parchment-200/90 border border-gold-600/50 rounded-xl p-0.5 shadow-xs">
-                    <button id="lang-am-btn" type="button" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-crimson-800 text-parchment-50 cursor-pointer transition-colors">
-                        አማርኛ
-                    </button>
-                    <button id="lang-en-btn" type="button" class="px-2.5 py-1 rounded-lg text-xs font-bold text-ink-800 hover:bg-parchment-300/70 cursor-pointer transition-colors">
-                        English
-                    </button>
+            <section class="hud-bar">
+                <div class="hud-item hud-time">
+                    <span>⏱</span>
+                    <span>TIME: <strong id="hud-time">60s</strong></span>
+                </div>
+                <div class="hud-item hud-score">
+                    <span>SCORE: <strong id="hud-score">0</strong></span>
+                </div>
+                <div class="hud-item hud-best">
+                    <span>☆</span>
+                    <span>BEST: <strong id="hud-best">0</strong></span>
+                </div>
+            </section>
+
+            <main class="arena-box">
+                <div class="arena-top-row">
+                    <span class="mode-chip">BALANCE SCALE</span>
+                    <span id="clue-label" class="clue-text">Clue: Match the left pan's weight</span>
                 </div>
 
-                <!-- Ambient Begena Player -->
-                <div id="begena-controls" class="flex items-center gap-2 bg-parchment-200/90 border border-gold-600/50 rounded-xl px-2.5 py-1.5 shadow-xs">
-                    <button id="begena-toggle-btn" type="button" class="flex items-center gap-2 text-xs sm:text-sm font-semibold text-crimson-800 hover:text-crimson-700 cursor-pointer">
-                        <span id="begena-play-icon" class="w-6 h-6 rounded-lg bg-crimson-800 text-gold-400 flex items-center justify-center text-xs shadow-xs">▶</span>
-                        <span id="ui-begena-label">በገና</span>
-                    </button>
-                    <div id="begena-eq" class="flex items-end gap-0.5 h-3.5 w-4 px-0.5">
-                        <span class="eq-bar w-0.5 h-1 bg-gold-600 rounded-full"></span>
-                        <span class="eq-bar w-0.5 h-1 bg-gold-600 rounded-full"></span>
-                        <span class="eq-bar w-0.5 h-1 bg-gold-600 rounded-full"></span>
-                        <span class="eq-bar w-0.5 h-1 bg-gold-600 rounded-full"></span>
-                    </div>
-                    <input id="begena-volume" type="range" min="0" max="1" step="0.05" value="0.55" class="w-14 sm:w-16 accent-crimson-800 cursor-pointer h-1.5 bg-parchment-300 rounded-lg">
-                </div>
+                <div class="scale-stage">
+                    <svg viewBox="0 0 760 285" class="scale-svg">
+                        <defs>
+                            <linearGradient id="pillarGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#f59e0b"/>
+                                <stop offset="45%" stop-color="#22d3ee"/>
+                                <stop offset="100%" stop-color="#a855f7"/>
+                            </linearGradient>
 
-                <!-- Desktop Study Button -->
-                <button id="open-study-btn" type="button" class="hidden lg:flex px-3.5 py-2 rounded-xl bg-gradient-to-b from-parchment-100 to-parchment-200 hover:from-white hover:to-parchment-200 border border-gold-600 text-ink-900 text-xs sm:text-sm font-semibold items-center gap-2 shadow-xs transition-all cursor-pointer">
-                    <span>📜</span>
-                    <span id="ui-study-desktop-label">መማሪያ ሠንጠረዥ</span>
-                </button>
-            </div>
-        </header>
+                            <linearGradient id="beamGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#fbbf24"/>
+                                <stop offset="50%" stop-color="#38bdf8"/>
+                                <stop offset="100%" stop-color="#38bdf8"/>
+                            </linearGradient>
 
-        <!-- Difficulty Selector & Live HUD -->
-        <section class="px-4 sm:px-6 py-3 bg-parchment-200/50 border-b border-gold-600/25 flex flex-col md:flex-row md:items-center justify-between gap-3">
-            <!-- 3 Difficulty Mode Tabs -->
-            <div class="grid grid-cols-3 gap-1.5 bg-parchment-300/60 p-1 rounded-xl border border-gold-600/30">
-                <button data-mode="easy" type="button" class="mode-btn px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer bg-crimson-800 text-parchment-50 shadow-xs">
-                    ቀላል
-                </button>
-                <button data-mode="medium" type="button" class="mode-btn px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer text-ink-800 hover:bg-parchment-100/70">
-                    መካከለኛ
-                </button>
-                <button data-mode="hard" type="button" class="mode-btn px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer text-ink-800 hover:bg-parchment-100/70">
-                    ከባድ (v²)
-                </button>
-            </div>
+                            <linearGradient id="leftPanGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="rgba(245, 158, 11, 0.08)"/>
+                                <stop offset="100%" stop-color="rgba(245, 158, 11, 0.36)"/>
+                            </linearGradient>
 
-            <!-- Stats HUD -->
-            <div class="grid grid-cols-4 gap-2 text-center">
-                <div class="bg-parchment-50/90 border border-gold-600/40 rounded-xl px-2.5 py-1">
-                    <div id="hud-label-time" class="text-[10px] uppercase tracking-wider text-ink-700 font-semibold">ጊዜ</div>
-                    <div id="hud-timer" class="text-sm sm:text-base font-extrabold text-crimson-800 tabular-nums">60s</div>
-                </div>
-                <div class="bg-parchment-50/90 border border-gold-600/40 rounded-xl px-2.5 py-1">
-                    <div id="hud-label-streak" class="text-[10px] uppercase tracking-wider text-ink-700 font-semibold">ተከታታይ</div>
-                    <div id="hud-streak" class="text-sm sm:text-base font-extrabold text-gold-700 tabular-nums">0 🔥</div>
-                </div>
-                <div class="bg-parchment-50/90 border border-gold-600/40 rounded-xl px-2.5 py-1 relative">
-                    <div id="hud-label-score" class="text-[10px] uppercase tracking-wider text-ink-700 font-semibold">ነጥብ</div>
-                    <div id="hud-score" class="text-sm sm:text-base font-extrabold text-ink-900 tabular-nums">0</div>
-                    <div id="score-popup-anchor" class="absolute inset-x-0 top-0 flex justify-center pointer-events-none"></div>
-                </div>
-                <div class="bg-parchment-50/90 border border-gold-600/40 rounded-xl px-2.5 py-1">
-                    <div id="hud-label-best" class="text-[10px] uppercase tracking-wider text-ink-700 font-semibold">ከፍተኛ</div>
-                    <div id="hud-best" class="text-sm sm:text-base font-extrabold text-emerald-800 tabular-nums">0</div>
-                </div>
-            </div>
-        </section>
+                            <linearGradient id="rightPanGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="rgba(34, 211, 238, 0.08)"/>
+                                <stop offset="100%" stop-color="rgba(34, 211, 238, 0.34)"/>
+                            </linearGradient>
 
-        <!-- Mode Rule Banner -->
-        <div id="mode-description-bar" class="px-4 sm:px-6 py-1.5 bg-gold-500/15 border-b border-gold-600/20 text-center text-xs text-ink-800 font-medium">
-            ቀላል፡ መደበኛ የአቡጊዳ ዋጋ (1–800) ከፊደል ፍንጭ ጋር።
-        </div>
+                            <linearGradient id="gemGoldFill" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#d97706"/>
+                                <stop offset="100%" stop-color="#78350f"/>
+                            </linearGradient>
+                            <linearGradient id="gemVioletFill" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#7e22ce"/>
+                                <stop offset="100%" stop-color="#3b0764"/>
+                            </linearGradient>
+                            <linearGradient id="gemCyanFill" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#0284c7"/>
+                                <stop offset="100%" stop-color="#082f49"/>
+                            </linearGradient>
 
-        <!-- Core Game Arena -->
-        <main class="p-4 sm:p-6 flex-1 flex flex-col gap-4">
+                            <filter id="neonGlow" x="-20%" y="-20%" width="140%" height="140%">
+                                <feGaussianBlur stdDeviation="3.5" result="blur"/>
+                                <feMerge>
+                                    <feMergeNode in="blur"/>
+                                    <feMergeNode in="SourceGraphic"/>
+                                </feMerge>
+                            </filter>
+                        </defs>
 
-            <!-- Visual Balance Scale & Pans Arena -->
-            <div id="scale-arena" class="bg-parchment-50/95 border-2 border-gold-600/60 rounded-2xl p-4 sm:p-5 shadow-inner relative overflow-hidden">
+                        <path d="M292 256 L468 256 L454 242 L306 242 Z" fill="#161d2e" stroke="url(#pillarGrad)" stroke-width="2.2" filter="url(#neonGlow)"/>
+                        <path d="M324 242 L436 242 L416 226 L344 226 Z" fill="#1b2438" stroke="url(#pillarGrad)" stroke-width="2"/>
 
-                <!-- Challenge Type & Clue Header -->
-                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                    <span id="challenge-badge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-crimson-800 text-gold-400 shadow-2xs">
-                        ሚዛን ማመጣጠን
-                    </span>
-                    <span id="challenge-clue" class="text-xs sm:text-sm font-semibold text-ink-800 bg-parchment-200/80 px-3 py-1 rounded-full border border-gold-600/35">
-                        ፍንጭ፡ ሁለቱን ሳህኖች እኩል አድርግ
-                    </span>
-                </div>
+                        <rect x="371" y="66" width="18" height="160" rx="4" fill="#141b2b" stroke="url(#pillarGrad)" stroke-width="2.4" filter="url(#neonGlow)"/>
+                        <line x1="380" y1="74" x2="380" y2="220" stroke="#fde68a" stroke-width="1.2" opacity="0.7"/>
 
-                <!-- Tilting Balance Scale SVG -->
-                <div class="w-full max-w-md mx-auto my-1">
-                    <svg viewBox="0 0 400 175" class="w-full h-36 sm:h-40 overflow-visible">
-                        <!-- Pedestal Base & Pillar -->
-                        <path d="M135 166 L265 166 L252 154 L148 154 Z" fill="#463020" stroke="#a67214" stroke-width="2"/>
-                        <rect x="193" y="64" width="14" height="92" rx="3" fill="#6e1c14" stroke="#e5b94c" stroke-width="1.5"/>
-                        <circle cx="200" cy="76" r="10" fill="#c99326" stroke="#2e1f14" stroke-width="2"/>
-                        <circle cx="200" cy="76" r="3.5" fill="#fbf7ef"/>
+                        <polygon points="380,26 392,48 380,64 368,48" fill="#141b2b" stroke="#fbbf24" stroke-width="2.2" filter="url(#neonGlow)"/>
 
-                        <!-- Tilting Beam + Hanging Chains + Pans -->
-                        <g id="scale-beam-group" class="scale-beam-group">
-                            <!-- Crossbeam -->
-                            <rect x="70" y="71" width="260" height="9" rx="4.5" fill="#80550c" stroke="#2e1f14" stroke-width="1.5"/>
-                            <circle cx="75" cy="75.5" r="4.5" fill="#e5b94c" stroke="#2e1f14" stroke-width="1.2"/>
-                            <circle cx="325" cy="75.5" r="4.5" fill="#e5b94c" stroke="#2e1f14" stroke-width="1.2"/>
+                        <g id="scale-beam-group">
+                            <rect x="170" y="83" width="420" height="10" rx="5" fill="#161e31" stroke="url(#beamGrad)" stroke-width="2.4" filter="url(#neonGlow)"/>
+                            <circle cx="170" cy="88" r="6" fill="#141b2b" stroke="#fbbf24" stroke-width="2.2"/>
+                            <circle cx="590" cy="88" r="6" fill="#141b2b" stroke="#38bdf8" stroke-width="2.2"/>
 
-                            <!-- Left Pan Assembly -->
-                            <g id="left-pan-group" class="scale-pan-group">
-                                <line x1="75" y1="80" x2="42" y2="124" stroke="#80550c" stroke-width="1.8"/>
-                                <line x1="75" y1="80" x2="108" y2="124" stroke="#80550c" stroke-width="1.8"/>
-                                <path d="M30 125 Q75 142 120 125 Z" fill="#c99326" stroke="#463020" stroke-width="1.8"/>
+                            <g id="left-pan-assembly">
+                                <line x1="170" y1="94" x2="96" y2="188" stroke="#fbbf24" stroke-width="2" filter="url(#neonGlow)"/>
+                                <line x1="170" y1="94" x2="244" y2="188" stroke="#fbbf24" stroke-width="2" filter="url(#neonGlow)"/>
+                                <line x1="170" y1="94" x2="170" y2="188" stroke="#fbbf24" stroke-width="1.4" opacity="0.65"/>
+
+                                <g id="left-pan-tokens"></g>
+
+                                <ellipse cx="170" cy="188" rx="76" ry="11" fill="rgba(245, 158, 11, 0.14)" stroke="#fbbf24" stroke-width="2" filter="url(#neonGlow)"/>
+                                <path d="M94 188 Q170 226 246 188 Z" fill="url(#leftPanGrad)" stroke="#fbbf24" stroke-width="2.2" filter="url(#neonGlow)"/>
+                                <text x="170" y="206" text-anchor="middle" fill="#fef3c7" font-size="12" font-weight="800" letter-spacing="0.06em">LEFT PAN</text>
+
+                                <rect x="112" y="220" width="116" height="24" rx="7" fill="rgba(30, 27, 22, 0.9)" stroke="rgba(245, 158, 11, 0.55)" stroke-width="1.2"/>
+                                <text id="left-total-svg" x="170" y="236" text-anchor="middle" fill="#fde68a" font-size="12" font-weight="800">Left Total: 150</text>
                             </g>
 
-                            <!-- Right Pan Assembly -->
-                            <g id="right-pan-group" class="scale-pan-group">
-                                <line x1="325" y1="80" x2="292" y2="124" stroke="#80550c" stroke-width="1.8"/>
-                                <line x1="325" y1="80" x2="358" y2="124" stroke="#80550c" stroke-width="1.8"/>
-                                <path d="M280 125 Q325 142 370 125 Z" fill="#c99326" stroke="#463020" stroke-width="1.8"/>
+                            <g id="right-pan-assembly">
+                                <line x1="590" y1="94" x2="516" y2="188" stroke="#38bdf8" stroke-width="2" filter="url(#neonGlow)"/>
+                                <line x1="590" y1="94" x2="664" y2="188" stroke="#38bdf8" stroke-width="2" filter="url(#neonGlow)"/>
+                                <line x1="590" y1="94" x2="590" y2="188" stroke="#38bdf8" stroke-width="1.4" opacity="0.65"/>
+
+                                <g id="right-pan-tokens"></g>
+
+                                <ellipse cx="590" cy="188" rx="76" ry="11" fill="rgba(34, 211, 238, 0.14)" stroke="#38bdf8" stroke-width="2" filter="url(#neonGlow)"/>
+                                <path d="M514 188 Q590 226 666 188 Z" fill="url(#rightPanGrad)" stroke="#38bdf8" stroke-width="2.2" filter="url(#neonGlow)"/>
+                                <text x="590" y="206" text-anchor="middle" fill="#e0f2fe" font-size="12" font-weight="800" letter-spacing="0.06em">RIGHT PAN</text>
+
+                                <rect x="532" y="220" width="116" height="24" rx="7" fill="rgba(18, 26, 40, 0.9)" stroke="rgba(56, 189, 248, 0.55)" stroke-width="1.2"/>
+                                <text id="right-total-svg" x="590" y="236" text-anchor="middle" fill="#bae6fd" font-size="12" font-weight="800">Right Total: 0</text>
                             </g>
                         </g>
+
+                        <circle id="pivot-ring" cx="380" cy="88" r="13" fill="#141b2b" stroke="#fbbf24" stroke-width="2.5" filter="url(#neonGlow)"/>
+                        <circle id="pivot-core" cx="380" cy="88" r="5" fill="#38bdf8"/>
                     </svg>
                 </div>
+            </main>
 
-                <!-- Left vs Right Pan Cards -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-1">
-                    <!-- Left Pan Card -->
-                    <div id="left-pan-card" class="bg-parchment-100 rounded-xl p-3.5 border-2 border-gold-600/45 flex flex-col justify-between transition-all">
-                        <div class="flex items-center justify-between">
-                            <span id="left-pan-label" class="text-xs font-extrabold uppercase tracking-wider text-crimson-800">የግራ ሳህን</span>
-                            <span id="left-pan-sum" class="text-sm sm:text-base font-extrabold text-ink-900 bg-parchment-200 px-2.5 py-0.5 rounded-lg tabular-nums">0</span>
-                        </div>
-                        <div id="left-pan-letters" class="min-h-[44px] flex flex-wrap items-center gap-1.5 my-2"></div>
-                        <div id="left-pan-note" class="text-[11px] text-ink-700 font-medium"></div>
-                    </div>
-
-                    <!-- Right Pan Card -->
-                    <div id="right-pan-card" class="bg-parchment-100 rounded-xl p-3.5 border-2 border-gold-600/45 flex flex-col justify-between transition-all">
-                        <div class="flex items-center justify-between">
-                            <span id="right-pan-label" class="text-xs font-extrabold uppercase tracking-wider text-crimson-800">የቀኝ ሳህን</span>
-                            <span id="right-pan-sum" class="text-sm sm:text-base font-extrabold text-ink-900 bg-parchment-200 px-2.5 py-0.5 rounded-lg tabular-nums">?</span>
-                        </div>
-                        <div id="right-pan-letters" class="min-h-[44px] flex flex-wrap items-center gap-1.5 my-2"></div>
-                        <div id="right-pan-note" class="text-[11px] text-ink-700 font-medium"></div>
-                    </div>
-                </div>
-
-                <!-- Action Area: Either Balance Letter Controls OR Compare Choice Buttons -->
-                <div id="action-area" class="mt-4 pt-3 border-t border-gold-600/25">
-                    <!-- Balance Mode Action Row -->
-                    <div id="balance-controls-row" class="flex flex-wrap items-center justify-between gap-2">
-                        <span id="balance-status-text" class="text-xs sm:text-sm font-bold text-ink-800">
-                            የሚያመጣጥን ፊደል ምረጥ (ወይም በቁልፍ ሰሌዳ ጻፍ)
-                        </span>
-                        <div class="flex items-center gap-1.5">
-                            <button id="hint-btn" type="button" class="px-2.5 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 border border-amber-500/60 text-amber-900 text-xs font-bold cursor-pointer transition-colors">
-                                💡 <span id="ui-hint-label">ፍንጭ</span>
-                            </button>
-                            <button id="undo-btn" type="button" class="px-2.5 py-1.5 rounded-lg bg-parchment-200 hover:bg-parchment-300 border border-gold-600/50 text-ink-900 text-xs font-bold cursor-pointer transition-colors">
-                                ⌫ <span id="ui-undo-label">መልስ</span>
-                            </button>
-                            <button id="clear-btn" type="button" class="px-2.5 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 border border-rose-400 text-rose-900 text-xs font-bold cursor-pointer transition-colors">
-                                ✕ <span id="ui-clear-label">አጽዳ</span>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Compare Mode Buttons (Shown when puzzle type is 'compare') -->
-                    <div id="compare-controls-row" class="hidden grid grid-cols-3 gap-2">
-                        <button id="choose-left-btn" type="button" class="py-2.5 px-3 rounded-xl bg-parchment-200 hover:bg-gold-400/40 border-2 border-gold-600 text-ink-900 font-extrabold text-xs sm:text-sm cursor-pointer transition-all">
-                            ⬅ <span id="ui-left-heavier">ግራ ይበልጣል</span>
-                        </button>
-                        <button id="choose-equal-btn" type="button" class="py-2.5 px-3 rounded-xl bg-parchment-200 hover:bg-gold-400/40 border-2 border-gold-600 text-ink-900 font-extrabold text-xs sm:text-sm cursor-pointer transition-all">
-                            ⚖ <span id="ui-both-equal">እኩል ናቸው</span>
-                        </button>
-                        <button id="choose-right-btn" type="button" class="py-2.5 px-3 rounded-xl bg-parchment-200 hover:bg-gold-400/40 border-2 border-gold-600 text-ink-900 font-extrabold text-xs sm:text-sm cursor-pointer transition-all">
-                            <span id="ui-right-heavier">ቀኝ ይበልጣል</span> ➡
+            <footer class="footer-controls">
+                <div class="center-actions">
+                    <div class="hint-wrapper">
+                        <span id="hint-badge" class="hint-tooltip">+150 needed</span>
+                        <button id="hint-btn" type="button" class="action-btn btn-hint">
+                            <span>💡</span>
+                            <span>HINT</span>
                         </button>
                     </div>
-                </div>
 
-                <!-- Round Over Overlay -->
-                <div id="round-overlay" class="hidden absolute inset-0 bg-ink-900/92 backdrop-blur-xs text-parchment-50 flex flex-col items-center justify-center p-6 text-center z-20">
-                    <div class="text-gold-400 text-2xl mb-1">✦ ሚዛን ✦</div>
-                    <h2 id="overlay-title" class="font-display text-2xl sm:text-3xl font-bold text-white">ጊዜው አልቋል!</h2>
-                    <p id="overlay-subtitle" class="text-sm text-parchment-200 mt-1.5 max-w-md"></p>
-                    <button id="restart-btn" type="button" class="mt-5 px-6 py-3 rounded-xl bg-gradient-to-b from-gold-400 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-ink-900 font-extrabold text-sm sm:text-base shadow-lg border border-parchment-50 transition-transform active:scale-95 cursor-pointer">
-                        እንደገና ጀምር
+                    <button id="undo-btn" type="button" class="action-btn btn-undo">
+                        <span>↩</span>
+                        <span>UNDO</span>
+                    </button>
+
+                    <button id="clear-btn" type="button" class="action-btn btn-clear">
+                        <span>✕</span>
+                        <span>CLEAR</span>
                     </button>
                 </div>
-            </div>
 
-            <!-- Interactive 26-Key Abugida Board -->
-            <div class="space-y-2.5">
-                <div>
-                    <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-ink-700 mb-1 px-1">
-                        <span id="tier-title-units">አሃዶች (አ — ጠ)</span>
-                        <span id="tier-range-units" class="text-gold-700">1 – 9</span>
-                    </div>
-                    <div id="keyboard-units" class="grid grid-cols-9 gap-1.5 sm:gap-2"></div>
-                </div>
-
-                <div>
-                    <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-ink-700 mb-1 px-1">
-                        <span id="tier-title-tens">አስርዮሽ (የ — ጸ)</span>
-                        <span id="tier-range-tens" class="text-gold-700">10 – 90</span>
-                    </div>
-                    <div id="keyboard-tens" class="grid grid-cols-9 gap-1.5 sm:gap-2"></div>
-                </div>
-
-                <div>
-                    <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-ink-700 mb-1 px-1">
-                        <span id="tier-title-hundreds">መቶዎች (ቀ — ፐ)</span>
-                        <span id="tier-range-hundreds" class="text-gold-700">100 – 800</span>
-                    </div>
-                    <div id="keyboard-hundreds" class="grid grid-cols-8 gap-1.5 sm:gap-2"></div>
-                </div>
-            </div>
-
-        </main>
-
-        <!-- Bottom Harag Border -->
-        <div class="harag-border-bottom shrink-0"></div>
-    </div>
-
-    <!-- Study Scroll Modal (መማሪያ ሠንጠረዥ) -->
-    <div id="study-modal" class="hidden fixed inset-0 bg-ink-900/75 backdrop-blur-xs z-50 flex items-center justify-center p-3 sm:p-6">
-        <div class="parchment-sheet w-full max-w-3xl max-h-[90vh] rounded-2xl border-2 border-gold-500 overflow-hidden flex flex-col shadow-2xl">
-            <div class="harag-border-top shrink-0"></div>
-
-            <div class="px-5 py-4 border-b border-gold-600/30 flex items-center justify-between bg-parchment-200/70">
-                <div>
-                    <h2 id="study-modal-title" class="font-display text-lg sm:text-xl font-bold text-crimson-800">📜 መማሪያ ሠንጠረዥ</h2>
-                    <p id="study-mode-subtitle" class="text-xs text-ink-700 mt-0.5"></p>
-                </div>
-                <button id="close-study-btn" type="button" class="w-9 h-9 rounded-xl bg-crimson-800 hover:bg-crimson-700 text-parchment-50 font-bold flex items-center justify-center shadow-xs cursor-pointer">
-                    ✕
+                <button id="keyboard-btn" type="button" class="btn-keyboard">
+                    <span>KEYBOARD</span>
+                    <span>⌨️</span>
                 </button>
-            </div>
+            </footer>
 
-            <div class="p-4 sm:p-6 overflow-y-auto space-y-5">
-                <div id="study-formula-note" class="bg-parchment-200/80 border border-gold-600/40 rounded-xl p-3 text-xs text-ink-800 leading-relaxed"></div>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="study-tables-container"></div>
-            </div>
-
-            <div class="harag-border-bottom shrink-0"></div>
         </div>
     </div>
 
     <script>
-        /**
-         * ============================================================================
-         * 1. TOP-LEVEL EDITABLE DICTIONARIES (ቀላል ማስተካከያ መዝገቦች)
-         * ============================================================================
-         * Add or edit Latin keyboard aliases, Abugida Gematria base values, or
-         * balance puzzles directly here without touching the game engine.
-         */
+    (() => {
+        const SVG_NS = "http://www.w3.org/2000/svg";
+        const BEST_STORAGE_KEY = "mizan_gematria_best_v1";
 
-        // Maps physical Latin keyboard keys/aliases to the 26 Abugida characters
-        const LATIN_TO_FIDEL = {
-            "a": "አ",
-            "b": "በ",
-            "g": "ገ",
-            "d": "ደ",
-            "h": "ሀ",
-            "w": "ወ",
-            "z": "ዘ",
-            "8": "ሐ",
-            "hh": "ሐ",
-            "t": "ጠ",
-            "tt": "ጠ",
-            "y": "የ",
-            "k": "ከ",
-            "l": "ለ",
-            "m": "መ",
-            "n": "ነ",
-            "s": "ሰ",
-            "q": "ዐ",
-            "7": "ዐ",
-            "f": "ፈ",
-            "c": "ጸ",
-            "ts": "ጸ",
-            "x": "ቀ",
-            "r": "ረ",
-            "v": "ሠ",
-            "sw": "ሠ",
-            "te": "ተ",
-            "xh": "ኀ",
-            "tz": "ፀ",
-            "pa": "ጰ",
-            "p": "ፐ",
-            "pe": "ፐ"
-        };
-
-        // Classical 26-letter Abugida numerical sequence (አ = 1 through ፐ = 800)
-        const FIDEL_VALUES = {
-            "አ": 1,
-            "በ": 2,
-            "ገ": 3,
-            "ደ": 4,
-            "ሀ": 5,
-            "ወ": 6,
-            "ዘ": 7,
-            "ሐ": 8,
-            "ጠ": 9,
-            "የ": 10,
-            "ከ": 20,
-            "ለ": 30,
-            "መ": 40,
-            "ነ": 50,
-            "ሰ": 60,
-            "ዐ": 70,
-            "ፈ": 80,
-            "ጸ": 90,
-            "ቀ": 100,
-            "ረ": 200,
-            "ሠ": 300,
-            "ተ": 400,
-            "ኀ": 500,
-            "ፀ": 600,
-            "ጰ": 700,
-            "ፐ": 800
-        };
-
-        // Metadata for Abugida characters (tier & Amharic/Ge'ez name)
-        const FIDEL_META = {
-            "አ": { tier: "units", name: "አልፍ" },
-            "በ": { tier: "units", name: "ቤት" },
-            "ገ": { tier: "units", name: "ገምል" },
-            "ደ": { tier: "units", name: "ዴንት" },
-            "ሀ": { tier: "units", name: "ሆይ" },
-            "ወ": { tier: "units", name: "ዋው" },
-            "ዘ": { tier: "units", name: "ዛይ" },
-            "ሐ": { tier: "units", name: "ሐውት" },
-            "ጠ": { tier: "units", name: "ጠይት" },
-            "የ": { tier: "tens", name: "የማን" },
-            "ከ": { tier: "tens", name: "ካፍ" },
-            "ለ": { tier: "tens", name: "ላው" },
-            "መ": { tier: "tens", name: "ማይ" },
-            "ነ": { tier: "tens", name: "ናሕስ" },
-            "ሰ": { tier: "tens", name: "ሳት" },
-            "ዐ": { tier: "tens", name: "ዓይን" },
-            "ፈ": { tier: "tens", name: "አፍ" },
-            "ጸ": { tier: "tens", name: "ጸደይ" },
-            "ቀ": { tier: "hundreds", name: "ቃፍ" },
-            "ረ": { tier: "hundreds", name: "ርእስ" },
-            "ሠ": { tier: "hundreds", name: "ሠውት" },
-            "ተ": { tier: "hundreds", name: "ታው" },
-            "ኀ": { tier: "hundreds", name: "ኀርም" },
-            "ፀ": { tier: "hundreds", name: "ጸጳ" },
-            "ጰ": { tier: "hundreds", name: "ጰይት" },
-            "ፐ": { tier: "hundreds", name: "ፕሳ" }
-        };
-
-        // Curated scale puzzles for comparison rounds (type: "compare")
-        // Additional puzzles can be appended here anytime.
-        const SCALE_PUZZLES = [
-            {
-                type: "compare",
-                left: ["አ", "ል", "ፋ"],
-                right: ["ቀ", "መ", "ር"],
-                clueAm: "ፍንጭ፡ የትኛው ሳህን ክብደት ይበልጣል?",
-                clueEn: "Clue: Which pan carries greater weight?"
-            },
-            {
-                type: "compare",
-                left: ["ሠ", "ነ", "ወ"],
-                right: ["ረ", "ነ", "ወ"],
-                clueAm: "ፍንጭ፡ በሠ (300) እና በረ (200) መካከል ያለውን ልዩነት አስተውል",
-                clueEn: "Clue: Notice the difference between ሠ and ረ"
-            },
-            {
-                type: "compare",
-                left: ["ተ", "ለ"],
-                right: ["ረ", "ሠ"],
-                clueAm: "ፍንጭ፡ የሁለቱን ሳህኖች ድምር አወዳድር",
-                clueEn: "Clue: Compare the sum of both pans"
-            },
-            {
-                type: "compare",
-                left: ["ፐ", "አ"],
-                right: ["ጰ", "ጸ", "የ"],
-                clueAm: "ፍንጭ፡ የከፍተኛ ፊደላትን ክብደት አስላ",
-                clueEn: "Clue: Weigh the high-value letters"
-            }
+        const ABUGIDA_LETTERS = [
+            { char: "አ", base: 1, tier: "units", keys: ["a"] },
+            { char: "በ", base: 2, tier: "units", keys: ["b"] },
+            { char: "ገ", base: 3, tier: "units", keys: ["g"] },
+            { char: "ደ", base: 4, tier: "units", keys: ["d"] },
+            { char: "ሀ", base: 5, tier: "units", keys: ["h"] },
+            { char: "ወ", base: 6, tier: "units", keys: ["w"] },
+            { char: "ዘ", base: 7, tier: "units", keys: ["z"] },
+            { char: "ሐ", base: 8, tier: "units", keys: ["8", "hh"] },
+            { char: "ጠ", base: 9, tier: "units", keys: ["t", "tt"] },
+            { char: "የ", base: 10, tier: "tens", keys: ["y"] },
+            { char: "ከ", base: 20, tier: "tens", keys: ["k"] },
+            { char: "ለ", base: 30, tier: "tens", keys: ["l"] },
+            { char: "መ", base: 40, tier: "tens", keys: ["m"] },
+            { char: "ነ", base: 50, tier: "tens", keys: ["n"] },
+            { char: "ሰ", base: 60, tier: "tens", keys: ["s"] },
+            { char: "ዐ", base: 70, tier: "tens", keys: ["q", "7"] },
+            { char: "ፈ", base: 80, tier: "tens", keys: ["f"] },
+            { char: "ጸ", base: 90, tier: "tens", keys: ["c", "ts"] },
+            { char: "ቀ", base: 100, tier: "hundreds", keys: ["x"] },
+            { char: "ረ", base: 200, tier: "hundreds", keys: ["r"] },
+            { char: "ሠ", base: 300, tier: "hundreds", keys: ["v", "sw"] },
+            { char: "ተ", base: 400, tier: "hundreds", keys: ["te"] },
+            { char: "ኀ", base: 500, tier: "hundreds", keys: ["xh"] },
+            { char: "ፀ", base: 600, tier: "hundreds", keys: ["tz"] },
+            { char: "ጰ", base: 700, tier: "hundreds", keys: ["pa"] },
+            { char: "ፐ", base: 800, tier: "hundreds", keys: ["p", "pe"] }
         ];
 
-        // User-facing localized text (Amharic default; English available via toggle)
-        const UI_TEXT = {
-            am: {
-                title: "ሚዛን — የቀመር ሚዛን",
-                subtitle: "የ26ቱ አቡጊዳ ፊደላት ሚዛን (አ — ፐ)",
-                studyMobile: "ሠንጠረዥ",
-                studyDesktop: "መማሪያ ሠንጠረዥ",
-                begena: "በገና",
-                timeLabel: "ጊዜ",
-                streakLabel: "ተከታታይ",
-                scoreLabel: "ነጥብ",
-                bestLabel: "ከፍተኛ",
-                modeEasyDesc: "ቀላል፡ መደበኛ የአቡጊዳ ዋጋ (1–800) ከፊደል ፍንጭ ጋር።",
-                modeMediumDesc: "መካከለኛ፡ የተገለበጠ ቅደም ተከተል (አ = 800 እስከ ፐ = 1)፣ ፍንጭ የለውም።",
-                modeHardDesc: "ከባድ (v²)፡ የተባዛ ዋጋ (1²=1, 2²=4 ... እስከ 800²=640,000)፣ ፍንጭ የለውም።",
-                badgeBalance: "ሚዛን ማመጣጠን",
-                badgeCompare: "ክብደት ማወዳደር",
-                clueBalance: "ፍንጭ፡ የግራ እና የቀኝ ሳህን ድምር እኩል እንዲሆን ፊደል ምረጥ",
-                leftPan: "የግራ ሳህን",
-                rightPan: "የቀኝ ሳህን",
-                balancePrompt: "የሚያመጣጥን ፊደል ምረጥ (ወይም በቁልፍ ሰሌዳ ጻፍ)",
-                hintBtn: "ፍንጭ",
-                undoBtn: "መልስ",
-                clearBtn: "አጽዳ",
-                leftHeavier: "ግራ ይበልጣል",
-                bothEqual: "እኩል ናቸው",
-                rightHeavier: "ቀኝ ይበልጣል",
-                tierUnits: "አሃዶች (አ — ጠ)",
-                tierTens: "አስርዮሽ (የ — ጸ)",
-                tierHundreds: "መቶዎች (ቀ — ፐ)",
-                timeUpTitle: "ጊዜው አልቋል!",
-                timeUpBody: (solved, score) => `${solved} ሚዛኖችን በ ${score.toLocaleString()} ነጥብ አጠናቀዋል።`,
-                playAgain: "እንደገና ጀምር",
-                balancedMsg: "✨ ተመጣጥኗል! ትክክል! ✨",
-                heavierLeftMsg: (diff) => `ግራ በ +${diff.toLocaleString()} ይበልጣል`,
-                heavierRightMsg: (diff) => `ቀኝ በ +${diff.toLocaleString()} ይበልጣል`,
-                wrongCompareMsg: "✕ ትክክል አይደለም — እንደገና ሞክር",
-                studyTitle: "📜 መማሪያ ሠንጠረዥ"
-            },
-            en: {
-                title: "Mizan — The Gematria Scale",
-                subtitle: "26-Letter Abugida Balance (አ — ፐ)",
-                studyMobile: "Chart",
-                studyDesktop: "Study Chart",
-                begena: "Begena",
-                timeLabel: "Time",
-                streakLabel: "Streak",
-                scoreLabel: "Score",
-                bestLabel: "Best",
-                modeEasyDesc: "Easy: Standard Abugida values (1–800) with key value hints.",
-                modeMediumDesc: "Medium: Full reversed sequence (አ = 800 down to ፐ = 1), key hints hidden.",
-                modeHardDesc: "Hard (v²): Squared progression (1²=1, 2²=4 ... up to 800²=640,000), key hints hidden.",
-                badgeBalance: "Balance Scale",
-                badgeCompare: "Weigh & Compare",
-                clueBalance: "Clue: Select letter(s) so Left Sum equals Right Sum",
-                leftPan: "Left Pan",
-                rightPan: "Right Pan",
-                balancePrompt: "Pick balancing letter(s) or type Latin keys",
-                hintBtn: "Hint",
-                undoBtn: "Undo",
-                clearBtn: "Clear",
-                leftHeavier: "Left Heavier",
-                bothEqual: "Balanced (=)",
-                rightHeavier: "Right Heavier",
-                tierUnits: "Units (አ — ጠ)",
-                tierTens: "Tens (የ — ጸ)",
-                tierHundreds: "Hundreds (ቀ — ፐ)",
-                timeUpTitle: "Time's Up!",
-                timeUpBody: (solved, score) => `You solved ${solved} puzzles for ${score.toLocaleString()} points.`,
-                playAgain: "Play Again",
-                balancedMsg: "✨ Balanced! Exact Match! ✨",
-                heavierLeftMsg: (diff) => `Left heavier by +${diff.toLocaleString()}`,
-                heavierRightMsg: (diff) => `Right heavier by +${diff.toLocaleString()}`,
-                wrongCompareMsg: "✕ Not quite — try again",
-                studyTitle: "📜 Gematria Study Chart"
-            }
-        };
-
-        /**
-         * ============================================================================
-         * 2. PROCEDURAL BEGENA SYNTHESIZER & SOUND EFFECTS (WEB AUDIO API)
-         * ============================================================================
-         */
-        class BegenaAudioEngine {
+        class BegenaSound {
             constructor() {
                 this.ctx = null;
-                this.masterGain = null;
-                this.isPlaying = false;
-                this.loopTimer = null;
-                this.volume = 0.55;
-                this.stepIndex = 0;
-                this.scale = [73.42, 82.41, 98.00, 110.00, 130.81, 146.83, 164.81, 196.00, 220.00];
-                this.pattern = [0, 3, 5, 3, 2, 0, 4, 3, 0, 5, 6, 5, 3, 2, 1, 0];
+                this.master = null;
+                this.playing = false;
+                this.loopId = null;
+                this.step = 0;
+                this.notes = [73.42, 82.41, 98.00, 110.00, 146.83, 164.81, 220.00];
+                this.pattern = [0, 2, 4, 2, 1, 0, 3, 4, 6, 4, 2, 0];
             }
-
-            initContext() {
+            init() {
                 if (!this.ctx) {
                     const AudioCtx = window.AudioContext || window.webkitAudioContext;
                     this.ctx = new AudioCtx();
-                    this.masterGain = this.ctx.createGain();
-                    this.masterGain.gain.setValueAtTime(this.volume, this.ctx.currentTime);
-                    this.masterGain.connect(this.ctx.destination);
+                    this.master = this.ctx.createGain();
+                    this.master.gain.value = 0.4;
+                    this.master.connect(this.ctx.destination);
                 }
-                if (this.ctx.state === "suspended") {
-                    this.ctx.resume();
-                }
+                if (this.ctx.state === "suspended") this.ctx.resume();
             }
-
             setVolume(val) {
-                this.volume = parseFloat(val);
-                if (this.masterGain && this.ctx) {
-                    this.masterGain.gain.setTargetAtTime(this.volume, this.ctx.currentTime, 0.05);
+                if (this.master && this.ctx) {
+                    this.master.gain.setTargetAtTime(parseFloat(val), this.ctx.currentTime, 0.05);
                 }
             }
-
-            pluckString(freq, duration = 2.6, velocity = 0.34) {
+            pluck(freq, dur = 2.2, vel = 0.24) {
                 if (!this.ctx) return;
                 const now = this.ctx.currentTime;
+                const osc = this.ctx.createOscillator();
+                osc.type = "triangle";
+                osc.frequency.setValueAtTime(freq, now);
 
-                const oscFund = this.ctx.createOscillator();
-                oscFund.type = "triangle";
-                oscFund.frequency.setValueAtTime(freq, now);
-                oscFund.frequency.exponentialRampToValueAtTime(freq * 0.996, now + 0.18);
+                const env = this.ctx.createGain();
+                env.gain.setValueAtTime(0.0001, now);
+                env.gain.linearRampToValueAtTime(vel, now + 0.02);
+                env.gain.exponentialRampToValueAtTime(0.0001, now + dur);
 
-                const oscBuzz = this.ctx.createOscillator();
-                oscBuzz.type = "sawtooth";
-                oscBuzz.frequency.setValueAtTime(freq * 2, now);
-
-                const buzzFilter = this.ctx.createBiquadFilter();
-                buzzFilter.type = "bandpass";
-                buzzFilter.frequency.setValueAtTime(freq * 4.5, now);
-                buzzFilter.Q.setValueAtTime(3.2, now);
-
-                const buzzGain = this.ctx.createGain();
-                buzzGain.gain.setValueAtTime(0.0001, now);
-                buzzGain.gain.linearRampToValueAtTime(velocity * 0.22, now + 0.03);
-                buzzGain.gain.exponentialRampToValueAtTime(0.0001, now + duration * 0.65);
-
-                const bodyFilter = this.ctx.createBiquadFilter();
-                bodyFilter.type = "lowpass";
-                bodyFilter.frequency.setValueAtTime(freq * 5, now);
-                bodyFilter.frequency.exponentialRampToValueAtTime(freq * 1.4, now + duration);
-
-                const noteGain = this.ctx.createGain();
-                noteGain.gain.setValueAtTime(0.0001, now);
-                noteGain.gain.linearRampToValueAtTime(velocity, now + 0.025);
-                noteGain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-
-                oscFund.connect(bodyFilter);
-                bodyFilter.connect(noteGain);
-                oscBuzz.connect(buzzFilter);
-                buzzFilter.connect(buzzGain);
-
-                noteGain.connect(this.masterGain);
-                buzzGain.connect(this.masterGain);
-
-                oscFund.start(now);
-                oscBuzz.start(now);
-                oscFund.stop(now + duration + 0.05);
-                oscBuzz.stop(now + duration + 0.05);
+                osc.connect(env);
+                env.connect(this.master);
+                osc.start(now);
+                osc.stop(now + dur + 0.05);
             }
-
-            toggleMusic() {
-                this.initContext();
-                if (this.isPlaying) {
-                    this.stopMusic();
-                } else {
-                    this.startMusic();
+            toggle() {
+                this.init();
+                if (this.playing) {
+                    this.playing = false;
+                    clearTimeout(this.loopId);
+                    return false;
                 }
-                return this.isPlaying;
-            }
-
-            startMusic() {
-                this.initContext();
-                if (this.isPlaying) return;
-                this.isPlaying = true;
-
+                this.playing = true;
                 const tick = () => {
-                    if (!this.isPlaying) return;
-                    const freq = this.scale[this.pattern[this.stepIndex % this.pattern.length]];
-                    this.pluckString(freq, 2.8, 0.34);
-                    if (this.stepIndex % 4 === 0) {
-                        this.pluckString(this.scale[0], 3.4, 0.25);
-                    }
-                    this.stepIndex++;
-                    this.loopTimer = setTimeout(tick, 780 + Math.floor(Math.random() * 110));
+                    if (!this.playing) return;
+                    this.pluck(this.notes[this.pattern[this.step % this.pattern.length]], 2.4, 0.22);
+                    this.step++;
+                    this.loopId = setTimeout(tick, 800);
                 };
                 tick();
+                return true;
             }
-
-            stopMusic() {
-                this.isPlaying = false;
-                if (this.loopTimer) {
-                    clearTimeout(this.loopTimer);
-                    this.loopTimer = null;
-                }
-            }
-
-            playPluck(ratio = 0.5) {
+            winChime() {
                 try {
-                    this.initContext();
-                    this.pluckString(293.66 * (0.85 + ratio * 0.65), 0.65, 0.22);
-                } catch (e) {}
-            }
-
-            playBalanceSuccess() {
-                try {
-                    this.initContext();
-                    [293.66, 369.99, 440.00, 587.33].forEach((f, idx) => {
-                        setTimeout(() => this.pluckString(f, 1.1, 0.28), idx * 75);
+                    this.init();
+                    [293.66, 369.99, 440, 587.33].forEach((f, idx) => {
+                        setTimeout(() => this.pluck(f, 0.9, 0.24), idx * 75);
                     });
-                } catch (e) {}
+                } catch (_) {}
             }
-
-            playTiltError() {
+            errorThud() {
                 try {
-                    this.initContext();
-                    this.pluckString(65.41, 0.5, 0.34);
-                } catch (e) {}
+                    this.init();
+                    this.pluck(73.42, 0.4, 0.28);
+                } catch (_) {}
             }
         }
 
-        const begenaAudio = new BegenaAudioEngine();
+        const begena = new BegenaSound();
 
-        /**
-         * ============================================================================
-         * 3. GAME ENGINE & STATE
-         * ============================================================================
-         */
-        const STORAGE_KEY_BEST = "mizan_scale_best_v1";
-        const ORDERED_CHARS = Object.keys(FIDEL_VALUES);
-        const REVERSED_BASES = ORDERED_CHARS.map(ch => FIDEL_VALUES[ch]).reverse();
+        const state = {
+            mode: "easy",
+            filter: "all",
+            leftLetters: [],
+            rightLetters: [],
+            score: 0,
+            solved: 0,
+            timeLeft: 60,
+            active: false,
+            timerId: null,
+            keyBuffer: "",
+            hintedChar: null,
+            best: { easy: 0, medium: 0, hard: 0 }
+        };
 
-        function getActiveMap(mode) {
+        function mountOverlays() {
+            const container = document.createElement("div");
+            container.innerHTML = `
+                <div id="mizan-kbd-drawer" class="mizan-kbd-drawer" aria-hidden="true">
+                    <div class="mizan-kbd-inner">
+                        <div class="mizan-kbd-top">
+                            <div class="mizan-filter-row">
+                                <button type="button" class="mizan-filter-btn active" data-tier="all">ALL (26)</button>
+                                <button type="button" class="mizan-filter-btn" data-tier="units">UNITS (1–9)</button>
+                                <button type="button" class="mizan-filter-btn" data-tier="tens">TENS (10–90)</button>
+                                <button type="button" class="mizan-filter-btn" data-tier="hundreds">HUNDREDS (100–800)</button>
+                            </div>
+                            <button type="button" id="mizan-kbd-close" class="mizan-close-btn">✕ CLOSE</button>
+                        </div>
+                        <div id="mizan-kbd-grid" class="mizan-kbd-grid"></div>
+                    </div>
+                </div>
+
+                <div id="mizan-study-overlay" class="mizan-overlay">
+                    <div class="mizan-modal">
+                        <div class="mizan-modal-head">
+                            <h2 style="font-family:Cinzel,serif;font-size:17px;color:#fde68a;">📜 ABUGIDA STUDY CHART</h2>
+                            <button type="button" id="mizan-study-close" class="mizan-close-btn">✕</button>
+                        </div>
+                        <div id="mizan-study-list" class="mizan-study-grid"></div>
+                    </div>
+                </div>
+
+                <div id="mizan-settings-overlay" class="mizan-overlay">
+                    <div class="mizan-modal" style="max-width:440px;">
+                        <div class="mizan-modal-head">
+                            <h2 style="font-family:Cinzel,serif;font-size:17px;color:#bae6fd;">⚙️ SETTINGS</h2>
+                            <button type="button" id="mizan-settings-close" class="mizan-close-btn">✕</button>
+                        </div>
+                        <div style="margin-bottom:16px;">
+                            <div style="font-size:11px;font-weight:800;letter-spacing:0.06em;color:#94a3b8;text-transform:uppercase;">Gematria Mode</div>
+                            <div class="mizan-mode-grid">
+                                <button type="button" class="mizan-mode-btn active" data-mode="easy">EASY (v)</button>
+                                <button type="button" class="mizan-mode-btn" data-mode="medium">REVERSE</button>
+                                <button type="button" class="mizan-mode-btn" data-mode="hard">SQUARED (v²)</button>
+                            </div>
+                        </div>
+                        <div style="padding-top:14px;border-top:1px solid rgba(148,163,184,0.2);">
+                            <div style="font-size:11px;font-weight:800;letter-spacing:0.06em;color:#94a3b8;text-transform:uppercase;margin-bottom:8px;">Begena Ambient Sound</div>
+                            <div style="display:flex;align-items:center;gap:12px;">
+                                <button type="button" id="mizan-begena-btn" style="padding:8px 14px;border-radius:10px;border:1px solid rgba(52,211,153,0.5);background:rgba(16,185,129,0.15);color:#a7f3d0;font-size:12px;font-weight:800;cursor:pointer;">▶ PLAY BEGENA</button>
+                                <input type="range" id="mizan-begena-vol" min="0" max="1" step="0.05" value="0.4" style="flex:1;accent-color:#22d3ee;cursor:pointer;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="mizan-gameover-overlay" class="mizan-overlay">
+                    <div class="mizan-modal" style="max-width:420px;text-align:center;">
+                        <div style="font-size:11px;font-weight:800;letter-spacing:0.12em;color:#38bdf8;margin-bottom:4px;">ROUND COMPLETE</div>
+                        <h2 style="font-family:Cinzel,serif;font-size:24px;color:#fde68a;">TIME'S UP!</h2>
+                        <p id="mizan-gameover-summary" style="font-size:13px;color:#cbd5e1;margin-top:10px;"></p>
+                        <button type="button" id="mizan-restart-btn" style="margin-top:18px;padding:11px 24px;border-radius:12px;border:none;background:linear-gradient(90deg,#fbbf24,#22d3ee);color:#090b12;font-weight:800;font-size:13px;cursor:pointer;">PLAY AGAIN</button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(container);
+        }
+
+        function getValueMap() {
+            const reversedBases = ABUGIDA_LETTERS.map(x => x.base).reverse();
             const map = {};
-            ORDERED_CHARS.forEach((ch, idx) => {
-                const base = FIDEL_VALUES[ch];
-                let value = base;
-                if (mode === "medium") {
-                    value = REVERSED_BASES[idx];
-                } else if (mode === "hard") {
-                    value = base * base;
-                }
-                map[ch] = {
-                    char: ch,
-                    index: idx,
-                    base,
-                    value,
-                    tier: FIDEL_META[ch].tier,
-                    name: FIDEL_META[ch].name
-                };
+            ABUGIDA_LETTERS.forEach((item, index) => {
+                let val = item.base;
+                if (state.mode === "medium") val = reversedBases[index];
+                else if (state.mode === "hard") val = item.base * item.base;
+                map[item.char] = { ...item, val };
             });
             return map;
         }
 
-        const state = {
-            lang: "am",
-            mode: "easy",
-            activeMap: getActiveMap("easy"),
-            puzzleType: "balance", // "balance" | "compare"
-            leftLetters: [],
-            rightFixedLetters: [],
-            rightAddedLetters: [],
-            targetBalanceSum: 0,
-            compareChoiceAnswer: "equal", // "left" | "right" | "equal"
-            compareClue: "",
-            score: 0,
-            streak: 0,
-            solvedCount: 0,
-            timeLeft: 60,
-            timerInterval: null,
-            isRoundActive: false,
-            typedBuffer: "",
-            bestScores: { easy: 0, medium: 0, hard: 0 }
-        };
-
-        const dom = {
-            langAmBtn: document.getElementById("lang-am-btn"),
-            langEnBtn: document.getElementById("lang-en-btn"),
-            uiTitle: document.getElementById("ui-title"),
-            uiSubtitle: document.getElementById("ui-subtitle"),
-            uiStudyMobileLabel: document.getElementById("ui-study-mobile-label"),
-            uiStudyDesktopLabel: document.getElementById("ui-study-desktop-label"),
-            uiBegenaLabel: document.getElementById("ui-begena-label"),
-            hudLabelTime: document.getElementById("hud-label-time"),
-            hudLabelStreak: document.getElementById("hud-label-streak"),
-            hudLabelScore: document.getElementById("hud-label-score"),
-            hudLabelBest: document.getElementById("hud-label-best"),
-            modeDescBar: document.getElementById("mode-description-bar"),
-            hudTimer: document.getElementById("hud-timer"),
-            hudStreak: document.getElementById("hud-streak"),
-            hudScore: document.getElementById("hud-score"),
-            hudBest: document.getElementById("hud-best"),
-            scorePopupAnchor: document.getElementById("score-popup-anchor"),
-            modeBtns: document.querySelectorAll(".mode-btn"),
-            scaleArena: document.getElementById("scale-arena"),
-            challengeBadge: document.getElementById("challenge-badge"),
-            challengeClue: document.getElementById("challenge-clue"),
-            scaleBeamGroup: document.getElementById("scale-beam-group"),
-            leftPanGroup: document.getElementById("left-pan-group"),
-            rightPanGroup: document.getElementById("right-pan-group"),
-            leftPanCard: document.getElementById("left-pan-card"),
-            rightPanCard: document.getElementById("right-pan-card"),
-            leftPanLabel: document.getElementById("left-pan-label"),
-            rightPanLabel: document.getElementById("right-pan-label"),
-            leftPanSum: document.getElementById("left-pan-sum"),
-            rightPanSum: document.getElementById("right-pan-sum"),
-            leftPanLetters: document.getElementById("left-pan-letters"),
-            rightPanLetters: document.getElementById("right-pan-letters"),
-            leftPanNote: document.getElementById("left-pan-note"),
-            rightPanNote: document.getElementById("right-pan-note"),
-            balanceControlsRow: document.getElementById("balance-controls-row"),
-            compareControlsRow: document.getElementById("compare-controls-row"),
-            balanceStatusText: document.getElementById("balance-status-text"),
-            hintBtn: document.getElementById("hint-btn"),
-            undoBtn: document.getElementById("undo-btn"),
-            clearBtn: document.getElementById("clear-btn"),
-            uiHintLabel: document.getElementById("ui-hint-label"),
-            uiUndoLabel: document.getElementById("ui-undo-label"),
-            uiClearLabel: document.getElementById("ui-clear-label"),
-            chooseLeftBtn: document.getElementById("choose-left-btn"),
-            chooseEqualBtn: document.getElementById("choose-equal-btn"),
-            chooseRightBtn: document.getElementById("choose-right-btn"),
-            uiLeftHeavier: document.getElementById("ui-left-heavier"),
-            uiBothEqual: document.getElementById("ui-both-equal"),
-            uiRightHeavier: document.getElementById("ui-right-heavier"),
-            tierTitleUnits: document.getElementById("tier-title-units"),
-            tierTitleTens: document.getElementById("tier-title-tens"),
-            tierTitleHundreds: document.getElementById("tier-title-hundreds"),
-            tierRangeUnits: document.getElementById("tier-range-units"),
-            tierRangeTens: document.getElementById("tier-range-tens"),
-            tierRangeHundreds: document.getElementById("tier-range-hundreds"),
-            keyboardUnits: document.getElementById("keyboard-units"),
-            keyboardTens: document.getElementById("keyboard-tens"),
-            keyboardHundreds: document.getElementById("keyboard-hundreds"),
-            roundOverlay: document.getElementById("round-overlay"),
-            overlayTitle: document.getElementById("overlay-title"),
-            overlaySubtitle: document.getElementById("overlay-subtitle"),
-            restartBtn: document.getElementById("restart-btn"),
-            begenaControls: document.getElementById("begena-controls"),
-            begenaToggleBtn: document.getElementById("begena-toggle-btn"),
-            begenaPlayIcon: document.getElementById("begena-play-icon"),
-            begenaVolume: document.getElementById("begena-volume"),
-            studyModal: document.getElementById("study-modal"),
-            studyModalTitle: document.getElementById("study-modal-title"),
-            studyModeSubtitle: document.getElementById("study-mode-subtitle"),
-            studyFormulaNote: document.getElementById("study-formula-note"),
-            studyTablesContainer: document.getElementById("study-tables-container"),
-            openStudyBtn: document.getElementById("open-study-btn"),
-            openStudyMobile: document.getElementById("open-study-mobile"),
-            closeStudyBtn: document.getElementById("close-study-btn")
-        };
-
-        function t() {
-            return UI_TEXT[state.lang];
+        function sumLetters(chars) {
+            const map = getValueMap();
+            return chars.reduce((acc, ch) => acc + (map[ch]?.val || 0), 0);
         }
 
-        function setLanguage(lang) {
-            state.lang = lang;
-            document.documentElement.lang = lang;
-
-            if (lang === "am") {
-                dom.langAmBtn.className = "px-2.5 py-1 rounded-lg text-xs font-bold bg-crimson-800 text-parchment-50 cursor-pointer transition-colors";
-                dom.langEnBtn.className = "px-2.5 py-1 rounded-lg text-xs font-bold text-ink-800 hover:bg-parchment-300/70 cursor-pointer transition-colors";
-            } else {
-                dom.langEnBtn.className = "px-2.5 py-1 rounded-lg text-xs font-bold bg-crimson-800 text-parchment-50 cursor-pointer transition-colors";
-                dom.langAmBtn.className = "px-2.5 py-1 rounded-lg text-xs font-bold text-ink-800 hover:bg-parchment-300/70 cursor-pointer transition-colors";
+        function createSvgEl(tag, attrs = {}) {
+            const el = document.createElementNS(SVG_NS, tag);
+            for (const [k, v] of Object.entries(attrs)) {
+                el.setAttribute(k, String(v));
             }
-
-            const loc = t();
-            dom.uiTitle.textContent = loc.title;
-            dom.uiSubtitle.textContent = loc.subtitle;
-            dom.uiStudyMobileLabel.textContent = loc.studyMobile;
-            dom.uiStudyDesktopLabel.textContent = loc.studyDesktop;
-            dom.uiBegenaLabel.textContent = loc.begena;
-            dom.hudLabelTime.textContent = loc.timeLabel;
-            dom.hudLabelStreak.textContent = loc.streakLabel;
-            dom.hudLabelScore.textContent = loc.scoreLabel;
-            dom.hudLabelBest.textContent = loc.bestLabel;
-            dom.leftPanLabel.textContent = loc.leftPan;
-            dom.rightPanLabel.textContent = loc.rightPan;
-            dom.uiHintLabel.textContent = loc.hintBtn;
-            dom.uiUndoLabel.textContent = loc.undoBtn;
-            dom.uiClearLabel.textContent = loc.clearBtn;
-            dom.uiLeftHeavier.textContent = loc.leftHeavier;
-            dom.uiBothEqual.textContent = loc.bothEqual;
-            dom.uiRightHeavier.textContent = loc.rightHeavier;
-            dom.tierTitleUnits.textContent = loc.tierUnits;
-            dom.tierTitleTens.textContent = loc.tierTens;
-            dom.tierTitleHundreds.textContent = loc.tierHundreds;
-            dom.overlayTitle.textContent = loc.timeUpTitle;
-            dom.restartBtn.textContent = loc.playAgain;
-            dom.studyModalTitle.textContent = loc.studyTitle;
-
-            applyModeLabels();
-            renderPuzzleUI();
-            if (!state.isRoundActive && !dom.roundOverlay.classList.contains("hidden")) {
-                dom.overlaySubtitle.textContent = loc.timeUpBody(state.solvedCount, state.score);
-            }
+            return el;
         }
 
-        function applyModeLabels() {
-            const loc = t();
-            if (state.mode === "easy") {
-                dom.modeDescBar.textContent = loc.modeEasyDesc;
-                dom.tierRangeUnits.textContent = "1 – 9";
-                dom.tierRangeTens.textContent = "10 – 90";
-                dom.tierRangeHundreds.textContent = "100 – 800";
-            } else if (state.mode === "medium") {
-                dom.modeDescBar.textContent = loc.modeMediumDesc;
-                dom.tierRangeUnits.textContent = "800 → 90";
-                dom.tierRangeTens.textContent = "80 → 9";
-                dom.tierRangeHundreds.textContent = "8 → 1";
-            } else {
-                dom.modeDescBar.textContent = loc.modeHardDesc;
-                dom.tierRangeUnits.textContent = "1 – 81";
-                dom.tierRangeTens.textContent = "100 – 8,100";
-                dom.tierRangeHundreds.textContent = "10,000 – 640,000";
-            }
-        }
+        function renderPanTokens(groupId, chars, startX, isRightInteractive) {
+            const group = document.getElementById(groupId);
+            if (!group) return;
+            group.innerHTML = "";
 
-        function switchDifficulty(newMode) {
-            state.mode = newMode;
-            state.activeMap = getActiveMap(newMode);
-
-            dom.modeBtns.forEach(btn => {
-                const active = btn.dataset.mode === newMode;
-                btn.className = active
-                    ? "mode-btn px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer bg-crimson-800 text-parchment-50 shadow-xs"
-                    : "mode-btn px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer text-ink-800 hover:bg-parchment-100/70";
-            });
-
-            applyModeLabels();
-            renderKeyboard();
-            startSession();
-        }
-
-        function loadBestScores() {
-            try {
-                const raw = localStorage.getItem(STORAGE_KEY_BEST);
-                if (raw) {
-                    state.bestScores = { ...state.bestScores, ...JSON.parse(raw) };
-                }
-            } catch (e) {}
-        }
-
-        function saveBestScores() {
-            try {
-                localStorage.setItem(STORAGE_KEY_BEST, JSON.stringify(state.bestScores));
-            } catch (e) {}
-        }
-
-        function startSession() {
-            clearInterval(state.timerInterval);
-            state.score = 0;
-            state.streak = 0;
-            state.solvedCount = 0;
-            state.timeLeft = 60;
-            state.isRoundActive = true;
-            state.typedBuffer = "";
-
-            dom.roundOverlay.classList.add("hidden");
-            updateHUD();
-            generatePuzzle();
-
-            state.timerInterval = setInterval(() => {
-                if (!state.isRoundActive) return;
-                state.timeLeft--;
-                updateHUD();
-                if (state.timeLeft <= 0) {
-                    endSession();
-                }
-            }, 1000);
-        }
-
-        function endSession() {
-            state.isRoundActive = false;
-            clearInterval(state.timerInterval);
-
-            if (state.score > state.bestScores[state.mode]) {
-                state.bestScores[state.mode] = state.score;
-                saveBestScores();
-                updateHUD();
-            }
-
-            dom.overlaySubtitle.textContent = t().timeUpBody(state.solvedCount, state.score);
-            dom.roundOverlay.classList.remove("hidden");
-        }
-
-        function updateHUD() {
-            dom.hudTimer.textContent = `${state.timeLeft}s`;
-            if (state.timeLeft <= 10) {
-                dom.hudTimer.classList.add("text-rose-600", "animate-pulse");
-            } else {
-                dom.hudTimer.classList.remove("text-rose-600", "animate-pulse");
-            }
-            dom.hudStreak.textContent = `${state.streak} 🔥`;
-            dom.hudScore.textContent = state.score.toLocaleString();
-            dom.hudBest.textContent = state.bestScores[state.mode].toLocaleString();
-        }
-
-        function pickRandomDistinct(count) {
-            const copy = [...ORDERED_CHARS];
-            for (let i = copy.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [copy[i], copy[j]] = [copy[j], copy[i]];
-            }
-            return copy.slice(0, count);
-        }
-
-        function generatePuzzle() {
-            clearHints();
-            state.rightAddedLetters = [];
-            state.typedBuffer = "";
-
-            // Alternate between balancing rounds and comparison rounds
-            const useCompare = SCALE_PUZZLES.length > 0 && (state.solvedCount % 2 === 1);
-
-            if (useCompare) {
-                state.puzzleType = "compare";
-                const item = SCALE_PUZZLES[Math.floor(Math.random() * SCALE_PUZZLES.length)];
-                state.leftLetters = [...item.left];
-                state.rightFixedLetters = [...item.right];
-                state.compareClue = state.lang === "am" ? item.clueAm : item.clueEn;
-
-                const leftVal = sumChars(state.leftLetters);
-                const rightVal = sumChars(state.rightFixedLetters);
-                if (leftVal > rightVal) state.compareChoiceAnswer = "left";
-                else if (rightVal > leftVal) state.compareChoiceAnswer = "right";
-                else state.compareChoiceAnswer = "equal";
-            } else {
-                state.puzzleType = "balance";
-                const totalNeeded = state.streak >= 3 ? 4 : 3;
-                const picked = pickRandomDistinct(totalNeeded);
-                const splitPoint = Math.max(1, Math.floor(picked.length / 2));
-
-                state.leftLetters = picked.slice(0, splitPoint);
-                state.rightFixedLetters = picked.slice(splitPoint, picked.length - 1);
-                state.targetBalanceSum = sumChars(state.leftLetters);
-                state.compareClue = t().clueBalance;
-            }
-
-            renderPuzzleUI();
-            updateKeyboardStates();
-        }
-
-        function sumChars(chars) {
-            return chars.reduce((acc, ch) => acc + (state.activeMap[ch]?.value || 0), 0);
-        }
-
-        function renderLetterChips(container, chars, removable = false) {
             if (!chars.length) {
-                container.innerHTML = `<span class="text-xs text-ink-700/60 italic">---</span>`;
+                if (isRightInteractive) {
+                    const prompt = createSvgEl("text", {
+                        x: 590,
+                        y: 168,
+                        "text-anchor": "middle",
+                        fill: "#94a3b8",
+                        "font-size": "12",
+                        "font-weight": "600"
+                    });
+                    prompt.textContent = "[ Tap or Type Letters ]";
+                    group.appendChild(prompt);
+                }
                 return;
             }
-            container.innerHTML = chars.map(ch => {
-                const val = state.activeMap[ch]?.value || 0;
-                const badgeVal = state.mode === "easy" ? ` (${val.toLocaleString()})` : "";
-                if (removable) {
-                    return `
-                        <button type="button" data-remove="${ch}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-gold-400/35 hover:bg-rose-100 border border-gold-600 text-ink-900 font-bold text-sm cursor-pointer transition-colors">
-                            <span>${ch}</span>
-                            <span class="text-[11px] text-crimson-800 tabular-nums">${badgeVal}</span>
-                        </button>
-                    `;
-                }
-                return `
-                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-parchment-200/90 border border-gold-600/50 text-ink-900 font-bold text-sm">
-                        <span>${ch}</span>
-                        <span class="text-[11px] text-ink-700 tabular-nums">${badgeVal}</span>
-                    </span>
-                `;
-            }).join("");
 
-            if (removable) {
-                container.querySelectorAll("button[data-remove]").forEach(btn => {
-                    btn.addEventListener("click", () => {
-                        removeAddedLetter(btn.dataset.remove);
+            const map = getValueMap();
+            const tokenW = 48;
+            const gap = 10;
+            const totalW = chars.length * tokenW + (chars.length - 1) * gap;
+            const originX = startX - totalW / 2;
+
+            chars.forEach((ch, idx) => {
+                const info = map[ch] || { char: ch, val: 0, tier: "units" };
+                const x = originX + idx * (tokenW + gap);
+                const y = 134;
+
+                const g = createSvgEl("g", { transform: `translate(${x}, ${y})` });
+                if (isRightInteractive) {
+                    g.style.cursor = "pointer";
+                    g.addEventListener("click", (e) => {
+                        e.stopPropagation();
+                        if (!state.active) return;
+                        state.rightLetters.splice(idx, 1);
+                        updateUI();
                     });
-                });
-            }
-        }
-
-        function updateScaleTilt(leftVal, rightVal) {
-            let angle = 0;
-            if (leftVal > rightVal) {
-                // Left pan heavier -> beam tilts counter-clockwise (negative angle)
-                angle = -9;
-            } else if (rightVal > leftVal) {
-                // Right pan heavier -> beam tilts clockwise (positive angle)
-                angle = 9;
-            }
-            dom.scaleBeamGroup.style.transform = `rotate(${angle}deg)`;
-            // Counter-rotate pans so they stay upright
-            dom.leftPanGroup.style.transform = `rotate(${-angle}deg)`;
-            dom.leftPanGroup.style.transformOrigin = "75px 125px";
-            dom.rightPanGroup.style.transform = `rotate(${-angle}deg)`;
-            dom.rightPanGroup.style.transformOrigin = "325px 125px";
-        }
-
-        function renderPuzzleUI() {
-            const loc = t();
-            const leftVal = sumChars(state.leftLetters);
-            const rightVal = sumChars([...state.rightFixedLetters, ...state.rightAddedLetters]);
-
-            dom.leftPanSum.textContent = leftVal.toLocaleString();
-            renderLetterChips(dom.leftPanLetters, state.leftLetters, false);
-
-            if (state.puzzleType === "balance") {
-                dom.challengeBadge.textContent = loc.badgeBalance;
-                dom.challengeClue.textContent = loc.clueBalance;
-                dom.balanceControlsRow.classList.remove("hidden");
-                dom.compareControlsRow.classList.add("hidden");
-
-                dom.rightPanSum.textContent = rightVal.toLocaleString();
-                const combinedRight = [
-                    ...state.rightFixedLetters.map(ch => `<span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-parchment-200/90 border border-gold-600/50 font-bold text-sm text-ink-900">${ch}${state.mode === "easy" ? ` (${state.activeMap[ch].value.toLocaleString()})` : ""}</span>`),
-                    ...state.rightAddedLetters.map(ch => `<button type="button" data-remove="${ch}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-gold-400/40 hover:bg-rose-100 border border-gold-600 text-crimson-800 font-extrabold text-sm cursor-pointer">${ch}${state.mode === "easy" ? ` (${state.activeMap[ch].value.toLocaleString()})` : ""}</button>`)
-                ];
-                dom.rightPanLetters.innerHTML = combinedRight.length
-                    ? combinedRight.join("")
-                    : `<span class="text-xs text-ink-700/60 italic">?</span>`;
-
-                dom.rightPanLetters.querySelectorAll("button[data-remove]").forEach(btn => {
-                    btn.addEventListener("click", () => removeAddedLetter(btn.dataset.remove));
-                });
-
-                const diff = leftVal - rightVal;
-                if (rightVal === 0 && state.rightFixedLetters.length === 0) {
-                    dom.balanceStatusText.textContent = loc.balancePrompt;
-                } else if (diff === 0) {
-                    dom.balanceStatusText.textContent = loc.balancedMsg;
-                } else if (diff > 0) {
-                    dom.balanceStatusText.textContent = loc.heavierLeftMsg(diff);
-                } else {
-                    dom.balanceStatusText.textContent = loc.heavierRightMsg(Math.abs(diff));
                 }
 
-                updateScaleTilt(leftVal, rightVal);
-            } else {
-                dom.challengeBadge.textContent = loc.badgeCompare;
-                dom.challengeClue.textContent = state.compareClue;
-                dom.balanceControlsRow.classList.add("hidden");
-                dom.compareControlsRow.classList.remove("hidden");
+                const cls = info.tier === "hundreds"
+                    ? "gem-token-violet"
+                    : (info.tier === "tens" ? "gem-token-cyan" : "gem-token-gold");
 
-                dom.rightPanSum.textContent = rightVal.toLocaleString();
-                renderLetterChips(dom.rightPanLetters, state.rightFixedLetters, false);
-                updateScaleTilt(leftVal, rightVal);
+                const poly = createSvgEl("polygon", {
+                    points: "10,0 38,0 48,10 48,38 38,48 10,48 0,38 0,10",
+                    class: cls
+                });
+
+                const charTxt = createSvgEl("text", {
+                    x: 24,
+                    y: 25,
+                    "text-anchor": "middle",
+                    fill: "#f8fafc",
+                    "font-family": "Noto Serif Ethiopic, serif",
+                    "font-size": "20",
+                    "font-weight": "800"
+                });
+                charTxt.textContent = info.char;
+
+                const valTxt = createSvgEl("text", {
+                    x: 24,
+                    y: 41,
+                    "text-anchor": "middle",
+                    fill: "#e2e8f0",
+                    "font-size": "11",
+                    "font-weight": "800"
+                });
+                valTxt.textContent = info.val.toLocaleString();
+
+                g.append(poly, charTxt, valTxt);
+                group.appendChild(g);
+            });
+        }
+
+        function updateScaleRotation(leftVal, rightVal) {
+            const diff = leftVal - rightVal;
+            const maxDeg = 7.5;
+            const rawDeg = leftVal > 0 ? (diff / leftVal) * maxDeg : 0;
+            const deg = Math.max(-maxDeg, Math.min(maxDeg, rawDeg));
+
+            const beam = document.getElementById("scale-beam-group");
+            const leftPan = document.getElementById("left-pan-assembly");
+            const rightPan = document.getElementById("right-pan-assembly");
+            const pivotRing = document.getElementById("pivot-ring");
+            const pivotCore = document.getElementById("pivot-core");
+
+            if (beam) beam.style.transform = `rotate(${deg.toFixed(2)}deg)`;
+            if (leftPan) leftPan.style.transform = `rotate(${(-deg).toFixed(2)}deg)`;
+            if (rightPan) rightPan.style.transform = `rotate(${(-deg).toFixed(2)}deg)`;
+
+            if (pivotRing && pivotCore) {
+                if (diff === 0) {
+                    pivotRing.setAttribute("stroke", "#34d399");
+                    pivotCore.setAttribute("fill", "#34d399");
+                } else if (diff < 0) {
+                    pivotRing.setAttribute("stroke", "#fb7185");
+                    pivotCore.setAttribute("fill", "#fb7185");
+                } else {
+                    pivotRing.setAttribute("stroke", "#fbbf24");
+                    pivotCore.setAttribute("fill", "#38bdf8");
+                }
             }
         }
 
         function renderKeyboard() {
-            dom.keyboardUnits.innerHTML = "";
-            dom.keyboardTens.innerHTML = "";
-            dom.keyboardHundreds.innerHTML = "";
+            const grid = document.getElementById("mizan-kbd-grid");
+            if (!grid) return;
+            const map = getValueMap();
+            const list = state.filter === "all"
+                ? ABUGIDA_LETTERS
+                : ABUGIDA_LETTERS.filter(x => x.tier === state.filter);
 
-            const showHintNumber = state.mode === "easy";
-
-            ORDERED_CHARS.forEach(ch => {
-                const item = state.activeMap[ch];
+            grid.innerHTML = "";
+            list.forEach(item => {
+                const info = map[item.char];
                 const btn = document.createElement("button");
                 btn.type = "button";
-                btn.dataset.char = ch;
-                btn.className = "fidel-key rounded-xl py-2 sm:py-2.5 px-1 flex flex-col items-center justify-center cursor-pointer";
-
+                btn.className = `mizan-key tier-${item.tier}${state.hintedChar === item.char ? " hinted" : ""}`;
                 btn.innerHTML = `
-                    <span class="text-lg sm:text-xl md:text-2xl font-bold text-ink-900 leading-none">${ch}</span>
-                    ${showHintNumber
-                        ? `<span class="text-[10px] sm:text-xs font-bold text-crimson-800 mt-1 tabular-nums">${item.value.toLocaleString()}</span>`
-                        : `<span class="text-[9px] text-ink-700/65 mt-1 font-medium">${item.name}</span>`
-                    }
+                    <span class="mizan-key-char">${item.char}</span>
+                    <span class="mizan-key-val">${info.val.toLocaleString()}</span>
                 `;
-
-                btn.addEventListener("click", () => handleBalanceLetterPick(ch));
-
-                if (item.tier === "units") dom.keyboardUnits.appendChild(btn);
-                else if (item.tier === "tens") dom.keyboardTens.appendChild(btn);
-                else dom.keyboardHundreds.appendChild(btn);
+                btn.addEventListener("click", () => addRightLetter(item.char));
+                grid.appendChild(btn);
             });
         }
 
-        function updateKeyboardStates() {
-            const addedSet = new Set(state.rightAddedLetters);
-            document.querySelectorAll(".fidel-key").forEach(btn => {
-                if (addedSet.has(btn.dataset.char)) {
-                    btn.classList.add("selected-key");
-                } else {
-                    btn.classList.remove("selected-key");
-                }
-            });
+        function addRightLetter(char) {
+            if (!state.active) return;
+            if (state.rightLetters.length >= 4) return;
+            state.rightLetters.push(char);
+            if (state.hintedChar === char) state.hintedChar = null;
+            begena.pluck(260 + Math.random() * 180, 0.35, 0.14);
+            updateUI();
         }
 
-        function clearHints() {
-            document.querySelectorAll(".fidel-key.hint-glow").forEach(btn => btn.classList.remove("hint-glow"));
+        function nextRound() {
+            state.rightLetters = [];
+            state.hintedChar = null;
+            state.keyBuffer = "";
+
+            const pool = [...ABUGIDA_LETTERS].sort(() => Math.random() - 0.5);
+            state.leftLetters = [pool[0].char, pool[1].char];
+            updateUI();
         }
 
-        function handleBalanceLetterPick(ch) {
-            if (!state.isRoundActive || state.puzzleType !== "balance") return;
-
-            const item = state.activeMap[ch];
-            if (!item) return;
-
-            begenaAudio.playPluck(item.index / 25);
-
-            const idx = state.rightAddedLetters.indexOf(ch);
-            if (idx !== -1) {
-                state.rightAddedLetters.splice(idx, 1);
-            } else {
-                state.rightAddedLetters.push(ch);
-            }
-
-            const btn = document.querySelector(`.fidel-key[data-char="${ch}"]`);
-            if (btn) btn.classList.remove("hint-glow");
-
-            updateKeyboardStates();
-            renderPuzzleUI();
-            checkBalanceSolution();
-        }
-
-        function removeAddedLetter(ch) {
-            const idx = state.rightAddedLetters.indexOf(ch);
-            if (idx !== -1) {
-                state.rightAddedLetters.splice(idx, 1);
-                updateKeyboardStates();
-                renderPuzzleUI();
-                checkBalanceSolution();
-            }
-        }
-
-        function checkBalanceSolution() {
-            const leftVal = sumChars(state.leftLetters);
-            const rightVal = sumChars([...state.rightFixedLetters, ...state.rightAddedLetters]);
+        function checkWinOrOverweight(leftVal, rightVal) {
+            if (!state.active) return;
 
             if (rightVal === leftVal) {
-                handleRoundWin();
-            } else if (rightVal > leftVal) {
-                begenaAudio.playTiltError();
-                dom.rightPanCard.classList.add("animate-shake", "border-rose-600");
-                setTimeout(() => dom.rightPanCard.classList.remove("animate-shake", "border-rose-600"), 400);
-            }
-        }
+                state.active = false;
+                clearInterval(state.timerId);
+                begena.winChime();
 
-        function handleCompareChoice(choice) {
-            if (!state.isRoundActive || state.puzzleType !== "compare") return;
+                state.solved++;
+                const mult = state.mode === "hard" ? 3 : (state.mode === "medium" ? 2 : 1);
+                state.score += 100 * mult;
+                state.timeLeft = Math.min(99, state.timeLeft + 4);
 
-            if (choice === state.compareChoiceAnswer) {
-                handleRoundWin();
-            } else {
-                begenaAudio.playTiltError();
-                state.streak = 0;
-                updateHUD();
-                dom.balanceStatusText.textContent = t().wrongCompareMsg;
-                dom.scaleArena.classList.add("animate-shake");
-                setTimeout(() => dom.scaleArena.classList.remove("animate-shake"), 400);
-            }
-        }
-
-        function handleRoundWin() {
-            begenaAudio.playBalanceSuccess();
-            state.streak++;
-            state.solvedCount++;
-
-            const mult = state.mode === "hard" ? 3 : (state.mode === "medium" ? 2 : 1);
-            const earned = (100 * mult) + (state.streak * 25);
-            state.score += earned;
-            state.timeLeft = Math.min(99, state.timeLeft + 4);
-
-            if (state.score > state.bestScores[state.mode]) {
-                state.bestScores[state.mode] = state.score;
-                saveBestScores();
-            }
-
-            updateHUD();
-            showScorePopup(`+${earned} (+4s)`);
-            dom.scaleArena.classList.add("animate-celebrate");
-
-            setTimeout(() => {
-                dom.scaleArena.classList.remove("animate-celebrate");
-                if (state.isRoundActive) {
-                    generatePuzzle();
+                if (state.score > state.best[state.mode]) {
+                    state.best[state.mode] = state.score;
+                    try {
+                        localStorage.setItem(BEST_STORAGE_KEY, JSON.stringify(state.best));
+                    } catch (_) {}
                 }
-            }, 650);
-        }
 
-        function showScorePopup(label) {
-            const el = document.createElement("div");
-            el.className = "float-score text-xs font-extrabold text-emerald-800 bg-emerald-100 border border-emerald-500 px-2 py-0.5 rounded-full shadow-sm whitespace-nowrap z-10";
-            el.textContent = label;
-            dom.scorePopupAnchor.appendChild(el);
-            setTimeout(() => el.remove(), 950);
-        }
-
-        function triggerHint() {
-            if (!state.isRoundActive || state.puzzleType !== "balance") return;
-            const leftVal = sumChars(state.leftLetters);
-            const rightVal = sumChars([...state.rightFixedLetters, ...state.rightAddedLetters]);
-            const needed = leftVal - rightVal;
-            if (needed <= 0) return;
-
-            const candidate = ORDERED_CHARS.find(ch => {
-                const v = state.activeMap[ch].value;
-                return v <= needed && !state.rightAddedLetters.includes(ch);
-            });
-
-            if (candidate) {
-                clearHints();
-                const btn = document.querySelector(`.fidel-key[data-char="${candidate}"]`);
-                if (btn) btn.classList.add("hint-glow");
-                begenaAudio.playPluck(0.7);
+                updateHud();
+                setTimeout(() => {
+                    state.active = true;
+                    startTimer();
+                    nextRound();
+                }, 650);
+            } else if (rightVal > leftVal) {
+                begena.errorThud();
+                const pan = document.getElementById("right-pan-assembly");
+                if (pan) {
+                    pan.style.filter = "drop-shadow(0 0 12px rgba(244, 63, 94, 0.85))";
+                    setTimeout(() => { pan.style.filter = ""; }, 350);
+                }
             }
+        }
+
+        function updateHud() {
+            const timeEl = document.getElementById("hud-time");
+            const scoreEl = document.getElementById("hud-score");
+            const bestEl = document.getElementById("hud-best");
+            const levelEl = document.getElementById("level-badge");
+
+            if (timeEl) timeEl.textContent = `${state.timeLeft}s`;
+            if (scoreEl) scoreEl.textContent = state.score.toLocaleString();
+            if (bestEl) bestEl.textContent = state.best[state.mode].toLocaleString();
+            if (levelEl) {
+                const suffix = state.mode === "hard" ? " (v²)" : (state.mode === "medium" ? " (REV)" : "");
+                levelEl.textContent = `LEVEL 1${suffix}`;
+            }
+        }
+
+        function updateUI() {
+            const leftVal = sumLetters(state.leftLetters);
+            const rightVal = sumLetters(state.rightLetters);
+            const needed = Math.max(0, leftVal - rightVal);
+
+            const leftSvg = document.getElementById("left-total-svg");
+            const rightSvg = document.getElementById("right-total-svg");
+            const hintBadge = document.getElementById("hint-badge");
+
+            if (leftSvg) leftSvg.textContent = `Left Total: ${leftVal.toLocaleString()}`;
+            if (rightSvg) rightSvg.textContent = `Right Total: ${rightVal.toLocaleString()}`;
+            if (hintBadge) hintBadge.textContent = `+${needed.toLocaleString()} needed`;
+
+            renderPanTokens("left-pan-tokens", state.leftLetters, 170, false);
+            renderPanTokens("right-pan-tokens", state.rightLetters, 590, true);
+            updateScaleRotation(leftVal, rightVal);
+            renderKeyboard();
+            updateHud();
+            checkWinOrOverweight(leftVal, rightVal);
+        }
+
+        function startTimer() {
+            clearInterval(state.timerId);
+            state.timerId = setInterval(() => {
+                if (!state.active) return;
+                state.timeLeft--;
+                updateHud();
+                if (state.timeLeft <= 0) {
+                    state.active = false;
+                    clearInterval(state.timerId);
+                    const summary = document.getElementById("mizan-gameover-summary");
+                    const overlay = document.getElementById("mizan-gameover-overlay");
+                    if (summary) {
+                        summary.textContent = `You balanced ${state.solved} scale${state.solved === 1 ? "" : "s"} for ${state.score.toLocaleString()} points.`;
+                    }
+                    if (overlay) overlay.classList.add("open");
+                }
+            }, 1000);
+        }
+
+        function startNewSession() {
+            state.score = 0;
+            state.solved = 0;
+            state.timeLeft = 60;
+            state.active = true;
+            const overlay = document.getElementById("mizan-gameover-overlay");
+            if (overlay) overlay.classList.remove("open");
+            startTimer();
+            nextRound();
+        }
+
+        function setKeyboardDrawerOpen(open) {
+            const drawer = document.getElementById("mizan-kbd-drawer");
+            if (!drawer) return;
+            drawer.classList.toggle("open", open);
+            drawer.setAttribute("aria-hidden", String(!open));
         }
 
         function openStudyModal() {
-            const tiers = [
-                { key: "units", label: t().tierUnits },
-                { key: "tens", label: t().tierTens },
-                { key: "hundreds", label: t().tierHundreds }
-            ];
-
-            dom.studyModeSubtitle.textContent = dom.modeDescBar.textContent;
-            dom.studyFormulaNote.textContent = dom.modeDescBar.textContent;
-
-            dom.studyTablesContainer.innerHTML = tiers.map(tier => {
-                const chars = ORDERED_CHARS.filter(ch => state.activeMap[ch].tier === tier.key);
-                const rows = chars.map(ch => {
-                    const entry = state.activeMap[ch];
-                    return `
-                        <div class="flex items-center justify-between px-3 py-1.5 border-b border-gold-600/20 last:border-b-0">
-                            <div class="flex items-center gap-2">
-                                <span class="text-lg font-bold text-crimson-800 w-6 text-center">${ch}</span>
-                                <span class="text-xs text-ink-700">${entry.name}</span>
-                            </div>
-                            <span class="text-xs sm:text-sm font-extrabold text-ink-900 tabular-nums">${entry.value.toLocaleString()}</span>
-                        </div>
-                    `;
-                }).join("");
-
-                return `
-                    <div class="bg-parchment-50/90 border border-gold-600/40 rounded-xl overflow-hidden shadow-xs">
-                        <div class="bg-crimson-800 text-gold-400 px-3 py-2 text-xs font-bold text-center">${tier.label}</div>
-                        <div>${rows}</div>
-                    </div>
-                `;
-            }).join("");
-
-            dom.studyModal.classList.remove("hidden");
+            const list = document.getElementById("mizan-study-list");
+            const overlay = document.getElementById("mizan-study-overlay");
+            if (!list || !overlay) return;
+            const map = getValueMap();
+            list.innerHTML = ABUGIDA_LETTERS.map(item => `
+                <div class="mizan-study-card">
+                    <span style="font-family:'Noto Serif Ethiopic',serif;font-size:18px;color:#fde68a;">${item.char}</span>
+                    <span style="color:#bae6fd;font-variant-numeric:tabular-nums;">${map[item.char].val.toLocaleString()}</span>
+                </div>
+            `).join("");
+            overlay.classList.add("open");
         }
 
-        function matchLatinBuffer(key) {
-            const lower = key.toLowerCase();
-            if (lower === "backspace") {
-                if (state.typedBuffer.length > 0) {
-                    state.typedBuffer = state.typedBuffer.slice(0, -1);
-                } else {
-                    dom.undoBtn.click();
-                }
+        function handleKeydown(e) {
+            if (e.key === "Escape") {
+                setKeyboardDrawerOpen(false);
+                document.getElementById("mizan-study-overlay")?.classList.remove("open");
+                document.getElementById("mizan-settings-overlay")?.classList.remove("open");
                 return;
             }
+            const anyModalOpen =
+                document.getElementById("mizan-study-overlay")?.classList.contains("open") ||
+                document.getElementById("mizan-settings-overlay")?.classList.contains("open") ||
+                document.getElementById("mizan-gameover-overlay")?.classList.contains("open");
+            if (anyModalOpen || !state.active) return;
 
-            if (!/^[a-z0-9]$/.test(lower)) return;
+            const key = e.key.toLowerCase();
+            if (key === "backspace") {
+                state.rightLetters.pop();
+                updateUI();
+                return;
+            }
+            if (!/^[a-z0-9]$/.test(key)) return;
 
-            state.typedBuffer = (state.typedBuffer + lower).slice(-3);
-
-            // Check multi-character aliases first, then single characters
-            const candidates = Object.keys(LATIN_TO_FIDEL).sort((a, b) => b.length - a.length);
-            for (const alias of candidates) {
-                if (state.typedBuffer.endsWith(alias)) {
-                    const fidelChar = LATIN_TO_FIDEL[alias];
-                    state.typedBuffer = "";
-                    handleBalanceLetterPick(fidelChar);
+            state.keyBuffer = (state.keyBuffer + key).slice(-2);
+            const sorted = [...ABUGIDA_LETTERS].sort(
+                (a, b) => Math.max(...b.keys.map(k => k.length)) - Math.max(...a.keys.map(k => k.length))
+            );
+            for (const item of sorted) {
+                if (item.keys.some(alias => state.keyBuffer.endsWith(alias))) {
+                    state.keyBuffer = "";
+                    addRightLetter(item.char);
                     return;
                 }
             }
         }
 
-        function bindEvents() {
-            dom.langAmBtn.addEventListener("click", () => setLanguage("am"));
-            dom.langEnBtn.addEventListener("click", () => setLanguage("en"));
-
-            dom.modeBtns.forEach(btn => {
-                btn.addEventListener("click", () => switchDifficulty(btn.dataset.mode));
+        function bindControls() {
+            document.getElementById("keyboard-btn")?.addEventListener("click", () => {
+                const drawer = document.getElementById("mizan-kbd-drawer");
+                setKeyboardDrawerOpen(!drawer?.classList.contains("open"));
             });
 
-            dom.hintBtn.addEventListener("click", triggerHint);
-            dom.undoBtn.addEventListener("click", () => {
-                if (!state.isRoundActive || state.rightAddedLetters.length === 0) return;
-                state.rightAddedLetters.pop();
-                updateKeyboardStates();
-                renderPuzzleUI();
-                checkBalanceSolution();
-            });
-            dom.clearBtn.addEventListener("click", () => {
-                if (!state.isRoundActive) return;
-                state.rightAddedLetters = [];
-                state.typedBuffer = "";
-                updateKeyboardStates();
-                renderPuzzleUI();
+            document.getElementById("right-pan-assembly")?.addEventListener("click", () => {
+                setKeyboardDrawerOpen(true);
             });
 
-            dom.chooseLeftBtn.addEventListener("click", () => handleCompareChoice("left"));
-            dom.chooseEqualBtn.addEventListener("click", () => handleCompareChoice("equal"));
-            dom.chooseRightBtn.addEventListener("click", () => handleCompareChoice("right"));
+            document.getElementById("mizan-kbd-close")?.addEventListener("click", () => {
+                setKeyboardDrawerOpen(false);
+            });
 
-            dom.restartBtn.addEventListener("click", startSession);
+            document.querySelectorAll(".mizan-filter-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    state.filter = btn.dataset.tier;
+                    document.querySelectorAll(".mizan-filter-btn").forEach(b => b.classList.toggle("active", b === btn));
+                    renderKeyboard();
+                });
+            });
 
-            dom.begenaToggleBtn.addEventListener("click", () => {
-                const playing = begenaAudio.toggleMusic();
-                if (playing) {
-                    dom.begenaPlayIcon.textContent = "❚❚";
-                    dom.begenaControls.classList.add("begena-playing");
-                } else {
-                    dom.begenaPlayIcon.textContent = "▶";
-                    dom.begenaControls.classList.remove("begena-playing");
+            document.getElementById("hint-btn")?.addEventListener("click", () => {
+                if (!state.active) return;
+                const needed = sumLetters(state.leftLetters) - sumLetters(state.rightLetters);
+                if (needed <= 0) return;
+                const map = getValueMap();
+                const candidate = [...ABUGIDA_LETTERS]
+                    .reverse()
+                    .find(item => map[item.char].val <= needed);
+                if (candidate) {
+                    state.hintedChar = candidate.char;
+                    setKeyboardDrawerOpen(true);
+                    renderKeyboard();
                 }
             });
 
-            dom.begenaVolume.addEventListener("input", e => begenaAudio.setVolume(e.target.value));
-
-            dom.openStudyBtn.addEventListener("click", openStudyModal);
-            dom.openStudyMobile.addEventListener("click", openStudyModal);
-            dom.closeStudyBtn.addEventListener("click", () => dom.studyModal.classList.add("hidden"));
-            dom.studyModal.addEventListener("click", e => {
-                if (e.target === dom.studyModal) dom.studyModal.classList.add("hidden");
+            document.getElementById("undo-btn")?.addEventListener("click", () => {
+                if (!state.active || !state.rightLetters.length) return;
+                state.rightLetters.pop();
+                updateUI();
             });
 
-            document.addEventListener("keydown", e => {
-                if (e.key === "Escape") {
-                    dom.studyModal.classList.add("hidden");
-                    return;
-                }
-                if (dom.studyModal.classList.contains("hidden") && state.puzzleType === "balance") {
-                    matchLatinBuffer(e.key);
-                }
+            document.getElementById("clear-btn")?.addEventListener("click", () => {
+                if (!state.active || !state.rightLetters.length) return;
+                state.rightLetters = [];
+                updateUI();
             });
+
+            document.getElementById("study-btn")?.addEventListener("click", openStudyModal);
+            document.getElementById("mizan-study-close")?.addEventListener("click", () => {
+                document.getElementById("mizan-study-overlay")?.classList.remove("open");
+            });
+
+            document.getElementById("settings-btn")?.addEventListener("click", () => {
+                document.getElementById("mizan-settings-overlay")?.classList.add("open");
+            });
+            document.getElementById("mizan-settings-close")?.addEventListener("click", () => {
+                document.getElementById("mizan-settings-overlay")?.classList.remove("open");
+            });
+
+            document.querySelectorAll(".mizan-mode-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    state.mode = btn.dataset.mode;
+                    document.querySelectorAll(".mizan-mode-btn").forEach(b => b.classList.toggle("active", b === btn));
+                    document.getElementById("mizan-settings-overlay")?.classList.remove("open");
+                    startNewSession();
+                });
+            });
+
+            document.getElementById("mizan-begena-btn")?.addEventListener("click", (e) => {
+                const playing = begena.toggle();
+                e.currentTarget.textContent = playing ? "❚❚ PAUSE BEGENA" : "▶ PLAY BEGENA";
+            });
+
+            document.getElementById("mizan-begena-vol")?.addEventListener("input", (e) => {
+                begena.setVolume(e.target.value);
+            });
+
+            document.getElementById("mizan-restart-btn")?.addEventListener("click", startNewSession);
+            document.addEventListener("keydown", handleKeydown);
         }
 
-        window.onload = () => {
-            loadBestScores();
-            bindEvents();
-            renderKeyboard();
-            setLanguage("am");
-            startSession();
-        };
+        try {
+            const saved = JSON.parse(localStorage.getItem(BEST_STORAGE_KEY) || "{}");
+            state.best = { ...state.best, ...saved };
+        } catch (_) {}
+
+        mountOverlays();
+        bindControls();
+        startNewSession();
+    })();
     </script>
 </body>
 </html>
