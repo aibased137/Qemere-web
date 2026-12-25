@@ -1,0 +1,1740 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-device-mode="auto">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Mizan — The Gematria Scale</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@500;600;700;800&family=Noto+Serif+Ethiopic:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-outer: #090b12;
+            --bg-board: #121722;
+            --bg-panel: #151c2c;
+            --amber: #f59e0b;
+            --amber-light: #fde68a;
+            --cyan: #38bdf8;
+            --cyan-bright: #22d3ee;
+            --violet: #a855f7;
+            --emerald: #34d399;
+            --coral: #f87171;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border-subtle: rgba(148, 163, 184, 0.28);
+            --frame-grad: linear-gradient(125deg, #22d3ee 0%, #3b82f6 35%, #a855f7 75%, #ec4899 100%);
+            --board-grad: radial-gradient(circle at 50% 0%, #1c2436 0%, #101520 75%);
+            --arena-grad: linear-gradient(180deg, rgba(24, 32, 48, 0.92) 0%, rgba(15, 20, 31, 0.96) 100%);
+            --dock-bg: rgba(10, 14, 24, 0.96);
+            --focus-ring: #fde68a;
+            --pill-amber-bg: rgba(245, 158, 11, 0.12);
+            --pill-amber-border: rgba(245, 158, 11, 0.65);
+            --pill-amber-text: #fcd34d;
+            --pill-cyan-bg: rgba(34, 211, 238, 0.12);
+            --pill-cyan-border: rgba(34, 211, 238, 0.65);
+            --pill-cyan-text: #bae6fd;
+            --scale-pillar-bg: #141b2b;
+            --scale-pan-text-left: #fef3c7;
+            --scale-pan-text-right: #e0f2fe;
+            --scale-total-bg: rgba(18, 26, 40, 0.9);
+            --token-text: #f8fafc;
+            --token-sub: #e2e8f0;
+            --check-bg: linear-gradient(90deg, #34d399, #22d3ee);
+            --check-text: #090b12;
+            --filter-active-bg: #22d3ee;
+            --filter-active-text: #090b12;
+            --balance-accent: #34d399;
+        }
+
+        /* Birana Manuscript Bright Mode: Cyan, Crimson Red, Gold Ochre & Deep Ink Black */
+        html[data-theme="birana"] {
+            --bg-outer: #e5d5b5;
+            --bg-board: #f5ebd4;
+            --bg-panel: #efe2c4;
+            --amber: #9a5b13;
+            --amber-light: #6b3b07;
+            --cyan: #0e7490;
+            --cyan-bright: #0891b2;
+            --violet: #7f1d1d;
+            --emerald: #0e7490;
+            --coral: #991b1b;
+            --text-main: #1c140d;
+            --text-muted: #5c4b3b;
+            --border-subtle: rgba(107, 68, 35, 0.34);
+            --frame-grad: linear-gradient(125deg, #0e7490 0%, #9a5b13 38%, #991b1b 72%, #1c140d 100%);
+            --board-grad: radial-gradient(circle at 50% 0%, #fdf8ec 0%, #ecd9b6 85%);
+            --arena-grad: linear-gradient(180deg, rgba(252, 246, 232, 0.96) 0%, rgba(236, 218, 185, 0.98) 100%);
+            --dock-bg: rgba(246, 235, 212, 0.98);
+            --focus-ring: #0e7490;
+            --pill-amber-bg: rgba(153, 27, 27, 0.1);
+            --pill-amber-border: rgba(153, 27, 27, 0.65);
+            --pill-amber-text: #7f1d1d;
+            --pill-cyan-bg: rgba(14, 116, 144, 0.12);
+            --pill-cyan-border: rgba(14, 116, 144, 0.65);
+            --pill-cyan-text: #0e7490;
+            --scale-pillar-bg: #ebd8b4;
+            --scale-pan-text-left: #4a2805;
+            --scale-pan-text-right: #0e4a5c;
+            --scale-total-bg: rgba(248, 240, 222, 0.95);
+            --token-text: #fffbeb;
+            --token-sub: #fef3c7;
+            --check-bg: linear-gradient(90deg, #0e7490, #155e75);
+            --check-text: #fffbeb;
+            --filter-active-bg: #991b1b;
+            --filter-active-text: #fffbeb;
+            --balance-accent: #0891b2;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+        }
+
+        html, body {
+            min-height: 100dvh;
+            background-color: var(--bg-outer);
+            color: var(--text-main);
+            font-family: 'Inter', 'Noto Serif Ethiopic', sans-serif;
+            touch-action: manipulation;
+            transition: background-color 0.35s ease, color 0.35s ease;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+            background-image:
+                radial-gradient(circle at 20% 20%, rgba(34, 211, 238, 0.14), transparent 45%),
+                radial-gradient(circle at 80% 25%, rgba(168, 85, 247, 0.14), transparent 45%),
+                radial-gradient(circle at 50% 85%, rgba(245, 158, 11, 0.1), transparent 50%);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        html[data-theme="birana"] body {
+            background-image:
+                radial-gradient(circle at 18% 18%, rgba(14, 116, 144, 0.14), transparent 48%),
+                radial-gradient(circle at 82% 24%, rgba(153, 27, 27, 0.12), transparent 48%),
+                radial-gradient(circle at 50% 88%, rgba(154, 91, 19, 0.16), transparent 52%),
+                repeating-linear-gradient(0deg, rgba(107, 68, 35, 0.03) 0px, rgba(107, 68, 35, 0.03) 1px, transparent 1px, transparent 28px);
+        }
+
+        .birana-motes {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            overflow: hidden;
+        }
+        html[data-theme="birana"] .birana-motes { opacity: 1; }
+        .birana-mote {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(14, 116, 144, 0.35), rgba(154, 91, 19, 0.2), transparent 72%);
+            animation: floatMote 12s infinite ease-in-out;
+        }
+        @keyframes floatMote {
+            0%, 100% { transform: translateY(0) translateX(0) scale(1); opacity: 0.35; }
+            50% { transform: translateY(-28px) translateX(14px) scale(1.25); opacity: 0.78; }
+        }
+
+        :focus-visible { outline: 2.5px solid var(--focus-ring); outline-offset: 2px; }
+
+        /* Responsive Shell: PC flows naturally; Mobile keeps 60/40 split */
+        .app-shell {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 1100px;
+            min-height: calc(100dvh - 16px - env(safe-area-inset-bottom));
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .app-shell {
+                height: calc(100dvh - 16px - env(safe-area-inset-bottom));
+                display: grid;
+                grid-template-rows: minmax(0, 60%) minmax(0, 1fr);
+            }
+        }
+        html[data-device-mode="mobile"] .app-shell {
+            max-width: 500px;
+            height: calc(100dvh - 16px - env(safe-area-inset-bottom));
+            display: grid;
+            grid-template-rows: minmax(0, 60%) minmax(0, 1fr);
+        }
+        html[data-device-mode="pc"] .app-shell {
+            max-width: 1120px;
+            height: auto;
+            min-height: calc(100dvh - 16px);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .board-shell {
+            position: relative;
+            border-radius: 22px;
+            padding: 2px;
+            background: var(--frame-grad);
+            box-shadow: 0 0 32px rgba(34, 211, 238, 0.16), 0 20px 50px rgba(0, 0, 0, 0.55);
+            display: flex;
+            min-height: 0;
+        }
+        html[data-theme="birana"] .board-shell {
+            box-shadow: 0 10px 30px rgba(28, 20, 13, 0.22), inset 0 0 18px rgba(154, 91, 19, 0.18);
+        }
+
+        .board-inner {
+            flex: 1;
+            min-height: 0;
+            background: var(--board-grad);
+            border-radius: 20px;
+            padding: 10px 16px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            position: relative;
+            overflow-y: auto;
+        }
+
+        html[data-theme="birana"] .board-inner::before,
+        html[data-theme="birana"] .board-inner::after {
+            content: "❖";
+            position: absolute;
+            font-size: 15px;
+            color: rgba(153, 27, 27, 0.45);
+            pointer-events: none;
+        }
+        html[data-theme="birana"] .board-inner::before { top: 8px; left: 10px; }
+        html[data-theme="birana"] .board-inner::after { top: 8px; right: 10px; }
+
+        .top-header {
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            align-items: center;
+            gap: 8px;
+        }
+        .header-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+        .nav-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            min-height: 34px;
+            padding: 5px 11px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            cursor: pointer;
+            transition: transform 0.14s ease, filter 0.15s ease;
+        }
+        .nav-pill:hover { transform: translateY(-1px); filter: brightness(1.1); }
+        .nav-pill-amber { background: var(--pill-amber-bg); border: 1.5px solid var(--pill-amber-border); color: var(--pill-amber-text); }
+        .nav-pill-cyan { background: var(--pill-cyan-bg); border: 1.5px solid var(--pill-cyan-border); color: var(--pill-cyan-text); }
+
+        .game-title {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(14px, 2.2vw, 23px);
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            text-align: center;
+            background: linear-gradient(180deg, #fffbeb 0%, #fde68a 55%, #f59e0b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        html[data-theme="birana"] .game-title {
+            background: linear-gradient(180deg, #991b1b 0%, #1c140d 65%, #0e7490 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .level-divider {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .level-divider::before {
+            content: "";
+            position: absolute;
+            inset-x: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--cyan) 28%, var(--amber) 50%, var(--violet) 72%, transparent);
+            opacity: 0.7;
+        }
+        .level-badge {
+            position: relative;
+            z-index: 1;
+            padding: 2px 14px;
+            border-radius: 999px;
+            background: var(--bg-panel);
+            border: 1.5px solid var(--amber);
+            color: var(--amber-light);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+        }
+
+        .hud-bar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            background: var(--bg-panel);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 6px 10px;
+            font-variant-numeric: tabular-nums;
+        }
+        .hud-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            font-size: clamp(11px, 1.4vw, 14px);
+            font-weight: 800;
+        }
+        .hud-item + .hud-item { border-left: 1px solid var(--border-subtle); }
+        .hud-time { color: var(--cyan); position: relative; }
+        .hud-score { color: var(--amber-light); }
+        .hud-streak { color: var(--violet); }
+        .hud-best { color: var(--emerald); }
+
+        /* Countdown Refresh Button: Hover on PC, Always visible on Mobile */
+        .timer-refresh-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 1px solid var(--cyan);
+            background: rgba(56, 189, 248, 0.14);
+            color: var(--cyan);
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            opacity: 0;
+            transform: scale(0.85);
+            transition: opacity 0.18s ease, transform 0.18s ease, background 0.15s ease;
+        }
+        .hud-time:hover .timer-refresh-btn,
+        .timer-refresh-btn:focus-visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+        .timer-refresh-btn:hover {
+            background: var(--cyan);
+            color: var(--check-text);
+        }
+        @media (hover: none), (max-width: 768px) {
+            .timer-refresh-btn { opacity: 1; transform: scale(1); }
+        }
+        html[data-device-mode="mobile"] .timer-refresh-btn { opacity: 1; transform: scale(1); }
+
+        .arena-box {
+            flex: 1;
+            min-height: 0;
+            position: relative;
+            background: var(--arena-grad);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 8px 14px 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.22);
+        }
+        .arena-top-row {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .mode-chip {
+            padding: 3px 10px;
+            border-radius: 999px;
+            border: 1.5px solid var(--pill-cyan-border);
+            background: var(--pill-cyan-bg);
+            color: var(--pill-cyan-text);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+        }
+        .clue-text { font-size: 11px; font-weight: 700; color: var(--text-muted); }
+
+        .scale-stage {
+            width: 100%;
+            max-width: 720px;
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .scale-svg { width: 100%; height: 100%; max-height: 235px; overflow: visible; }
+
+        #scale-beam-group { transform-origin: 380px 88px; transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1); }
+        #left-pan-assembly { transform-origin: 170px 88px; transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1); }
+        #right-pan-assembly { transform-origin: 590px 88px; transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1); }
+        .pan-interactive { cursor: pointer; }
+        .scale-balanced-glow { filter: drop-shadow(0 0 14px var(--balance-accent)) !important; }
+
+        .gem-token-gold { fill: url(#gemGoldFill); stroke: #fde68a; stroke-width: 2; }
+        .gem-token-violet { fill: url(#gemVioletFill); stroke: #e9d5ff; stroke-width: 2; }
+        .gem-token-cyan { fill: url(#gemCyanFill); stroke: #bae6fd; stroke-width: 2; }
+
+        .status-banner {
+            width: 100%;
+            min-height: 24px;
+            padding: 3px 10px;
+            border-radius: 9px;
+            font-size: 11px;
+            font-weight: 800;
+            text-align: center;
+            border: 1px solid var(--border-subtle);
+            background: rgba(148, 163, 184, 0.08);
+            color: var(--text-main);
+        }
+        .status-banner[data-tone="warn"] { border-color: var(--coral); color: var(--coral); background: rgba(185, 28, 28, 0.12); }
+        .status-banner[data-tone="ok"] { border-color: var(--balance-accent); color: var(--balance-accent); background: rgba(14, 116, 144, 0.14); }
+
+        /* Bottom Dock: Interactive Ge'ez Letters Flow */
+        .input-dock {
+            flex: 1;
+            background: var(--dock-bg);
+            border: 1.5px solid var(--border-subtle);
+            border-radius: 20px;
+            padding: 10px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            min-height: 0;
+            overflow-y: auto;
+            box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.22);
+        }
+        .dock-controls { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; }
+
+        .native-input {
+            width: 100%;
+            min-height: 42px;
+            padding: 8px 12px;
+            border-radius: 12px;
+            border: 1.5px solid var(--cyan);
+            background: var(--bg-panel);
+            color: var(--text-main);
+            font-family: "Noto Serif Ethiopic", "Inter", sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            user-select: text;
+        }
+
+        .action-bar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: space-between; }
+        .action-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+        .action-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            min-height: 36px;
+            padding: 6px 13px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            cursor: pointer;
+            border: 1.5px solid var(--border-subtle);
+            background: var(--bg-panel);
+            color: var(--text-main);
+            transition: transform 0.12s ease, filter 0.15s ease;
+        }
+        .action-btn:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.1); }
+        .action-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+        .btn-hint { border-color: var(--amber); color: var(--amber-light); }
+        .btn-undo { border-color: var(--violet); }
+        .btn-clear { border-color: var(--coral); color: var(--coral); }
+        .btn-check { background: var(--check-bg); border-color: transparent; color: var(--check-text); }
+        .btn-keyboard { border-color: var(--cyan); color: var(--cyan); }
+
+        .kbd-section { display: flex; flex-direction: column; gap: 6px; }
+        .kbd-section[hidden] { display: none; }
+        .filter-row { display: flex; gap: 6px; flex-wrap: wrap; }
+
+        .filter-btn {
+            padding: 4px 11px;
+            border-radius: 8px;
+            border: 1px solid var(--border-subtle);
+            background: var(--bg-panel);
+            color: var(--text-muted);
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .filter-btn.active {
+            background: var(--filter-active-bg);
+            color: var(--filter-active-text);
+            border-color: var(--filter-active-bg);
+        }
+
+        .kbd-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(62px, 1fr));
+            gap: 6px;
+        }
+        .mizan-key {
+            padding: 6px 4px;
+            border-radius: 10px;
+            background: var(--bg-panel);
+            border: 1.5px solid var(--border-subtle);
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1px;
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.15s ease;
+        }
+        .mizan-key:hover { transform: translateY(-2px); }
+        .mizan-key.tier-units { border-color: var(--amber); }
+        .mizan-key.tier-tens { border-color: var(--cyan); }
+        .mizan-key.tier-hundreds { border-color: var(--violet); }
+        .mizan-key.hinted {
+            border-color: var(--cyan-bright);
+            box-shadow: 0 0 14px var(--cyan-bright);
+            background: rgba(34, 211, 238, 0.18);
+        }
+        .mizan-key-char { font-family: "Noto Serif Ethiopic", serif; font-size: 18px; font-weight: 800; line-height: 1.1; }
+        .mizan-key-sub { font-size: 9px; font-weight: 700; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+
+        /* Modals */
+        .mizan-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            background: rgba(6, 9, 16, 0.78);
+            backdrop-filter: blur(6px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .mizan-overlay.open { display: flex; }
+        .mizan-modal {
+            width: 100%;
+            max-width: 620px;
+            max-height: 88vh;
+            overflow-y: auto;
+            background: var(--dock-bg);
+            border: 1.5px solid var(--cyan);
+            border-radius: 20px;
+            padding: 20px;
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+        }
+        .modal-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+        .study-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(125px, 1fr)); gap: 8px; }
+        .study-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 10px;
+            border-radius: 10px;
+            background: var(--bg-panel);
+            border: 1px solid var(--border-subtle);
+            font-size: 12px;
+            font-weight: 700;
+        }
+        .setting-row { display: flex; flex-direction: column; gap: 5px; }
+        .setting-row label { font-size: 11px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+        .setting-row select, .setting-row input[type="text"] {
+            min-height: 38px;
+            border-radius: 10px;
+            border: 1px solid var(--border-subtle);
+            background: var(--bg-panel);
+            color: var(--text-main);
+            padding: 6px 10px;
+            font-weight: 700;
+            user-select: text;
+        }
+        #opt-player-name {
+            font-family: 'Cinzel', 'Noto Serif Ethiopic', serif;
+            text-align: center;
+            letter-spacing: 0.08em;
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--amber-light);
+        }
+        .poster-preview {
+            width: 100%;
+            max-width: 440px;
+            margin: 0 auto;
+            border-radius: 14px;
+            border: 1.5px solid var(--amber);
+            display: block;
+        }
+        @media (max-width: 680px) {
+            .top-header { grid-template-columns: 1fr auto; }
+            .game-title { grid-column: 1 / -1; order: -1; }
+            .dock-controls { grid-template-columns: 1fr; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, .birana-mote { transition: none !important; animation: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="birana-motes" aria-hidden="true">
+    <div class="birana-mote" style="width:12px;height:12px;left:12%;top:22%;animation-delay:0s;"></div>
+    <div class="birana-mote" style="width:18px;height:18px;left:84%;top:35%;animation-delay:2.5s;"></div>
+    <div class="birana-mote" style="width:10px;height:10px;left:45%;top:72%;animation-delay:5s;"></div>
+    <div class="birana-mote" style="width:15px;height:15px;left:72%;top:78%;animation-delay:1.8s;"></div>
+</div>
+
+<!-- Paste your logo URL or file path into src="" below. If left empty, the ⚖ scale icon is shown. -->
+<img id="brand-logo-img" src="" alt="Mizan Logo" style="display:none;" crossorigin="anonymous">
+
+<div class="app-shell">
+    <section class="board-shell">
+        <div class="board-inner">
+            <header class="top-header">
+                <div class="header-group">
+                    <button id="theme-toggle-btn" type="button" class="nav-pill nav-pill-amber" title="Switch Dark / Birana Theme">☀ BIRANA</button>
+                    <button id="study-btn" type="button" class="nav-pill nav-pill-amber">📜 STUDY</button>
+                </div>
+                <h1 class="game-title">MIZAN — THE GEMATRIA SCALE</h1>
+                <div class="header-group">
+                    <button id="poster-open-btn" type="button" class="nav-pill nav-pill-cyan">🖼 POSTER</button>
+                    <button id="settings-btn" type="button" class="nav-pill nav-pill-cyan">⚙ SETTINGS</button>
+                </div>
+            </header>
+
+            <div class="level-divider">
+                <span id="level-badge" class="level-badge">LEVEL 1 • PRACTICE</span>
+            </div>
+
+            <section class="hud-bar">
+                <div class="hud-item hud-time" title="Hover to restart">
+                    <span>⏱</span>
+                    <strong id="hud-time">60s</strong>
+                    <button id="timer-refresh-btn" type="button" class="timer-refresh-btn" title="Play Again / Restart" aria-label="Restart Round">↻</button>
+                </div>
+                <div class="hud-item hud-score">SCORE <strong id="hud-score">0</strong></div>
+                <div class="hud-item hud-streak">STREAK <strong id="hud-streak">0</strong></div>
+                <div class="hud-item hud-best">☆ BEST <strong id="hud-best">0</strong></div>
+            </section>
+
+            <main class="arena-box">
+                <div class="arena-top-row">
+                    <span id="mode-chip" class="mode-chip">SCALE: 1–800</span>
+                    <span id="rule-chip" class="clue-text">≥1 different letter</span>
+                </div>
+
+                <div class="scale-stage">
+                    <svg viewBox="0 0 760 275" class="scale-svg">
+                        <defs>
+                            <linearGradient id="pillarGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#f59e0b"/>
+                                <stop offset="45%" stop-color="#22d3ee"/>
+                                <stop offset="100%" stop-color="#a855f7"/>
+                            </linearGradient>
+                            <linearGradient id="beamGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#fbbf24"/>
+                                <stop offset="50%" stop-color="#38bdf8"/>
+                                <stop offset="100%" stop-color="#38bdf8"/>
+                            </linearGradient>
+                            <linearGradient id="leftPanGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="rgba(245, 158, 11, 0.1)"/>
+                                <stop offset="100%" stop-color="rgba(245, 158, 11, 0.36)"/>
+                            </linearGradient>
+                            <linearGradient id="rightPanGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="rgba(34, 211, 238, 0.1)"/>
+                                <stop offset="100%" stop-color="rgba(34, 211, 238, 0.34)"/>
+                            </linearGradient>
+                            <linearGradient id="gemGoldFill" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#d97706"/>
+                                <stop offset="100%" stop-color="#78350f"/>
+                            </linearGradient>
+                            <linearGradient id="gemVioletFill" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#7e22ce"/>
+                                <stop offset="100%" stop-color="#3b0764"/>
+                            </linearGradient>
+                            <linearGradient id="gemCyanFill" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#0284c7"/>
+                                <stop offset="100%" stop-color="#082f49"/>
+                            </linearGradient>
+                            <filter id="neonGlow" x="-20%" y="-20%" width="140%" height="140%">
+                                <feGaussianBlur stdDeviation="3" result="blur"/>
+                                <feMerge>
+                                    <feMergeNode in="blur"/>
+                                    <feMergeNode in="SourceGraphic"/>
+                                </feMerge>
+                            </filter>
+                        </defs>
+
+                        <path d="M292 252 L468 252 L454 238 L306 238 Z" fill="var(--scale-pillar-bg)" stroke="url(#pillarGrad)" stroke-width="2.2" filter="url(#neonGlow)"/>
+                        <path d="M324 238 L436 238 L416 222 L344 222 Z" fill="var(--scale-pillar-bg)" stroke="url(#pillarGrad)" stroke-width="2"/>
+                        <rect x="371" y="64" width="18" height="158" rx="4" fill="var(--scale-pillar-bg)" stroke="url(#pillarGrad)" stroke-width="2.4" filter="url(#neonGlow)"/>
+                        <line x1="380" y1="72" x2="380" y2="216" stroke="#fde68a" stroke-width="1.2" opacity="0.7"/>
+                        <polygon points="380,24 392,46 380,62 368,46" fill="var(--scale-pillar-bg)" stroke="#fbbf24" stroke-width="2.2" filter="url(#neonGlow)"/>
+
+                        <g id="scale-beam-group">
+                            <rect x="170" y="83" width="420" height="10" rx="5" fill="var(--scale-pillar-bg)" stroke="url(#beamGrad)" stroke-width="2.4" filter="url(#neonGlow)"/>
+                            <circle cx="170" cy="88" r="6" fill="var(--scale-pillar-bg)" stroke="#fbbf24" stroke-width="2.2"/>
+                            <circle cx="590" cy="88" r="6" fill="var(--scale-pillar-bg)" stroke="#38bdf8" stroke-width="2.2"/>
+
+                            <g id="left-pan-assembly">
+                                <line x1="170" y1="94" x2="96" y2="184" stroke="#fbbf24" stroke-width="2"/>
+                                <line x1="170" y1="94" x2="244" y2="184" stroke="#fbbf24" stroke-width="2"/>
+                                <line x1="170" y1="94" x2="170" y2="184" stroke="#fbbf24" stroke-width="1.4" opacity="0.65"/>
+                                <g id="left-pan-tokens"></g>
+                                <ellipse cx="170" cy="184" rx="76" ry="11" fill="rgba(245, 158, 11, 0.14)" stroke="#fbbf24" stroke-width="2"/>
+                                <path d="M94 184 Q170 222 246 184 Z" fill="url(#leftPanGrad)" stroke="#fbbf24" stroke-width="2.2"/>
+                                <text id="left-pan-label" x="170" y="202" text-anchor="middle" fill="var(--scale-pan-text-left)" font-size="11" font-weight="800" letter-spacing="0.06em">LEFT</text>
+                                <g id="left-total-box">
+                                    <rect x="112" y="216" width="116" height="23" rx="7" fill="var(--scale-total-bg)" stroke="rgba(245, 158, 11, 0.55)" stroke-width="1.2"/>
+                                    <text id="left-total-svg" x="170" y="232" text-anchor="middle" fill="var(--amber-light)" font-size="11" font-weight="800">Total: 0</text>
+                                </g>
+                            </g>
+
+                            <g id="right-pan-assembly">
+                                <line x1="590" y1="94" x2="516" y2="184" stroke="#38bdf8" stroke-width="2"/>
+                                <line x1="590" y1="94" x2="664" y2="184" stroke="#38bdf8" stroke-width="2"/>
+                                <line x1="590" y1="94" x2="590" y2="184" stroke="#38bdf8" stroke-width="1.4" opacity="0.65"/>
+                                <g id="right-pan-tokens"></g>
+                                <ellipse cx="590" cy="184" rx="76" ry="11" fill="rgba(34, 211, 238, 0.14)" stroke="#38bdf8" stroke-width="2"/>
+                                <path d="M514 184 Q590 222 666 184 Z" fill="url(#rightPanGrad)" stroke="#38bdf8" stroke-width="2.2"/>
+                                <text id="right-pan-label" x="590" y="202" text-anchor="middle" fill="var(--scale-pan-text-right)" font-size="11" font-weight="800" letter-spacing="0.06em">RIGHT</text>
+                                <g id="right-total-box">
+                                    <rect x="532" y="216" width="116" height="23" rx="7" fill="var(--scale-total-bg)" stroke="rgba(56, 189, 248, 0.55)" stroke-width="1.2"/>
+                                    <text id="right-total-svg" x="590" y="232" text-anchor="middle" fill="var(--cyan)" font-size="11" font-weight="800">Total: 0</text>
+                                </g>
+                            </g>
+                        </g>
+
+                        <circle id="pivot-ring" cx="380" cy="88" r="13" fill="var(--scale-pillar-bg)" stroke="#fbbf24" stroke-width="2.5" filter="url(#neonGlow)"/>
+                        <circle id="pivot-core" cx="380" cy="88" r="5" fill="#38bdf8"/>
+                    </svg>
+                </div>
+
+                <div id="status-banner" class="status-banner" aria-live="polite">Ready</div>
+            </main>
+        </div>
+    </section>
+
+    <section class="input-dock">
+        <div class="dock-controls">
+            <input id="amharic-input" class="native-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Type Amharic or keys...">
+            <button id="submit-btn" type="button" class="action-btn btn-check" title="Shortcut: Enter">⚖ CHECK</button>
+        </div>
+
+        <div class="action-bar">
+            <div class="action-group">
+                <button id="hint-btn" type="button" class="action-btn btn-hint">💡 HINT 2</button>
+                <button id="undo-btn" type="button" class="action-btn btn-undo" title="Shortcut: Ctrl+Z">↩ UNDO</button>
+                <button id="redo-btn" type="button" class="action-btn btn-undo" title="Shortcut: Ctrl+Y">↪ REDO</button>
+                <button id="clear-btn" type="button" class="action-btn btn-clear" title="Clear pan">✕ CLEAR</button>
+            </div>
+            <button id="keyboard-btn" type="button" class="action-btn btn-keyboard" title="Toggle Ge'ez tiles">KEYBOARD ⌨️</button>
+        </div>
+
+        <div id="kbd-section" class="kbd-section">
+            <div class="filter-row">
+                <button type="button" class="filter-btn active" data-tier="all">ALL (26)</button>
+                <button type="button" class="filter-btn" data-tier="units">UNITS (1–9)</button>
+                <button type="button" class="filter-btn" data-tier="tens">TENS (10–90)</button>
+                <button type="button" class="filter-btn" data-tier="hundreds">HUNDREDS (100–800)</button>
+            </div>
+            <div id="kbd-grid" class="kbd-grid"></div>
+        </div>
+    </section>
+</div>
+
+<!-- STUDY CHART MODAL -->
+<div id="study-overlay" class="mizan-overlay">
+    <div class="mizan-modal">
+        <div class="modal-head">
+            <h2 style="font-family:Cinzel,serif;font-size:17px;color:var(--amber-light);">📜 ABUGIDA STUDY CHART</h2>
+            <button id="study-close" type="button" class="action-btn btn-clear">✕</button>
+        </div>
+        <div id="study-list" class="study-grid"></div>
+    </div>
+</div>
+
+<!-- SETTINGS MODAL -->
+<div id="settings-overlay" class="mizan-overlay">
+    <div class="mizan-modal" style="max-width:460px;">
+        <div class="modal-head">
+            <h2 style="font-family:Cinzel,serif;font-size:17px;color:var(--cyan);">⚙️ SETTINGS</h2>
+            <button id="settings-close" type="button" class="action-btn btn-clear">✕</button>
+        </div>
+        <div class="setting-row">
+            <label for="opt-player-name">Scholar Name (2–14 letters, no spaces/symbols)</label>
+            <input id="opt-player-name" type="text" minlength="2" maxlength="14" placeholder="Scholar">
+        </div>
+        <div class="setting-row">
+            <label for="opt-gematria">Gematria Scale</label>
+            <select id="opt-gematria">
+                <option value="1-800">1–800 (Classical)</option>
+                <option value="1-26">1–26 (Sequential)</option>
+            </select>
+        </div>
+        <div class="setting-row">
+            <label for="opt-play-mode">Mode</label>
+            <select id="opt-play-mode">
+                <option value="practice">Practice</option>
+                <option value="daily">Daily Seed</option>
+            </select>
+        </div>
+        <div class="setting-row">
+            <label for="opt-anchor">Anchor Pan</label>
+            <select id="opt-anchor">
+                <option value="left">Left</option>
+                <option value="right">Right</option>
+            </select>
+        </div>
+        <div class="setting-row">
+            <label for="opt-device">Layout</label>
+            <select id="opt-device">
+                <option value="auto">Auto</option>
+                <option value="pc">PC</option>
+                <option value="mobile">Mobile</option>
+            </select>
+        </div>
+        <div class="setting-row">
+            <label for="opt-instrument">Audio Instrument</label>
+            <select id="opt-instrument">
+                <option value="begena_classic">Begena — Classic</option>
+                <option value="begena_bass">Begena — Deep Bass</option>
+                <option value="krar_bright">Krar — Bright</option>
+                <option value="washint_soft">Washint — Soft</option>
+            </select>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+            <button id="ambient-toggle-btn" type="button" class="action-btn btn-hint">▶ AMBIENT</button>
+            <input id="audio-vol" type="range" min="0" max="1" step="0.05" value="0.4" style="flex:1;accent-color:var(--cyan);cursor:pointer;">
+        </div>
+    </div>
+</div>
+
+<!-- POSTER & GAMEOVER MODAL -->
+<div id="poster-overlay" class="mizan-overlay">
+    <div class="mizan-modal" style="text-align:center;">
+        <div class="modal-head">
+            <h2 id="poster-title" style="font-family:Cinzel,serif;font-size:18px;color:var(--amber-light);">🖼 RESULT POSTER</h2>
+            <button id="poster-close" type="button" class="action-btn btn-clear">✕</button>
+        </div>
+        <p id="poster-summary" style="font-size:12px;color:var(--text-muted);"></p>
+        <canvas id="poster-canvas" class="poster-preview" width="720" height="440"></canvas>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+            <button id="download-poster-btn" type="button" class="action-btn btn-check">⬇ DOWNLOAD PNG</button>
+            <button id="copy-summary-btn" type="button" class="action-btn btn-keyboard">📋 COPY</button>
+            <button id="play-again-btn" type="button" class="action-btn btn-hint">↻ PLAY AGAIN</button>
+        </div>
+    </div>
+</div>
+
+<script>
+(() => {
+    const SVG_NS = "http://www.w3.org/2000/svg";
+    const STORAGE_KEY = "mizan_gematria_unified_v2";
+
+    /* =========================================================================
+       DEVELOPER ASSETS CONFIG — EASY TO EDIT
+       1. Logo: Update the `src` on #brand-logo-img in HTML (or LOGO_SRC below).
+       2. Audio: Drop .mp3 / .wav files into `assets/audio/` or change the paths.
+       ========================================================================= */
+    const LOGO_SRC = document.getElementById("brand-logo-img")?.getAttribute("src") || "";
+
+    const AUDIO_CATALOG = {
+        instruments: {
+            begena_classic: { src: "assets/audio/begena-classic.mp3", notes: [73.42, 82.41, 98.00, 110.00, 146.83, 220.00] },
+            begena_bass:    { src: "assets/audio/begena-bass.mp3",    notes: [55.00, 73.42, 82.41, 110.00, 146.83] },
+            krar_bright:    { src: "assets/audio/krar-bright.mp3",    notes: [146.83, 196.00, 220.00, 293.66, 329.63] },
+            washint_soft:   { src: "assets/audio/washint-soft.mp3",   notes: [220.00, 246.94, 293.66, 329.63, 392.00] }
+        },
+        sfx: {
+            click:   { src: "assets/audio/ui-click.mp3",      freqs: [520] },
+            cancel:  { src: "assets/audio/ui-cancel.mp3",     freqs: [180] },
+            embilta: { src: "assets/audio/embilta-match.mp3", freqs: [587.33, 739.99, 880, 1174.66] }
+        }
+    };
+
+    const ABUGIDA = [
+        { char: "አ", base: 1,   tier: "units",    keys: ["a", "A"] },
+        { char: "በ", base: 2,   tier: "units",    keys: ["b", "B"] },
+        { char: "ገ", base: 3,   tier: "units",    keys: ["g", "G"] },
+        { char: "ደ", base: 4,   tier: "units",    keys: ["d", "D"] },
+        { char: "ሀ", base: 5,   tier: "units",    keys: ["h"] },
+        { char: "ወ", base: 6,   tier: "units",    keys: ["w"] },
+        { char: "ዘ", base: 7,   tier: "units",    keys: ["z"] },
+        { char: "ሐ", base: 8,   tier: "units",    keys: ["H"] },
+        { char: "ጠ", base: 9,   tier: "units",    keys: ["T"] },
+        { char: "የ", base: 10,  tier: "tens",     keys: ["y", "Y"] },
+        { char: "ከ", base: 20,  tier: "tens",     keys: ["k", "K"] },
+        { char: "ለ", base: 30,  tier: "tens",     keys: ["l", "L"] },
+        { char: "መ", base: 40,  tier: "tens",     keys: ["m", "M"] },
+        { char: "ነ", base: 50,  tier: "tens",     keys: ["n", "N"] },
+        { char: "ሰ", base: 60,  tier: "tens",     keys: ["s"] },
+        { char: "ዐ", base: 70,  tier: "tens",     keys: ["aa", "AA", "'"] },
+        { char: "ፈ", base: 80,  tier: "tens",     keys: ["f", "F"] },
+        { char: "ጸ", base: 90,  tier: "tens",     keys: ["S"] },
+        { char: "ቀ", base: 100, tier: "hundreds", keys: ["q", "Q"] },
+        { char: "ረ", base: 200, tier: "hundreds", keys: ["r", "R"] },
+        { char: "ሠ", base: 300, tier: "hundreds", keys: ["W", "ss"] },
+        { char: "ተ", base: 400, tier: "hundreds", keys: ["t"] },
+        { char: "ኀ", base: 500, tier: "hundreds", keys: ["HH", "xh"] },
+        { char: "ፀ", base: 600, tier: "hundreds", keys: ["SS", "ts"] },
+        { char: "ጰ", base: 700, tier: "hundreds", keys: ["P"] },
+        { char: "ፐ", base: 800, tier: "hundreds", keys: ["PP", "pe"] }
+    ];
+
+    class AudioEngine {
+        constructor() { this.ctx = null; this.master = null; this.playing = false; this.timer = null; this.step = 0; this.volume = 0.4; this.ambientEl = null; }
+        init() {
+            if (!this.ctx) {
+                const AC = window.AudioContext || window.webkitAudioContext;
+                this.ctx = new AC();
+                this.master = this.ctx.createGain();
+                this.master.gain.value = this.volume;
+                this.master.connect(this.ctx.destination);
+            }
+            if (this.ctx.state === "suspended") this.ctx.resume();
+        }
+        setVolume(val) {
+            this.volume = parseFloat(val);
+            if (this.master && this.ctx) this.master.gain.setTargetAtTime(this.volume, this.ctx.currentTime, 0.04);
+            if (this.ambientEl) this.ambientEl.volume = this.volume;
+        }
+        synth(freqs, dur = 0.25) {
+            if (!this.ctx) return;
+            const now = this.ctx.currentTime;
+            freqs.forEach((f, i) => {
+                const osc = this.ctx.createOscillator(), gain = this.ctx.createGain();
+                osc.type = freqs.length > 1 ? "sine" : "triangle";
+                osc.frequency.setValueAtTime(f, now + i * 0.07);
+                gain.gain.setValueAtTime(0.001, now + i * 0.07);
+                gain.gain.linearRampToValueAtTime(0.22, now + i * 0.07 + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.07 + dur);
+                osc.connect(gain); gain.connect(this.master);
+                osc.start(now + i * 0.07); osc.stop(now + i * 0.07 + dur + 0.04);
+            });
+        }
+        playSfx(type) {
+            try {
+                this.init();
+                const cfg = AUDIO_CATALOG.sfx[type];
+                if (cfg?.src) {
+                    const a = new Audio(cfg.src);
+                    a.volume = this.volume;
+                    a.play().catch(() => this.synth(cfg.freqs, type === "embilta" ? 0.85 : 0.16));
+                    return;
+                }
+                this.synth(cfg?.freqs || [440], 0.16);
+            } catch (_) {}
+        }
+        toggleAmbient(presetKey) {
+            this.init();
+            if (this.playing) {
+                this.playing = false;
+                clearTimeout(this.timer);
+                if (this.ambientEl) { this.ambientEl.pause(); this.ambientEl = null; }
+                return false;
+            }
+            this.playing = true;
+            const cfg = AUDIO_CATALOG.instruments[presetKey] || AUDIO_CATALOG.instruments.begena_classic;
+            const runSynthLoop = () => {
+                const tick = () => {
+                    if (!this.playing) return;
+                    this.synth([cfg.notes[this.step++ % cfg.notes.length]], 1.9);
+                    this.timer = setTimeout(tick, 820);
+                };
+                tick();
+            };
+            if (cfg.src) {
+                const a = new Audio(cfg.src);
+                a.loop = true; a.volume = this.volume;
+                a.play().then(() => { this.ambientEl = a; }).catch(runSynthLoop);
+            } else {
+                runSynthLoop();
+            }
+            return true;
+        }
+    }
+    const audio = new AudioEngine();
+
+    const state = {
+        theme: "dark",
+        deviceMode: "auto",
+        gematria: "1-800",
+        playMode: "practice",
+        anchorPan: "left",
+        instrument: "begena_classic",
+        playerName: "Scholar",
+        filter: "all",
+        anchorLetters: [],
+        playerLetters: [],
+        undoStack: [],
+        redoStack: [],
+        hintQueue: ["hint-2", "hint-1"],
+        hintedChar: null,
+        keyBuffer: "",
+        keyTimer: null,
+        score: 0,
+        streak: 0,
+        bestStreak: 0,
+        solved: 0,
+        level: 1,
+        timeLeft: 60,
+        elapsedSec: 0,
+        active: true,
+        isBalancedVisual: false,
+        timerId: null,
+        dailyRngSeed: 1,
+        best: { "1-800": 0, "1-26": 0 }
+    };
+
+    const todayKey = () => new Date().toISOString().slice(0, 10);
+
+    function initDailySeed() {
+        const str = todayKey();
+        let h = 2166136261;
+        for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+        state.dailyRngSeed = (h >>> 0) || 1;
+    }
+
+    function nextRand() {
+        if (state.playMode !== "daily") return Math.random();
+        let t = state.dailyRngSeed += 0x6D2B79F5;
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    }
+
+    function getValueMap() {
+        const m = {};
+        ABUGIDA.forEach((item, idx) => { m[item.char] = { ...item, val: state.gematria === "1-26" ? idx + 1 : item.base }; });
+        return m;
+    }
+    const sumChars = (chars) => { const m = getValueMap(); return chars.reduce((acc, ch) => acc + (m[ch]?.val || 0), 0); };
+    const hasDifferentLetter = (a, b) => {
+        const sa = new Set(a), sb = new Set(b);
+        return [...sb].some(c => !sa.has(c)) || [...sa].some(c => !sb.has(c));
+    };
+
+    function setBanner(msg, tone = "") {
+        const el = document.getElementById("status-banner");
+        if (el) { el.textContent = msg; el.dataset.tone = tone; }
+    }
+
+    function createSvgEl(tag, attrs = {}) {
+        const el = document.createElementNS(SVG_NS, tag);
+        for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v));
+        return el;
+    }
+
+    function renderPanTokens(groupId, chars, centerX, isPlayer) {
+        const group = document.getElementById(groupId);
+        if (!group) return;
+        group.innerHTML = "";
+        if (!chars.length) {
+            if (isPlayer) {
+                const prompt = createSvgEl("text", { x: centerX, y: 164, "text-anchor": "middle", fill: "var(--text-muted)", "font-size": "11", "font-weight": "700" });
+                prompt.textContent = "Add letters";
+                group.appendChild(prompt);
+            }
+            return;
+        }
+        const map = getValueMap();
+        const hideVals = state.level >= 3;
+        const tokenW = chars.length > 4 ? 36 : 44;
+        const gap = chars.length > 4 ? 5 : 8;
+        const totalW = chars.length * tokenW + (chars.length - 1) * gap;
+        const originX = centerX - totalW / 2;
+
+        chars.forEach((ch, idx) => {
+            const info = map[ch] || { char: ch, val: 0, tier: "units" };
+            const x = originX + idx * (tokenW + gap);
+            const g = createSvgEl("g", { transform: `translate(${x}, 132)` });
+            if (isPlayer) {
+                g.style.cursor = "pointer";
+                g.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    if (!state.active) return;
+                    state.undoStack.push([...state.playerLetters]);
+                    state.redoStack = [];
+                    state.playerLetters.splice(idx, 1);
+                    audio.playSfx("cancel");
+                    render();
+                });
+            }
+            const cls = info.tier === "hundreds" ? "gem-token-violet" : (info.tier === "tens" ? "gem-token-cyan" : "gem-token-gold");
+            const s = tokenW / 48;
+            const poly = createSvgEl("polygon", {
+                points: `${10*s},0 ${38*s},0 ${48*s},${10*s} ${48*s},${38*s} ${38*s},${48*s} ${10*s},${48*s} 0,${38*s} 0,${10*s}`,
+                class: cls
+            });
+            const charTxt = createSvgEl("text", {
+                x: tokenW / 2, y: hideVals ? tokenW * 0.62 : tokenW * 0.52,
+                "text-anchor": "middle", fill: "var(--token-text)",
+                "font-family": "Noto Serif Ethiopic, serif", "font-size": tokenW > 40 ? "19" : "16", "font-weight": "800"
+            });
+            charTxt.textContent = info.char;
+            g.append(poly, charTxt);
+
+            if (!hideVals) {
+                const valTxt = createSvgEl("text", {
+                    x: tokenW / 2, y: tokenW * 0.85, "text-anchor": "middle",
+                    fill: "var(--token-sub)", "font-size": "10", "font-weight": "800"
+                });
+                valTxt.textContent = info.val.toLocaleString();
+                g.appendChild(valTxt);
+            }
+            group.appendChild(g);
+        });
+    }
+
+    function updateScalePhysics(leftVal, rightVal) {
+        const diff = leftVal - rightVal;
+        const maxVal = Math.max(leftVal, rightVal, 1);
+        const deg = state.isBalancedVisual ? 0 : Math.max(-8.5, Math.min(8.5, (diff / maxVal) * 8.5));
+
+        const beam = document.getElementById("scale-beam-group");
+        const leftPan = document.getElementById("left-pan-assembly");
+        const rightPan = document.getElementById("right-pan-assembly");
+        const pivotRing = document.getElementById("pivot-ring");
+        const pivotCore = document.getElementById("pivot-core");
+
+        if (beam) {
+            beam.style.transform = `rotate(${deg.toFixed(2)}deg)`;
+            beam.classList.toggle("scale-balanced-glow", state.isBalancedVisual);
+        }
+        if (leftPan) leftPan.style.transform = `rotate(${(-deg).toFixed(2)}deg)`;
+        if (rightPan) rightPan.style.transform = `rotate(${(-deg).toFixed(2)}deg)`;
+
+        if (pivotRing && pivotCore) {
+            const balancedColor = state.theme === "birana" ? "#0891b2" : "#34d399";
+            if (state.isBalancedVisual) {
+                pivotRing.setAttribute("stroke", balancedColor);
+                pivotCore.setAttribute("fill", balancedColor);
+            } else {
+                pivotRing.setAttribute("stroke", "#fbbf24");
+                pivotCore.setAttribute("fill", state.theme === "birana" ? "#0e7490" : "#38bdf8");
+            }
+        }
+    }
+
+    function renderKeyboard() {
+        const grid = document.getElementById("kbd-grid");
+        if (!grid) return;
+        const map = getValueMap();
+        const hideVals = state.level >= 3;
+        const list = state.filter === "all" ? ABUGIDA : ABUGIDA.filter(x => x.tier === state.filter);
+
+        grid.innerHTML = "";
+        list.forEach(item => {
+            const info = map[item.char];
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = `mizan-key tier-${item.tier}${state.hintedChar === item.char ? " hinted" : ""}`;
+            btn.innerHTML = `
+                <span class="mizan-key-char">${item.char}</span>
+                <span class="mizan-key-sub">${hideVals ? item.keys[0] : `${item.keys[0]} • ${info.val}`}</span>
+            `;
+            btn.addEventListener("click", () => pushPlayerLetter(item.char));
+            grid.appendChild(btn);
+        });
+    }
+
+    function render() {
+        document.documentElement.dataset.theme = state.theme;
+        document.documentElement.dataset.deviceMode = state.deviceMode;
+        document.getElementById("theme-toggle-btn").textContent = state.theme === "dark" ? "☀ BIRANA" : "☾ DARK";
+
+        state.level = Math.floor(state.solved / 3) + 1;
+        const hideTotals = state.level >= 3;
+
+        document.getElementById("level-badge").textContent = `LEVEL ${state.level} • ${state.playMode.toUpperCase()}`;
+        document.getElementById("mode-chip").textContent = `SCALE: ${state.gematria}`;
+        document.getElementById("hud-time").textContent = `${state.timeLeft}s`;
+        document.getElementById("hud-score").textContent = state.score.toLocaleString();
+        document.getElementById("hud-streak").textContent = state.streak;
+        document.getElementById("hud-best").textContent = state.best[state.gematria].toLocaleString();
+
+        const leftIsAnchor = state.anchorPan === "left";
+        const leftChars = leftIsAnchor ? state.anchorLetters : state.playerLetters;
+        const rightChars = leftIsAnchor ? state.playerLetters : state.anchorLetters;
+
+        document.getElementById("left-pan-label").textContent = leftIsAnchor ? "LEFT (ANCHOR)" : "LEFT (YOURS)";
+        document.getElementById("right-pan-label").textContent = !leftIsAnchor ? "RIGHT (ANCHOR)" : "RIGHT (YOURS)";
+        document.getElementById("left-pan-assembly").classList.toggle("pan-interactive", !leftIsAnchor);
+        document.getElementById("right-pan-assembly").classList.toggle("pan-interactive", leftIsAnchor);
+
+        renderPanTokens("left-pan-tokens", leftChars, 170, !leftIsAnchor);
+        renderPanTokens("right-pan-tokens", rightChars, 590, leftIsAnchor);
+
+        const leftVal = sumChars(leftChars);
+        const rightVal = sumChars(rightChars);
+
+        document.getElementById("left-total-box").style.display = hideTotals ? "none" : "block";
+        document.getElementById("right-total-box").style.display = hideTotals ? "none" : "block";
+        document.getElementById("left-total-svg").textContent = `Total: ${leftVal.toLocaleString()}`;
+        document.getElementById("right-total-svg").textContent = `Total: ${rightVal.toLocaleString()}`;
+
+        updateScalePhysics(leftVal, rightVal);
+        renderKeyboard();
+
+        const hintBtn = document.getElementById("hint-btn");
+        if (!state.hintQueue.length) { hintBtn.textContent = "NO HINTS"; hintBtn.disabled = true; }
+        else { hintBtn.textContent = state.hintQueue[0] === "hint-2" ? "💡 HINT 2" : "💡 HINT 1"; hintBtn.disabled = false; }
+
+        document.getElementById("undo-btn").disabled = !state.undoStack.length;
+        document.getElementById("redo-btn").disabled = !state.redoStack.length;
+    }
+
+    function nextRound() {
+        state.isBalancedVisual = false;
+        state.playerLetters = [];
+        state.undoStack = [];
+        state.redoStack = [];
+        state.hintQueue = ["hint-2", "hint-1"];
+        state.hintedChar = null;
+        state.keyBuffer = "";
+        clearTimeout(state.keyTimer);
+
+        const count = state.level >= 4 ? 3 : 2;
+        const pool = [...ABUGIDA].sort(() => nextRand() - 0.5);
+        state.anchorLetters = pool.slice(0, count).map(x => x.char);
+        render();
+    }
+
+    function pushPlayerLetter(ch) {
+        if (!state.active || !ch || state.playerLetters.length >= 6) return;
+        state.undoStack.push([...state.playerLetters]);
+        state.redoStack = [];
+        state.playerLetters.push(ch);
+        if (state.hintedChar === ch) state.hintedChar = null;
+        audio.playSfx("click");
+        render();
+    }
+
+    function doUndo() {
+        if (!state.undoStack.length || !state.active) return;
+        state.redoStack.push([...state.playerLetters]);
+        state.playerLetters = state.undoStack.pop();
+        audio.playSfx("cancel");
+        render();
+    }
+
+    function doRedo() {
+        if (!state.redoStack.length || !state.active) return;
+        state.undoStack.push([...state.playerLetters]);
+        state.playerLetters = state.redoStack.pop();
+        audio.playSfx("click");
+        render();
+    }
+
+    function doClear() {
+        if (!state.playerLetters.length || !state.active) return;
+        state.undoStack.push([...state.playerLetters]);
+        state.redoStack = [];
+        state.playerLetters = [];
+        audio.playSfx("cancel");
+        render();
+    }
+
+    function doPopLast() {
+        if (!state.playerLetters.length || !state.active) return;
+        state.undoStack.push([...state.playerLetters]);
+        state.redoStack = [];
+        state.playerLetters.pop();
+        audio.playSfx("cancel");
+        render();
+    }
+
+    // 220ms smart buffer for 2-letter transliteration keys (e.g. a vs aa, s vs ss)
+    function handleTranslitChar(ch) {
+        if (!ch || ch === " ") return;
+        clearTimeout(state.keyTimer);
+        const entries = ABUGIDA.flatMap(x => x.keys.map(k => ({ char: x.char, k })));
+
+        const candidate = state.keyBuffer + ch;
+        const exactTwo = entries.find(e => e.k.length === 2 && candidate.endsWith(e.k));
+        if (exactTwo) {
+            state.keyBuffer = "";
+            pushPlayerLetter(exactTwo.char);
+            return;
+        }
+
+        // If previous buffer was a valid 1-char key and new char doesn't form a 2-char combo, flush previous first
+        if (state.keyBuffer.length === 1) {
+            const prevHit = entries.find(e => e.k === state.keyBuffer);
+            state.keyBuffer = "";
+            if (prevHit) pushPlayerLetter(prevHit.char);
+        }
+
+        state.keyBuffer = ch;
+        const hasLongerPrefix = entries.some(e => e.k.length > 1 && e.k.startsWith(ch));
+        const exactOne = entries.find(e => e.k === ch);
+
+        if (exactOne && !hasLongerPrefix) {
+            state.keyBuffer = "";
+            pushPlayerLetter(exactOne.char);
+        } else if (exactOne && hasLongerPrefix) {
+            state.keyTimer = setTimeout(() => {
+                if (state.keyBuffer === ch) {
+                    state.keyBuffer = "";
+                    pushPlayerLetter(exactOne.char);
+                }
+            }, 220);
+        } else if (!hasLongerPrefix) {
+            state.keyBuffer = "";
+        }
+    }
+
+    function checkMatch() {
+        if (!state.active) return;
+        if (!hasDifferentLetter(state.anchorLetters, state.playerLetters)) {
+            audio.playSfx("cancel");
+            setBanner("Need ≥1 different letter", "warn");
+            return;
+        }
+        const aSum = sumChars(state.anchorLetters);
+        const pSum = sumChars(state.playerLetters);
+        if (aSum === pSum) {
+            state.active = false;
+            state.isBalancedVisual = true;
+            audio.playSfx("embilta");
+            state.solved++;
+            state.streak++;
+            if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+            state.score += 100 + state.streak * 15;
+            state.timeLeft = Math.min(99, state.timeLeft + 4);
+            if (state.score > state.best[state.gematria]) state.best[state.gematria] = state.score;
+            saveState();
+            setBanner("Balanced", "ok");
+            render();
+            setTimeout(() => { state.active = true; nextRound(); }, 700);
+        } else {
+            audio.playSfx("cancel");
+            state.streak = 0;
+            setBanner(pSum < aSum ? "Lighter" : "Heavier", "warn");
+            render();
+        }
+    }
+
+    function getPosterTier() {
+        const avgSec = state.solved > 0 ? (state.elapsedSec / state.solved) : 99;
+        if (state.solved >= 10 && avgSec <= 6) {
+            return {
+                name: state.theme === "birana" ? "BIRANA ROYAL" : "NEON ROYAL",
+                bg1: state.theme === "birana" ? "#fef6e0" : "#120c24",
+                bg2: state.theme === "birana" ? "#dfc28d" : "#090b12",
+                border: state.theme === "birana" ? "#991b1b" : "#a855f7",
+                accent: state.theme === "birana" ? "#0e7490" : "#22d3ee",
+                titleCol: state.theme === "birana" ? "#1c140d" : "#fde68a"
+            };
+        }
+        if (state.solved >= 6 || state.score >= 700) {
+            return { name: "GOLD TIER", bg1: "#261c0a", bg2: "#120d04", border: "#f59e0b", accent: "#fde68a", titleCol: "#fef3c7" };
+        }
+        if (state.solved >= 3 || state.score >= 300) {
+            return { name: "SILVER TIER", bg1: "#17202e", bg2: "#0d131c", border: "#94a3b8", accent: "#38bdf8", titleCol: "#f1f5f9" };
+        }
+        return { name: "BRONZE TIER", bg1: "#221610", bg2: "#120b08", border: "#b45309", accent: "#fbbf24", titleCol: "#fde68a" };
+    }
+
+    function drawResultPoster() {
+        const canvas = document.getElementById("poster-canvas");
+        const ctx = canvas.getContext("2d");
+        const W = canvas.width, H = canvas.height;
+        const tier = getPosterTier();
+        const avgSpeed = state.solved > 0 ? `${(state.elapsedSec / state.solved).toFixed(1)}s/round` : "—";
+
+        const grad = ctx.createLinearGradient(0, 0, W, H);
+        grad.addColorStop(0, tier.bg1);
+        grad.addColorStop(1, tier.bg2);
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+
+        ctx.strokeStyle = tier.border;
+        ctx.lineWidth = 4;
+        ctx.strokeRect(16, 16, W - 32, H - 32);
+        ctx.strokeStyle = tier.accent;
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(24, 24, W - 48, H - 48);
+
+        // Rank badge
+        ctx.fillStyle = tier.accent;
+        ctx.font = "800 12px Inter, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(tier.name, W / 2, 52);
+
+        ctx.fillStyle = tier.titleCol;
+        ctx.font = "800 26px Cinzel, serif";
+        ctx.fillText("MIZAN — THE GEMATRIA SCALE", W / 2, 84);
+
+        // Custom Logo or Scale (⚖) Fallback
+        const logoEl = document.getElementById("brand-logo-img");
+        const logoSrc = logoEl?.getAttribute("src")?.trim() || "";
+        const hasValidLogo = Boolean(logoEl && logoSrc && logoEl.complete && logoEl.naturalWidth > 0);
+        if (hasValidLogo) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(W / 2, 134, 34, 0, Math.PI * 2);
+            ctx.clip();
+            ctx.drawImage(logoEl, W / 2 - 34, 100, 68, 68);
+            ctx.restore();
+        } else {
+            ctx.beginPath();
+            ctx.arc(W / 2, 134, 32, 0, Math.PI * 2);
+            ctx.strokeStyle = tier.accent;
+            ctx.lineWidth = 2.5;
+            ctx.stroke();
+            ctx.fillStyle = tier.titleCol;
+            ctx.font = "800 24px Inter, sans-serif";
+            ctx.fillText("⚖", W / 2, 143);
+        }
+
+        ctx.fillStyle = tier.titleCol;
+        ctx.font = "800 22px Cinzel, 'Noto Serif Ethiopic', serif";
+        ctx.fillText(state.playerName || "Scholar", W / 2, 194);
+
+        ctx.fillStyle = tier.accent;
+        ctx.font = "700 13px Inter, sans-serif";
+        ctx.fillText(`${todayKey()}   |   Scale: ${state.gematria}   |   ${state.playMode.toUpperCase()}   |   Lv ${state.level}   |   ${avgSpeed}`, W / 2, 222);
+
+        const stats = [
+            { label: "SCORE", val: state.score.toLocaleString() },
+            { label: "SOLVED", val: String(state.solved) },
+            { label: "STREAK", val: String(state.bestStreak) }
+        ];
+        stats.forEach((st, i) => {
+            const bx = 90 + i * 190, by = 254;
+            ctx.fillStyle = "rgba(255,255,255,0.06)";
+            ctx.fillRect(bx, by, 160, 88);
+            ctx.strokeStyle = tier.border;
+            ctx.lineWidth = 1.5;
+            ctx.strokeRect(bx, by, 160, 88);
+
+            ctx.fillStyle = tier.accent;
+            ctx.font = "800 12px Inter, sans-serif";
+            ctx.fillText(st.label, bx + 80, by + 28);
+
+            ctx.fillStyle = tier.titleCol;
+            ctx.font = "800 28px Inter, sans-serif";
+            ctx.fillText(st.val, bx + 80, by + 66);
+        });
+
+        ctx.fillStyle = tier.accent;
+        ctx.font = "600 12px Inter, sans-serif";
+        ctx.fillText("Ethiopian Abugida Gematria • Mizan", W / 2, 386);
+    }
+
+    function openPosterModal(isGameOver = false) {
+        document.getElementById("poster-title").textContent = isGameOver ? "⏱ TIME'S UP" : "🖼 RESULT POSTER";
+        document.getElementById("poster-summary").textContent =
+            `${state.playerName} • ${todayKey()} • Level ${state.level} • ${state.solved} solved • ${state.score.toLocaleString()} pts`;
+        drawResultPoster();
+        document.getElementById("poster-overlay").classList.add("open");
+    }
+
+    function startSession() {
+        clearInterval(state.timerId);
+        initDailySeed();
+        state.score = 0;
+        state.streak = 0;
+        state.bestStreak = 0;
+        state.solved = 0;
+        state.level = 1;
+        state.timeLeft = 60;
+        state.elapsedSec = 0;
+        state.active = true;
+        document.getElementById("poster-overlay").classList.remove("open");
+        setBanner("Ready");
+        nextRound();
+
+        // Countdown runs continuously without pausing when modals are open
+        state.timerId = setInterval(() => {
+            if (!state.active) return;
+            state.timeLeft--;
+            state.elapsedSec++;
+            if (state.timeLeft <= 0) {
+                state.active = false;
+                clearInterval(state.timerId);
+                openPosterModal(true);
+            }
+            render();
+        }, 1000);
+    }
+
+    function saveState() {
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                theme: state.theme, deviceMode: state.deviceMode, gematria: state.gematria,
+                playMode: state.playMode, anchorPan: state.anchorPan, instrument: state.instrument,
+                playerName: state.playerName, best: state.best
+            }));
+        } catch (_) {}
+    }
+
+    function loadState() {
+        try {
+            const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+            if (raw) Object.assign(state, raw, { best: { ...state.best, ...(raw.best || {}) } });
+        } catch (_) {}
+    }
+
+    function openStudyModal() {
+        const map = getValueMap();
+        document.getElementById("study-list").innerHTML = ABUGIDA.map(item => `
+            <div class="study-card">
+                <span style="font-family:'Noto Serif Ethiopic',serif;font-size:18px;color:var(--amber-light);">${item.char}</span>
+                <span style="color:var(--text-muted);font-size:11px;">${item.keys[0]}</span>
+                <span style="color:var(--cyan);font-variant-numeric:tabular-nums;">${map[item.char].val.toLocaleString()}</span>
+            </div>
+        `).join("");
+        document.getElementById("study-overlay").classList.add("open");
+    }
+
+    function bindEvents() {
+        const input = document.getElementById("amharic-input");
+        let isComposing = false;
+
+        // Blur buttons after click so Space/Enter never accidentally re-triggers a focused button (like ↻)
+        document.addEventListener("click", (e) => {
+            const btn = e.target.closest("button");
+            if (btn) btn.blur();
+        });
+
+        input.addEventListener("compositionstart", () => { isComposing = true; });
+        input.addEventListener("compositionend", () => {
+            isComposing = false;
+            const val = input.value.replace(/[\u200B-\u200D\uFEFF]/g, "");
+            if (!val) return;
+            for (const ch of val) {
+                const direct = ABUGIDA.find(x => x.char === ch);
+                if (direct) pushPlayerLetter(direct.char);
+            }
+            input.value = "";
+        });
+
+        input.addEventListener("input", (e) => {
+            if (isComposing || e.isComposing) return;
+            const val = input.value.replace(/[\u200B-\u200D\uFEFF]/g, "");
+            if (!val) return;
+            const direct = ABUGIDA.find(x => val.includes(x.char));
+            if (direct) {
+                pushPlayerLetter(direct.char);
+                input.value = "";
+                return;
+            }
+            const last = val.slice(-1);
+            input.value = "";
+            handleTranslitChar(last);
+        });
+
+        input.addEventListener("keydown", (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") {
+                e.preventDefault();
+                e.shiftKey ? doRedo() : doUndo();
+                return;
+            }
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "y") {
+                e.preventDefault();
+                doRedo();
+                return;
+            }
+            if (e.key === "Enter") { e.preventDefault(); checkMatch(); return; }
+            if (e.key === "Backspace" && input.value === "") { e.preventDefault(); doPopLast(); return; }
+            if (e.key === "Delete" && input.value === "") { e.preventDefault(); doPopLast(); return; }
+        });
+
+        // Global PC keyboard & essential shortcuts (Space and k never restart)
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") {
+                document.querySelectorAll(".mizan-overlay").forEach(el => el.classList.remove("open"));
+                return;
+            }
+            const modalOpen = [...document.querySelectorAll(".mizan-overlay")].some(el => el.classList.contains("open"));
+            if (modalOpen || document.activeElement === input || document.activeElement?.tagName === "INPUT" || document.activeElement?.tagName === "SELECT") return;
+
+            if (e.key === " ") {
+                e.preventDefault();
+                return;
+            }
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") {
+                e.preventDefault();
+                e.shiftKey ? doRedo() : doUndo();
+                return;
+            }
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "y") {
+                e.preventDefault();
+                doRedo();
+                return;
+            }
+            if (e.ctrlKey || e.metaKey || e.altKey || !state.active) return;
+
+            if (e.key === "Enter") { e.preventDefault(); checkMatch(); return; }
+            if (e.key === "Backspace" || e.key === "Delete") { e.preventDefault(); doPopLast(); return; }
+            if (e.key.length === 1) handleTranslitChar(e.key);
+        });
+
+        document.getElementById("timer-refresh-btn").addEventListener("click", (e) => {
+            e.stopPropagation();
+            audio.playSfx("click");
+            startSession();
+        });
+
+        document.getElementById("theme-toggle-btn").addEventListener("click", () => {
+            state.theme = state.theme === "dark" ? "birana" : "dark";
+            audio.playSfx("click");
+            saveState();
+            render();
+        });
+
+        document.getElementById("keyboard-btn").addEventListener("click", () => {
+            const sec = document.getElementById("kbd-section");
+            sec.hidden = !sec.hidden;
+        });
+
+        document.getElementById("left-pan-assembly").addEventListener("click", () => {
+            if (state.anchorPan === "right") document.getElementById("kbd-section").hidden = false;
+        });
+        document.getElementById("right-pan-assembly").addEventListener("click", () => {
+            if (state.anchorPan === "left") document.getElementById("kbd-section").hidden = false;
+        });
+
+        document.querySelectorAll(".filter-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                state.filter = btn.dataset.tier;
+                document.querySelectorAll(".filter-btn").forEach(b => b.classList.toggle("active", b === btn));
+                renderKeyboard();
+            });
+        });
+
+        document.getElementById("hint-btn").addEventListener("click", () => {
+            const h = state.hintQueue.shift();
+            if (!h || !state.active) return;
+            const diff = sumChars(state.anchorLetters) - sumChars(state.playerLetters);
+            if (h === "hint-2") {
+                const map = getValueMap();
+                const cand = [...ABUGIDA].reverse().find(x => map[x.char].val <= Math.max(0, diff));
+                if (cand) state.hintedChar = cand.char;
+                setBanner(`Diff ~${Math.abs(diff)}`);
+            } else {
+                setBanner(diff > 0 ? `+${diff} needed` : `${diff} over`);
+            }
+            audio.playSfx("click");
+            render();
+        });
+
+        document.getElementById("undo-btn").addEventListener("click", doUndo);
+        document.getElementById("redo-btn").addEventListener("click", doRedo);
+        document.getElementById("clear-btn").addEventListener("click", doClear);
+        document.getElementById("submit-btn").addEventListener("click", checkMatch);
+        document.getElementById("study-btn").addEventListener("click", openStudyModal);
+        document.getElementById("study-close").addEventListener("click", () => document.getElementById("study-overlay").classList.remove("open"));
+
+        document.getElementById("settings-btn").addEventListener("click", () => {
+            document.getElementById("opt-player-name").value = state.playerName;
+            document.getElementById("opt-gematria").value = state.gematria;
+            document.getElementById("opt-play-mode").value = state.playMode;
+            document.getElementById("opt-anchor").value = state.anchorPan;
+            document.getElementById("opt-device").value = state.deviceMode;
+            document.getElementById("opt-instrument").value = state.instrument;
+            document.getElementById("settings-overlay").classList.add("open");
+        });
+        document.getElementById("settings-close").addEventListener("click", () => document.getElementById("settings-overlay").classList.remove("open"));
+
+        const nameInput = document.getElementById("opt-player-name");
+        nameInput.addEventListener("input", (e) => {
+            const clean = e.target.value.replace(/[^A-Za-z\u1200-\u137F]/g, "").slice(0, 14);
+            e.target.value = clean;
+            state.playerName = clean.length >= 2 ? clean : "Scholar";
+            saveState();
+        });
+        nameInput.addEventListener("blur", (e) => {
+            const clean = e.target.value.replace(/[^A-Za-z\u1200-\u137F]/g, "").slice(0, 14);
+            if (clean.length < 2) {
+                e.target.value = state.playerName;
+            }
+        });
+        ["opt-gematria", "opt-play-mode", "opt-anchor", "opt-device", "opt-instrument"].forEach(id => {
+            document.getElementById(id).addEventListener("change", (e) => {
+                if (id === "opt-gematria") { state.gematria = e.target.value; startSession(); }
+                if (id === "opt-play-mode") { state.playMode = e.target.value; startSession(); }
+                if (id === "opt-anchor") state.anchorPan = e.target.value;
+                if (id === "opt-device") state.deviceMode = e.target.value;
+                if (id === "opt-instrument") state.instrument = e.target.value;
+                saveState();
+                render();
+            });
+        });
+
+        document.getElementById("ambient-toggle-btn").addEventListener("click", (e) => {
+            const on = audio.toggleAmbient(state.instrument);
+            e.currentTarget.textContent = on ? "❚❚ PAUSE" : "▶ AMBIENT";
+        });
+        document.getElementById("audio-vol").addEventListener("input", (e) => audio.setVolume(e.target.value));
+
+        document.getElementById("poster-open-btn").addEventListener("click", () => openPosterModal(false));
+        document.getElementById("poster-close").addEventListener("click", () => document.getElementById("poster-overlay").classList.remove("open"));
+        document.getElementById("play-again-btn").addEventListener("click", startSession);
+
+        document.getElementById("download-poster-btn").addEventListener("click", () => {
+            const canvas = document.getElementById("poster-canvas");
+            const filename = `mizan-poster-${todayKey()}.png`;
+            if (canvas.toBlob) {
+                canvas.toBlob((blob) => {
+                    if (!blob) return;
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement("a");
+                    a.href = url;
+                    a.download = filename;
+                    document.body.appendChild(a);
+                    a.click();
+                    a.remove();
+                    setTimeout(() => URL.revokeObjectURL(url), 1000);
+                }, "image/png");
+            } else {
+                const a = document.createElement("a");
+                a.href = canvas.toDataURL("image/png");
+                a.download = filename;
+                a.click();
+            }
+        });
+
+        document.getElementById("copy-summary-btn").addEventListener("click", () => {
+            const text = `⚖ MIZAN (${state.gematria} • ${state.playMode.toUpperCase()})\n${state.playerName} | ${todayKey()}\nScore: ${state.score} | Level ${state.level} | Streak: ${state.bestStreak}`;
+            navigator.clipboard?.writeText(text).catch(() => {});
+            setBanner("Copied", "ok");
+        });
+    }
+
+    loadState();
+    bindEvents();
+    startSession();
+})();
+</script>
+</body>
+</html>
